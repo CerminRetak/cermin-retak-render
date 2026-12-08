@@ -1,104 +1,23 @@
-// render.mjs — render frame kartun "Ayam Tanpa Kepala yang Tetap Hidup" (Mike)
-// Usage: node render.mjs <outdir> "<awal>-<akhir>" [step] [quality]
-//   outdir  : folder output, mis. "frames"
-//   range   : "0-29" -> frame 0 s.d. 29
-//   step    : default 1
-//   quality : JPEG 0..1, default 0.96
-// Env: RESUME=1 -> lewati frame yang file JPG-nya sudah ada.
-// Cara kerja: sajikan folder web/ lewat HTTP lokal, buka index.html di
-// Chromium (Playwright, SwiftShader/software WebGL), tunggu window.ready,
-// lalu per frame panggil window.renderFrame(f) dan screenshot canvas
-// 1080x1920 ke fNNNN.jpg.
-import { chromium } from 'playwright';
-import http from 'node:http';
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const root = path.dirname(fileURLToPath(import.meta.url));
-const webDir = path.join(root, 'web');
-
-const MIME = {
-  '.html': 'text/html',
-  '.js': 'text/javascript',
-  '.mjs': 'text/javascript',
-  '.json': 'application/json',
-  '.css': 'text/css',
-};
-
-const [outDir, range, stepArg, qualityArg] = process.argv.slice(2);
-if (!outDir || !range) {
-  console.error('Usage: node render.mjs <outdir> "<awal>-<akhir>" [step] [quality]');
-  process.exit(2);
+// usage: node render.mjs <outdir> <frames: "a-b" or "1,2,3"> [step] [quality]
+import { chromium } from 'playwright'; import http from 'http'; import fs from 'fs'; import path from 'path';
+const [,, outdir, spec, step = '1', qual = '0.96'] = process.argv;
+fs.mkdirSync(outdir, { recursive: true });
+let frames = [];
+for (const part of spec.split(',')) { if (part.includes('-')) { const [a, b] = part.split('-').map(Number); for (let f = a; f <= b; f += +step) frames.push(f); } else frames.push(+part); }
+const root = process.env.WEB || path.resolve('web');
+const srv = http.createServer((q, s) => { const p = path.join(root, decodeURIComponent(q.url.split('?')[0])); if (!fs.existsSync(p)) { s.writeHead(404); return s.end(); } s.writeHead(200, { 'Content-Type': p.endsWith('.js') ? 'text/javascript' : 'text/html' }); fs.createReadStream(p).pipe(s); }).listen(0);
+await new Promise(r => srv.on('listening', r));
+const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const pg = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+pg.on('console', m => console.log('PAGE', m.text())); pg.on('pageerror', e => console.log('ERR', e.message));
+await pg.goto(`http://localhost:${srv.address().port}/index.html${process.env.HASH||""}`);
+await pg.waitForFunction(() => window.ready || window.err, null, { timeout: 180000 });
+if (await pg.evaluate(() => window.err)) { console.log('page error'); process.exit(1); }
+const t0 = Date.now();
+for (const f of frames) {
+  if (process.env.RESUME && fs.existsSync(path.join(outdir, `f${String(f).padStart(4, '0')}.jpg`))) continue;
+  const d = await pg.evaluate(([f, q]) => { if (window.location.hash==="#nd") window.DEBUG_ND=1; if (window.location.hash==="#e") window.DEBUG_E=1; window.renderFrame(f); return document.getElementById('c').toDataURL('image/jpeg', q); }, [f, +qual]);
+  fs.writeFileSync(path.join(outdir, `f${String(f).padStart(4, '0')}.jpg`), Buffer.from(d.split(',')[1], 'base64'));
 }
-const m = range.match(/^(\d+)-(\d+)$/);
-if (!m) {
-  console.error('Range harus "<awal>-<akhir>", contoh: "0-29"');
-  process.exit(2);
-}
-const start = Number(m[1]);
-const end = Number(m[2]);
-const step = Number(stepArg ?? '1') || 1;
-const quality = Math.round(Number(qualityArg ?? '0.96') * 100);
-const resume = process.env.RESUME === '1';
-if (!(start <= end) || quality < 1 || quality > 100) {
-  console.error(`Argumen tidak valid: range ${start}-${end}, quality ${quality}`);
-  process.exit(2);
-}
-
-fs.mkdirSync(outDir, { recursive: true });
-
-// Server statis untuk web/ (semua import lokal, tanpa internet).
-const server = http.createServer((req, res) => {
-  const urlPath = decodeURIComponent(String(req.url).split('?')[0]);
-  const fp = path.join(webDir, urlPath === '/' ? 'index.html' : urlPath);
-  if (!fp.startsWith(webDir)) {
-    res.writeHead(403);
-    res.end();
-    return;
-  }
-  fs.readFile(fp, (err, data) => {
-    if (err) {
-      res.writeHead(404);
-      res.end('not found');
-      return;
-    }
-    res.writeHead(200, { 'Content-Type': MIME[path.extname(fp)] || 'application/octet-stream' });
-    res.end(data);
-  });
-});
-await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-const port = server.address().port;
-
-const browser = await chromium.launch({
-  args: ['--enable-unsafe-swiftshader'],
-});
-try {
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
-  page.on('pageerror', (e) => console.error('pageerror:', e.message));
-  page.on('console', (msg) => {
-    if (msg.type() === 'error') console.error('console.error:', msg.text());
-  });
-  await page.goto(`http://127.0.0.1:${port}/index.html`, { waitUntil: 'load' });
-  await page.waitForFunction(() => window.ready === true, null, { timeout: 120000 });
-  let done = 0;
-  let skipped = 0;
-  for (let f = start; f <= end; f += step) {
-    const name = `f${String(f).padStart(4, '0')}.jpg`;
-    const dest = path.join(outDir, name);
-    if (resume && fs.existsSync(dest)) {
-      skipped++;
-      continue;
-    }
-    await page.evaluate((frame) => window.renderFrame(frame), f);
-    const err = await page.evaluate(() => window.err || null);
-    if (err) throw new Error(`frame ${f}: ${err}`);
-    await page.screenshot({ path: dest, type: 'jpeg', quality });
-    done++;
-    console.log(`${name} ok`);
-  }
-  console.log(`selesai: ${done} frame di-render, ${skipped} dilewati (RESUME), range ${start}-${end}`);
-} finally {
-  await browser.close();
-  server.close();
-}
+console.log(`done ${frames.length} frames, ${((Date.now() - t0) / frames.length / 1000).toFixed(2)} s/frame`);
+await b.close(); srv.close();
