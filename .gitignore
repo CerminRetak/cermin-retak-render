@@ -1,0 +1,8 @@
+# hasil render — jangan masuk repo
+frames/
+out/
+node_modules/
+*.mp4
+*.wav
+*.mp3
+.DS_Store

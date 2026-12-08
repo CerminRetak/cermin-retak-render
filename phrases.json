@@ -1,0 +1,234 @@
+{
+ "duration": 50.159917,
+ "frames30": 1505,
+ "source": "silence-align (cost 1.22)",
+ "segments": [
+  [
+   0.0,
+   1.123875
+  ],
+  [
+   1.452375,
+   3.882125
+  ],
+  [
+   4.302208,
+   6.594667
+  ],
+  [
+   7.150708,
+   9.488542
+  ],
+  [
+   9.78925,
+   11.935417
+  ],
+  [
+   12.307833,
+   13.16875
+  ],
+  [
+   13.566333,
+   14.279
+  ],
+  [
+   14.59325,
+   16.489417
+  ],
+  [
+   16.944708,
+   18.299125
+  ],
+  [
+   18.709792,
+   20.035292
+  ],
+  [
+   20.451875,
+   22.066833
+  ],
+  [
+   22.351167,
+   23.165167
+  ],
+  [
+   23.699167,
+   24.18225
+  ],
+  [
+   24.4895,
+   26.209625
+  ],
+  [
+   26.617125,
+   27.96675
+  ],
+  [
+   28.255417,
+   31.194917
+  ],
+  [
+   31.620875,
+   33.723958
+  ],
+  [
+   34.234792,
+   35.279458
+  ],
+  [
+   35.532292,
+   37.35525
+  ],
+  [
+   37.558375,
+   40.611292
+  ],
+  [
+   40.939292,
+   41.4435
+  ],
+  [
+   41.788833,
+   44.372917
+  ],
+  [
+   44.880417,
+   46.327292
+  ],
+  [
+   46.622167,
+   48.60175
+  ],
+  [
+   48.909792,
+   50.159917
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Halo guys, balik lagi!",
+   "s": 0.0,
+   "e": 1.124
+  },
+  {
+   "text": "Hari ini gue mau ceritain ayam paling gila sedunia.",
+   "s": 1.452,
+   "e": 3.882
+  },
+  {
+   "text": "Ayam ini hidup delapan belas bulan tanpa kepala.",
+   "s": 4.302,
+   "e": 6.595
+  },
+  {
+   "text": "Tahun 1945, di Fruita, Colorado,",
+   "s": 7.151,
+   "e": 9.489
+  },
+  {
+   "text": "petani Lloyd Olsen mau motong ayam buat makan malam.",
+   "s": 9.789,
+   "e": 11.935
+  },
+  {
+   "text": "Kapaknya meleset.",
+   "s": 12.308,
+   "e": 13.169
+  },
+  {
+   "text": "Kepalanya putus,",
+   "s": 13.566,
+   "e": 14.279
+  },
+  {
+   "text": "tapi ayam itu malah bangun dan jalan lagi.",
+   "s": 14.593,
+   "e": 16.489
+  },
+  {
+   "text": "Olsen pikir dia mati besok pagi.",
+   "s": 16.945,
+   "e": 18.299
+  },
+  {
+   "text": "Besoknya, ayam itu masih hidup.",
+   "s": 18.71,
+   "e": 20.035
+  },
+  {
+   "text": "Seminggu kemudian, dia masih hidup juga,",
+   "s": 20.452,
+   "e": 22.067
+  },
+  {
+   "text": "malah coba berkokok.",
+   "s": 22.351,
+   "e": 23.165
+  },
+  {
+   "text": "Rahasianya,",
+   "s": 23.699,
+   "e": 24.182
+  },
+  {
+   "text": "otak ayam itu adanya di belakang kepala.",
+   "s": 24.489,
+   "e": 26.21
+  },
+  {
+   "text": "Kapak Olsen motong bagian depan,",
+   "s": 26.617,
+   "e": 27.967
+  },
+  {
+   "text": "tapi batang otaknya yang ngatur napas dan makan tetap utuh.",
+   "s": 28.255,
+   "e": 31.195
+  },
+  {
+   "text": "Jadi badannya tidak tahu kepalanya sudah tidak ada.",
+   "s": 31.621,
+   "e": 33.724
+  },
+  {
+   "text": "Mike, nama ayam itu,",
+   "s": 34.235,
+   "e": 35.279
+  },
+  {
+   "text": "jadi bintang sirkus, masuk Guinness,",
+   "s": 35.532,
+   "e": 37.355
+  },
+  {
+   "text": "dan kotanya sampai sekarang bikin festival tiap tahun buat ngerayain dia.",
+   "s": 37.558,
+   "e": 40.611
+  },
+  {
+   "text": "Gila kan?",
+   "s": 40.939,
+   "e": 41.444
+  },
+  {
+   "text": "Ayam tanpa kepala tapi tetap hidup delapan belas bulan.",
+   "s": 41.789,
+   "e": 44.373
+  },
+  {
+   "text": "Kalau kalian suka cerita aneh kayak gini,",
+   "s": 44.88,
+   "e": 46.327
+  },
+  {
+   "text": "tulis di komentar, jangan lupa like dan subscribe,",
+   "s": 46.622,
+   "e": 48.602
+  },
+  {
+   "text": "sampai ketemu di video berikutnya!",
+   "s": 48.91,
+   "e": 50.16
+  }
+ ]
+}
