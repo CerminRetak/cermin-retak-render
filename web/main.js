@@ -88,134 +88,107 @@ scene.add(sun); scene.add(sun.target);
 scene.fog = new THREE.Fog('#ffffff', 40, 600);
 
 // ---------- world ----------
-const DECK = 6;
+const DECK = 6; // ship deck height above the sea (y=0)
 const world = new THREE.Group(); scene.add(world);
-// water material kept for applyLight (no river in the farm world)
+// sea: big water plane with the kit water shader
 const waterU = { t: { value: 0 }, deep: { value: new THREE.Color('#2f6f8f') }, shal: { value: new THREE.Color('#5fa8bf') }, glint: { value: new THREE.Color('#e9f6ff') } };
-// ground: big grass field + dirt barnyard
-const groundMat = M.grass.clone(); groundMat.map = M.grass.map.clone(); groundMat.map.repeat.set(90, 90); groundMat.map.needsUpdate = true;
-const ground = add(new THREE.PlaneGeometry(560, 560), groundMat, 0, DECK - 0.02, 0, world, { cast: false }); ground.rotation.x = -Math.PI / 2;
-const yard = add(new THREE.CircleGeometry(11, 32), M.dirt, 0, DECK + 0.01, 0, world, { cast: false }); yard.rotation.x = -Math.PI / 2;
-// ---- farm set (x -30..12) ----
-const barnRed = toon({ color: '#a83226' }), hayM = toon({ color: '#d9b96a' }), coopM = toon({ color: '#8a6a42' });
-const houses = [];
-const house = (x, z, w, d, h, rot, mat = M.plaster) => {
-  const g = new THREE.Group(); g.position.set(x, DECK, z); g.rotation.y = rot; world.add(g);
-  add(tbox(w, h, d, 2), mat, 0, h / 2, 0, g);
-  const rf = add(new THREE.ConeGeometry(Math.hypot(w, d) / 2 + 0.5, 1.8, 4), M.roof, 0, h + 0.9, 0, g); rf.rotation.y = Math.PI / 4; rf.scale.set(w / Math.hypot(w, d) * 1.414, 1, d / Math.hypot(w, d) * 1.414);
-  add(box(0.9, 1.8, 0.1), M.door, 0, 0.9, d / 2 + 0.03, g, { cast: false });
-  for (const s of [-1, 1]) add(box(0.6, 0.7, 0.1), M.window, s * w * 0.3, h * 0.62, d / 2 + 0.03, g, { cast: false });
-  houses.push(g); return g;
-};
-house(-16, -10, 7, 6, 4.2, 0.35, M.plaster2); // farmhouse
-// barn with gambrel-ish roof (two slanted slabs)
-const barn = new THREE.Group(); barn.position.set(7, DECK, -11); barn.rotation.y = -0.2; world.add(barn);
-add(tbox(8, 5, 7, 2), barnRed, 0, 2.5, 0, barn);
-for (const s of [-1, 1]) { const rf = add(tbox(4.6, 0.25, 7.6, 2), M.roof, s * 2.0, 6.1, 0, barn); rf.rotation.z = -s * 0.62; }
-add(box(2.2, 2.6, 0.15), M.door, 0, 1.3, 3.55, barn);
-add(box(1.2, 1.2, 0.1), M.window, 0, 4.2, 3.55, barn, { cast: false });
-// chicken coop
-const coop = new THREE.Group(); coop.position.set(-7, DECK, 7); coop.rotation.y = 0.5; world.add(coop);
-add(tbox(3, 2, 2.5, 2), coopM, 0, 1, 0, coop);
-const coopRoof = add(tbox(3.4, 0.18, 3, 2), M.roof, 0, 2.2, 0, coop); coopRoof.rotation.z = 0.18;
-add(box(0.9, 1.2, 0.1), M.window, 0, 0.7, 1.28, coop, { cast: false });
-// fences
-const fence = (x0, z0, x1, z1) => {
-  const dx = x1 - x0, dz = z1 - z0, L = Math.hypot(dx, dz), n = Math.max(2, Math.round(L / 2.2));
-  const g = new THREE.Group(); g.position.set(x0, DECK, z0); g.rotation.y = Math.atan2(dx, dz); world.add(g);
-  for (let i = 0; i <= n; i++) add(tbox(0.16, 1.15, 0.16, 1), M.beam, 0, 0.57, (i / n) * L, g);
-  for (const h of [0.45, 0.9]) add(tbox(0.1, 0.12, L, 2), M.beam, 0, h, L / 2, g);
-};
-fence(-20, 5.5, 12, 5.5); fence(-20, -13.5, 12, -13.5); fence(-20, -13.5, -20, 5.5);
-// hay bales
-const hayGeo = new THREE.CylinderGeometry(0.9, 0.9, 1.5, 14);
-for (const [x, z, r] of [[-11, 3.5, 0.4], [11, -3, 1.2], [10, -6, 2.1], [-14, -4, 0.9]]) {
-  const b = add(hayGeo, hayM, x, DECK + 0.9, z, world); b.rotation.z = Math.PI / 2; b.rotation.y = r;
-}
-// feed dish + grain (S4)
-add(new THREE.CylinderGeometry(0.45, 0.35, 0.18, 16), toon({ color: '#b08a4a' }), -0.4, DECK + 0.09, 1.3, world);
-add(new THREE.SphereGeometry(0.32, 10, 6), toon({ color: '#e8c96a' }), -0.4, DECK + 0.16, 1.3, world).scale.y = 0.4;
-// ---- lab set (x 50..75) ----
-const labFloor = add(new THREE.PlaneGeometry(20, 15), M.plank, 62, DECK + 0.01, 0, world, { cast: false }); labFloor.rotation.x = -Math.PI / 2;
-add(tbox(20, 6, 0.3, 2), M.plaster2, 62, DECK + 3, -7.5, world);
-add(tbox(0.3, 6, 15, 2), M.plaster2, 72, DECK + 3, 0, world);
-const labTable = new THREE.Group(); labTable.position.set(60, DECK, -2); world.add(labTable);
-add(tbox(4.6, 0.22, 2.2, 2), M.wood, 0, 1.0, 0, labTable);
-for (const [sx, sz] of [[-2, -0.9], [2, -0.9], [-2, 0.9], [2, 0.9]]) add(tbox(0.18, 1.0, 0.18, 1), M.beamDark, sx, 0.5, sz, labTable);
-// glass jar on the table (Mike's head inside, subtle dark shape)
-const glassM = new THREE.MeshToonMaterial({ gradientMap: grad, color: '#cfe8ef', transparent: true, opacity: 0.38 });
-add(new THREE.CylinderGeometry(0.5, 0.5, 1.15, 20), glassM, 60, DECK + 1.7, -2.4, world, { cast: false });
-add(new THREE.CylinderGeometry(0.42, 0.42, 0.45, 16), toon({ color: '#9fc4d4' }), 60, DECK + 1.35, -2.4, world, { cast: false });
-const headInJar = add(new THREE.SphereGeometry(0.26, 12, 10), toon({ color: '#3a3230' }), 60, DECK + 1.75, -2.4, world, { cast: false }); headInJar.scale.set(1, 0.85, 1);
-// shelf + bottles on the lab wall
-add(tbox(5, 0.15, 0.8, 1), M.wood, 60, DECK + 3.4, -7.2, world);
-for (let i = 0; i < 4; i++) add(new THREE.CylinderGeometry(0.16, 0.16, 0.7, 10), toon({ color: ['#7a9a5a', '#c2733a', '#5a7a9a', '#8a5a7a'][i] }), 58 + i * 1.3, DECK + 3.85, -7.2, world);
-// hanging lamp over the table
-add(new THREE.CylinderGeometry(0.03, 0.03, 1.6, 6), M.iron, 60, DECK + 5.2, -2, world, { cast: false });
-add(new THREE.ConeGeometry(0.55, 0.5, 16, 1, true), toon({ color: '#2b6a4a' }), 60, DECK + 4.4, -2, world, { cast: false });
-// ---- festival set (x -75..-45) ----
-const stage = new THREE.Group(); stage.position.set(-62, DECK, -6); world.add(stage);
-add(tbox(12, 1, 7, 2), M.plank, 0, 0.5, 0, stage);
-add(tbox(12, 5, 0.3, 2), M.plaster2, 0, 3.5, -3.4, stage);
-// banner poles + MIKE banner
-const bannerTex = (() => {
-  const c = document.createElement('canvas'); c.width = 1024; c.height = 256; const g = c.getContext('2d');
-  g.fillStyle = '#b8282b'; g.fillRect(0, 0, 1024, 256);
-  g.fillStyle = '#8a1c22'; for (let i = 0; i < 12; i++) g.fillRect(i * 90, 0, 16, 256);
-  g.strokeStyle = '#e6b84a'; g.lineWidth = 14; g.strokeRect(12, 12, 1000, 232);
-  g.fillStyle = '#e6b84a'; g.font = 'bold 150px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.fillText('MIKE', 512, 138);
-  g.font = 'bold 44px Arial'; g.fillText('★ ★ ★', 512, 36);
+const waterMat = new THREE.ShaderMaterial({
+  uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), ...waterU }, fog: true,
+  vertexShader: `#include <fog_pars_vertex>
+    varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz; vec4 mvPosition = viewMatrix*w; gl_Position = projectionMatrix*mvPosition;
+    #include <fog_vertex>
+    }`,
+  fragmentShader: `#include <fog_pars_fragment>
+    uniform float t; uniform vec3 deep, shal, glint; varying vec3 vW;
+    float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+    float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }
+    void main(){ vec2 p = vW.xz*vec2(.35,.12) + vec2(0., -t*.25);
+      float n = noise(p) * .6 + noise(p*2.3 + 7.) * .4; float edge = smoothstep(10., 17., abs(vW.x));
+      vec3 c = mix(deep, shal, .35 + .4*n + .4*edge);
+      float streak = smoothstep(.76, .82, noise(vW.xz*vec2(.8,.09) + vec2(0., -t*.6))) * (1.-edge*.5);
+      c = mix(c, glint, streak*.5);
+      gl_FragColor = vec4(c,1.);
+      #include <fog_fragment>
+    }`,
+});
+const water = new THREE.Mesh(new THREE.PlaneGeometry(1600, 1600), waterMat); water.rotation.x = -Math.PI / 2; water.position.y = 0;
+water.userData.nd = waterNd; water.receiveShadow = false; scene.add(water);
+
+// ---- ship builder: 17th-century Dutch sailing ship, bow +x, deck at y=6 ----
+const hullMat = toon({ color: '#6a4a32' }), hullDark = toon({ color: '#4a3220' });
+const sailMat = new THREE.MeshToonMaterial({ gradientMap: grad, color: '#f2e8c8', side: THREE.DoubleSide });
+const ghostHullMat = toon({ color: '#9ab8ac' }), ghostDeckMat = toon({ color: '#a8c8bc' });
+const ghostSailMat = new THREE.MeshToonMaterial({ gradientMap: grad, color: '#e8f8ee', transparent: true, opacity: 0.95, side: THREE.DoubleSide });
+const flagTex = (() => {
+  const c = document.createElement('canvas'); c.width = 128; c.height = 96; const g = c.getContext('2d');
+  g.fillStyle = '#b8282b'; g.fillRect(0, 0, 128, 32); g.fillStyle = '#f2f2e8'; g.fillRect(0, 32, 128, 32); g.fillStyle = '#3f6ab8'; g.fillRect(0, 64, 128, 32);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 })();
-const bannerMat = new THREE.MeshToonMaterial({ gradientMap: grad, map: bannerTex, side: THREE.DoubleSide });
-for (const x of [-67.5, -56.5]) add(new THREE.CylinderGeometry(0.09, 0.09, 6.4, 8), M.wood, x, DECK + 3.2, -9.2, world);
-const festBanner = add(new THREE.PlaneGeometry(10.6, 2.6), bannerMat, -62, DECK + 5.0, -9.2, world, { cast: false });
-// bunting strings (triangle flags on a sagging line)
-const buntingFlags = [];
-const bunting = (x0, z0, x1, z1, y0) => {
-  const n = 12;
-  for (let i = 0; i <= n; i++) {
-    const t = i / n, x = x0 + (x1 - x0) * t, z = z0 + (z1 - z0) * t;
-    const y = y0 - Math.sin(t * Math.PI) * 0.9;
-    const shape = new THREE.Shape(); shape.moveTo(-0.28, 0); shape.lineTo(0.28, 0); shape.lineTo(0, -0.62); shape.closePath();
-    const f = add(new THREE.ShapeGeometry(shape), new THREE.MeshBasicMaterial({ color: ['#e84a4a', '#e8c96a', '#5a9a4a', '#4a7ab8'][i % 4], side: THREE.DoubleSide }), x, y, z, world, { cast: false });
-    f.userData.baseY = y; f.userData.ph = i * 0.7; buntingFlags.push(f);
+const flagMat = new THREE.MeshToonMaterial({ gradientMap: grad, map: flagTex, side: THREE.DoubleSide });
+const strut = (a, b, parent) => {
+  const d = new THREE.Vector3().subVectors(b, a), L = d.length();
+  const m = add(new THREE.CylinderGeometry(0.03, 0.03, L, 6), M.iron, (a.x + b.x) / 2, (a.y + b.y) / 2, (a.z + b.z) / 2, parent, { cast: false });
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize()); return m;
+};
+const buildShip = (ghost = false) => {
+  const g = new THREE.Group(); world.add(g);
+  const hull = ghost ? ghostHullMat : hullMat, deckM = ghost ? ghostDeckMat : M.plank, sailM = ghost ? ghostSailMat : sailMat;
+  add(tbox(12, 2.6, 2.6, 2), hullDark, 0, 1.3, 0, g);
+  add(tbox(13, 2.2, 3.8, 2), hull, 0, 3.7, 0, g);
+  add(tbox(13.5, 0.5, 4.2, 1), deckM, 0, 5.75, 0, g);
+  for (const z of [-2.05, 2.05]) add(tbox(13.5, 0.45, 0.15, 1), hullDark, 0, 6.22, z, g);
+  add(tbox(0.15, 0.45, 4.2, 1), hullDark, -6.7, 6.22, 0, g);
+  // stern castle + roof
+  add(tbox(2.2, 1.8, 4.0, 2), hull, -6, 6.9, 0, g);
+  add(tbox(2.4, 0.2, 4.2, 2), hullDark, -6, 7.9, 0, g);
+  // bow cone + bowsprit
+  const bow = add(new THREE.ConeGeometry(1.2, 2.5, 8), hull, 7.2, 2.2, 0, g); bow.rotation.z = -Math.PI / 2;
+  const sprit = add(new THREE.CylinderGeometry(0.09, 0.13, 4.2, 8), M.wood, 8, 6.6, 0, g); sprit.rotation.z = -0.55;
+  // masts, yards, sails
+  const sails = [];
+  for (const mx of [-3.5, 3.5]) {
+    add(new THREE.CylinderGeometry(0.16, 0.22, 9, 10), M.wood, mx, 10.5, 0, g);
+    for (const [yy, sl, sw] of [[11.5, 5.2, 4.6], [13.8, 4.2, 3.8]]) {
+      const yd = add(new THREE.CylinderGeometry(0.09, 0.09, sl, 8), M.wood, mx, yy, 0, g); yd.rotation.x = Math.PI / 2;
+      const s = add(new THREE.PlaneGeometry(sw, 2.2), sailM, mx, yy - 1.3, 0, g, { cast: false }); sails.push(s);
+    }
   }
+  // rigging stays
+  const V = (x, y, z) => new THREE.Vector3(x, y, z);
+  strut(V(-3.5, 14.8, 0), V(7.5, 6.8, 0), g); strut(V(3.5, 14.8, 0), V(-7, 7.5, 0), g);
+  strut(V(-3.5, 14.8, 0), V(3.5, 14.8, 0), g);
+  if (!ghost) {
+    // Dutch flag on the main mast + ship's wheel near the stern castle
+    add(new THREE.PlaneGeometry(1.2, 0.8), flagMat, -3.5, 15.1, 0, g, { cast: false });
+    const wheel = add(new THREE.TorusGeometry(0.55, 0.06, 8, 24), M.wood, -5.2, 6.9, -0.3, g); wheel.rotation.y = Math.PI / 2;
+    add(box(0.07, 1.1, 0.07), M.wood, -5.2, 6.9, -0.3, g);
+    add(box(0.07, 0.07, 1.1), M.wood, -5.2, 6.9, -0.3, g);
+    // cargo: barrels + a crate (kept clear of the narrator/crew spots)
+    add(new THREE.CylinderGeometry(0.45, 0.45, 0.9, 12), hullDark, 5.8, 6.45, -1.0, g);
+    add(new THREE.CylinderGeometry(0.45, 0.45, 0.9, 12), hullDark, 5.0, 6.45, -1.3, g);
+    add(tbox(0.9, 0.9, 0.9, 1), M.beam, -3.0, 6.45, -1.4, g);
+  }
+  return { group: g, sails };
 };
-bunting(-67.5, -9.2, -67.5, 2, DECK + 5.6); bunting(-56.5, -9.2, -56.5, 2, DECK + 5.6); bunting(-67.5, -9.2, -56.5, -9.2, DECK + 6.2);
-// stalls
-const stall = (x, z, col) => {
-  const g = new THREE.Group(); g.position.set(x, DECK, z); g.rotation.y = 0.4; world.add(g);
-  add(tbox(3, 2.2, 2.4, 2), M.plaster, 0, 1.1, 0, g);
-  const aw = add(tbox(3.4, 0.12, 2.8, 1), toon({ color: col }), 0, 2.5, 0.2, g); aw.rotation.x = 0.22;
-};
-stall(-70, 1.5, '#e84a4a'); stall(-71, -1, '#4a7ab8');
-// poster board "MIRACLE MIKE" near the stage
-const posterTex = (() => {
-  const c = document.createElement('canvas'); c.width = 512; c.height = 768; const g = c.getContext('2d');
-  g.fillStyle = '#f2e8c8'; g.fillRect(0, 0, 512, 768);
-  g.strokeStyle = '#b8282b'; g.lineWidth = 16; g.strokeRect(14, 14, 484, 740);
-  g.fillStyle = '#b8282b'; g.font = 'bold 74px Arial'; g.textAlign = 'center';
-  g.fillText('MIRACLE', 256, 130); g.fillText('MIKE', 256, 215);
-  g.fillStyle = '#2b2b2b'; g.font = 'bold 40px Arial';
-  g.fillText('THE HEADLESS', 256, 300); g.fillText('WONDER', 256, 350);
-  g.fillStyle = '#e8c96a';
-  g.beginPath(); g.moveTo(256, 420); g.lineTo(282, 480); g.lineTo(348, 480); g.lineTo(296, 520); g.lineTo(314, 585); g.lineTo(256, 545); g.lineTo(198, 585); g.lineTo(216, 520); g.lineTo(164, 480); g.lineTo(230, 480); g.closePath(); g.fill();
-  g.fillStyle = '#2b2b2b'; g.font = 'bold 34px Arial'; g.fillText('LIVE TODAY!', 256, 680);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-})();
-const posterMat = new THREE.MeshToonMaterial({ gradientMap: grad, map: posterTex });
-add(new THREE.PlaneGeometry(2.2, 3.3), posterMat, -53.5, DECK + 1.9, -4.5, world, { cast: false }).rotation.y = -0.5;
-// trees, hills, mountains (kept from the kit)
-const cypress = (x, z, h = 7, y = DECK) => { const g = new THREE.Group(); g.position.set(x, y, z); world.add(g); add(new THREE.CylinderGeometry(0.15, 0.2, 1, 6), M.trunk, 0, 0.5, 0, g); const c = add(new THREE.SphereGeometry(1, 10, 10), M.cypress, 0, 0.9 + h / 2, 0, g); c.scale.set(0.95, h / 2, 0.95); return g; };
-const pine = (x, z, h = 6, y = DECK) => { const g = new THREE.Group(); g.position.set(x, y, z); world.add(g); const t = add(new THREE.CylinderGeometry(0.2, 0.3, h, 6), M.trunk, 0, h / 2, 0, g); t.rotation.z = 0.08; const c = add(new THREE.SphereGeometry(1, 12, 8), M.pine, 0.3, h + 0.3, 0, g); c.scale.set(3.2, 1.1, 3.2); return g; };
-const rt = P.rng(44);
-for (let i = 0; i < 34; i++) { const x = -(24 + rt() * 70), z = (rt() - 0.5) * 120; if ((Math.abs(z) < 5 && x > -60) || (Math.abs(x + 60) < 14 && Math.abs(z + 3) < 10)) continue; (i % 3 ? cypress : pine)(x, z, 5 + rt() * 4); }
-for (let i = 0; i < 30; i++) { const x = 24 + rt() * 70, z = (rt() - 0.5) * 140; if ((Math.abs(z) < 5 && x < 60) || (Math.abs(x - 62) < 12 && Math.abs(z) < 10) || (Math.abs(x - 30) < 12 && Math.abs(z + 2) < 14)) continue; (i % 3 ? cypress : pine)(x, z, 5 + rt() * 4); }
-for (let i = 0; i < 26; i++) { const s = i % 2 ? 1 : -1; add(new THREE.SphereGeometry(0.9 + rt() * 0.8, 10, 8), M.bush, s * (21.5 + rt() * 12), DECK + 0.3, (rt() - 0.5) * 60, world).scale.y = 0.7; }
-for (let i = 0; i < 16; i++) { const a = rt() * Math.PI * 2, d = 160 + rt() * 160; const h = add(new THREE.SphereGeometry(40 + rt() * 40, 20, 10), i % 2 ? M.hill : M.hillFar, Math.cos(a) * d, -12, Math.sin(a) * d, world, { cast: false }); h.scale.y = 0.5 + rt() * 0.3; }
-for (let i = 0; i < 14; i++) { const a = rt() * Math.PI * 2, d = 520 + rt() * 200, hh = 120 + rt() * 120, r_ = 110 + rt() * 70; const g = new THREE.Group(); g.position.set(Math.cos(a) * d, -5, Math.sin(a) * d); world.add(g); add(new THREE.ConeGeometry(r_, hh, 7), M.mount, 0, hh / 2, 0, g, { cast: false }); add(new THREE.ConeGeometry(r_ * 0.3, hh * 0.3, 7), M.snow, 0, hh * 0.86, 0, g, { cast: false }); }
+const heroBuilt = buildShip(false);
+const heroShip = heroBuilt.group;
+const sails = heroBuilt.sails; // hero sails shiver in the storm (worldState)
+const ghostBuilt = buildShip(true);
+const ghostShip = ghostBuilt.group; ghostShip.position.set(-34, 0, -20); ghostShip.rotation.y = 0.7;
+// ghost glow: pale green halo behind the ghost ship (billboarded mesh, NOT a sprite:
+// a sprite writes its radial alpha into the ND pass and the ink pass turns it into a dark dome)
+const glowTex = P.tex(P.radial('140,230,200', 0.55));
+const glowMat = new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, depthWrite: false, fog: false, opacity: 0.55 });
+const glow = new THREE.Mesh(new THREE.PlaneGeometry(36, 20), glowMat); glow.position.set(-34, 8, -20); glow.userData.ndSkip = true; glow.renderOrder = -1; scene.add(glow);
+
+// ---- Cape of Good Hope (far +x) + a small islet ----
+const rock = toon({ color: '#5a5248' }), rockTop = toon({ color: '#5a7a42' });
+const cape = new THREE.Group(); cape.position.set(85, 0, -70); world.add(cape);
+add(new THREE.ConeGeometry(18, 14, 7), rock, 0, 7, 0, cape, { cast: false });
+add(new THREE.ConeGeometry(14, 11, 7), rock, 16, 5.5, -8, cape, { cast: false });
+add(new THREE.ConeGeometry(10, 9, 7), rock, -14, 4.5, 6, cape, { cast: false });
+const islet = new THREE.Group(); islet.position.set(45, 0, -70); world.add(islet);
+add(new THREE.ConeGeometry(8, 10, 7), rock, 0, 5, 0, islet, { cast: false });
 
 // clouds: painted billboards far away (no fog, no ink)
 const clouds = [];
@@ -224,7 +197,7 @@ const clouds = [];
     const c = document.createElement('canvas'); c.width = 600; c.height = 400; const pen = new T.Pen(c.getContext('2d')); pen.ol = 0;
     pen.g.translate(300, 200); pen.g.scale(1.4, 1.2); pen.g.translate(-300, -200); T.fxCloud(pen, i + 1);
     const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 0.667), new THREE.MeshBasicMaterial({ map: P.tex(c), transparent: true, fog: false, depthWrite: false }));
-    const a = r() * Math.PI * 2, d = 650 + r() * 250; m.position.set(Math.cos(a) * d, 120 + r() * 160, Math.sin(a) * d); m.scale.setScalar(160 + r() * 140);
+    const a = r() * Math.PI * 2, d = 650 + r() * 250; m.position.set(Math.cos(a) * d, 190 + r() * 160, Math.sin(a) * d); m.scale.setScalar(160 + r() * 140);
     m.userData.ndSkip = true; m.renderOrder = -1; scene.add(m); clouds.push(m);
   } }
 
@@ -323,9 +296,19 @@ function placeSun(L, focus) {
 }
 
 function worldState(S, f) {
-  // festival bunting sways; banner breathes
-  for (const fl of buntingFlags) { fl.rotation.z = Math.sin(f * 0.09 + fl.userData.ph) * 0.1; fl.position.y = fl.userData.baseY + Math.sin(f * 0.07 + fl.userData.ph) * 0.03; }
-  festBanner.rotation.x = Math.sin(f * 0.05) * 0.015;
+  // hero ship heels and pitches in the storm, gentle idle roll otherwise
+  const st = S.storm;
+  heroShip.rotation.z = Math.sin(f * 0.09) * (0.015 + 0.07 * st) + Math.sin(f * 0.05) * 0.01;
+  heroShip.rotation.x = Math.sin(f * 0.07 + 1) * (0.008 + 0.04 * st);
+  heroShip.position.y = Math.sin(f * 0.06) * (0.05 + 0.25 * st);
+  // ghost ship: slow drift + eerie bob + pulsing glow
+  ghostShip.position.x = S.ghostX;
+  ghostShip.position.y = Math.sin(f * 0.05 + 2) * 0.12;
+  ghostShip.rotation.z = Math.sin(f * 0.04) * 0.02;
+  glow.position.x = S.ghostX;
+  glowMat.opacity = 0.55 + 0.15 * Math.sin(f * 0.05);
+  // hero sails shiver a little in the storm
+  for (let i = 0; i < sails.length; i++) sails[i].rotation.z = Math.sin(f * 0.12 + i * 1.3) * 0.02 * st;
   waterU.t.value = f / 30;
 }
 
@@ -374,6 +357,7 @@ window.renderFrame = (f) => {
   helmetState(W_.helmet);
   sky.position.copy(camera.position);
   for (const c of clouds) c.quaternion.copy(camera.quaternion);
+  glow.quaternion.copy(camera.quaternion);
   // pass A: colour
   renderer.setRenderTarget(rtColor); renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.render(scene, camera);
   // pass B: normal + depth

@@ -2461,9 +2461,13 @@ export const OUTFITS = {
   civC: { tunic: "#5d8a3a", skin: "#c99067", hair: "#1e1714", stout: true },
   workA: { tunic: "#8a5d3b", skin: "#f5c9a0", cap: "#c2733a", apron: "#d8c9a6" },
   workB: { tunic: "#3f6a6f", skin: "#ecd0b6", cap: "#5b4a8a", moustache: "#4a3020" },
-  farmer: { tunic: "#b8322f", skin: "#f5c9a0", cap: "#d9b96a", apron: "#4a6a8a", moustache: "#4a3020", hair: "#5a3b2a", axe: true },
-  sciA: { tunic: "#e8e8e8", skin: "#f5c9a0", hair: "#8a8a8a", apron: "#f4f4f4" },
-  sciB: { tunic: "#e8e8e8", skin: "#c99067", hair: "#2b211c", moustache: "#2b211c" },
+  // ---- Flying Dutchman cast (17th-century sailors) ----
+  sailor: { tunic: "#3f6a8a", skin: "#e8b88a", cap: "#2b3a4a", beard: "#4a3020" },
+  captain: { tunic: "#2e2a36", cape: "#1e1a24", skin: "#f5c9a0", beard: "#2b211c", tricorn: true },
+  crewA: { tunic: "#8a6a42", skin: "#f5c9a0", hair: "#3b2a20" },
+  crewB: { tunic: "#5a7a6a", skin: "#c99067", cap: "#7a3a2a", moustache: "#2b211c" },
+  ghostA: { tunic: "#8a9a96", skin: "#cfe8dc", hair: "#e8f0e8" },
+  ghostB: { tunic: "#7a8a9a", skin: "#d8e8e0", hair: "#d8e0d8", beard: "#e8f0e8" },
 };
 
 /** galea: iron bowl, brass brow band, cheek guards, transverse red crest */
@@ -2501,6 +2505,27 @@ const cheeks = (p, H, cx, hc, light, ow, old, u) => {
     p.dot((x0 + x1) / 2, (y0 + y1) / 2 - 0.05 * H.b, 2.2 * u, BRASS);
   }
 };
+/** tricorn: three-cornered 17th-century captain's hat, black with gold trim (front view).
+ *  Wide brim with upturned sides + a low crown dome; drawn over the top of the head. */
+const tricorn = (p, H, cx, hc, light, thick, ow, u) => {
+  const GOLD = "#d9a845", HAT = "#1e1a24";
+  // crown dome behind the brim
+  const dome = ellPts(cx, hc - H.b * 0.62, 0.62 * H.a, 0.6 * H.b, 180, 360, 0, 32);
+  p.shadedFill(dome, HAT, mul(HAT, [0.7, 0.7, 0.78]), light, 0.6 * H.a, 0.3);
+  p.inkRing(dome, ow * 0.85, thick);
+  // brim: wide, sides folded sharply up, front corner dipping down — the tricorn silhouette
+  const brim = [
+    [cx - 1.38 * H.a, hc - 0.70 * H.b], [cx - 1.15 * H.a, hc - 1.22 * H.b], [cx - 0.45 * H.a, hc - 1.0 * H.b],
+    [cx + 0.45 * H.a, hc - 1.0 * H.b], [cx + 1.15 * H.a, hc - 1.22 * H.b], [cx + 1.38 * H.a, hc - 0.70 * H.b],
+    [cx + 0.85 * H.a, hc - 0.45 * H.b], [cx, hc - 0.28 * H.b], [cx - 0.85 * H.a, hc - 0.45 * H.b],
+  ];
+  p.shadedFill(brim, HAT, mul(HAT, [0.72, 0.72, 0.8]), light, 1.1 * H.a, 0.3);
+  p.inkRing(brim, ow * 0.9, thick);
+  // gold trim along the upturned top edge + cockade at the front
+  p.stroke([[cx - 1.15 * H.a, hc - 1.22 * H.b], [cx - 0.45 * H.a, hc - 1.0 * H.b], [cx + 0.45 * H.a, hc - 1.0 * H.b], [cx + 1.15 * H.a, hc - 1.22 * H.b]], 3 * u, GOLD);
+  p.ell(cx, hc - 1.04 * H.b, 5 * u, 5 * u, GOLD, 2 * u);
+};
+
 const cobweb = (p, cx, cy, r, u) => {
   const g = p.g; g.save(); g.globalAlpha = 0.8;
   for (let i = 0; i < 7; i++) { const a = -Math.PI * (0.05 + 0.9 * i / 6); p.stroke([[cx, cy], [cx + Math.cos(a) * r, cy + Math.sin(a) * r]], 1.1 * u, "#f2f2f2"); }
@@ -2563,9 +2588,9 @@ export const romanFront = (p, key, opts = {}) => {
   };
   const arms = [arm(-1, L), arm(1, R)];
   const drawArm = (a) => {
+    if (a.hand) return; // palm is drawn after the head, so it sits visibly ON the cheek
     p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol);
     const [hx, hy] = a.pts[2];
-    if (a.hand) return; // palm is drawn after the head, so it sits visibly ON the cheek
     p.dot(hx, hy, 5.5 * u);
     if (a.finger) { const dx = a.pts[2][0] - a.pts[1][0], dy = a.pts[2][1] - a.pts[1][1], l = Math.hypot(dx, dy); p.stroke([[hx, hy], [hx + dx / l * 14 * u, hy + dy / l * 14 * u]], 2.6 * u); }
     if (a.thumb) p.stroke([[hx, hy], [hx + Math.sign(hx - cx) * 6 * u, hy - 12 * u]], 2.6 * u);
@@ -2577,18 +2602,6 @@ export const romanFront = (p, key, opts = {}) => {
     const tip = [[s1[0] - 7 * u, s1[1] + 6 * u], [s1[0], s1[1] - 34 * u], [s1[0] + 7 * u, s1[1] + 6 * u], [s1[0], s1[1] + 14 * u]];
     p.poly(tip, old ? "#8b7c6a" : "#c9cfd6", 2 * u);
     if (web) cobweb(p, s1[0] - 2 * u, s1[1] + 60 * u, 70 * u, u);
-  }
-  // axe in the right hand (follows any arm pose: 'up' = raised, 'point' = swung down).
-  // Not drawn when the right hand is on the cheek — the handle would cross the face.
-  if (O.axe && R !== "cheek") {
-    const [hx, hy] = arms[1].pts[2], [ex, ey] = arms[1].pts[1];
-    const dx = hx - ex, dy = hy - ey, l = Math.hypot(dx, dy) || 1, ux = dx / l, uy = dy / l;
-    const top = [hx + ux * 95 * u, hy + uy * 95 * u], bot = [hx - ux * 34 * u, hy - uy * 34 * u];
-    p.band([bot, top], "#8a5a34", 4.5 * u, 1.4 * u, "round");
-    const px = -uy, py = ux;
-    const head = [[top[0] + px * 30 * u, top[1] + py * 30 * u], [top[0] + px * 34 * u, top[1] + py * 4 * u], [top[0] + px * 6 * u, top[1] + py * 2 * u], [top[0] - px * 2 * u, top[1] - py * 2 * u]];
-    p.poly(head, "#c9cfd6", 2 * u);
-    p.stroke([[top[0] + px * 30 * u, top[1] + py * 30 * u], [top[0] + px * 34 * u, top[1] + py * 4 * u]], 2 * u, "#ffffff88");
   }
   for (const a of arms) if (!a.front) drawArm(a);
   // torso
@@ -2663,6 +2676,7 @@ export const romanFront = (p, key, opts = {}) => {
     cheeks(p, H, cx, hc, light, ow, old, u);
   } else if (O.cap) hatOn(p, { hat: "cap", cap: O.cap, jacket: O.tunic }, hp, H, cx, hc, light, seed, facing, false);
   else if (O.hair) hatOn(p, { hat: "hair", hair: O.hair, jacket: O.tunic }, hp, H, cx, hc, light, seed, facing, false);
+  else if (O.tricorn) tricorn(p, H, cx, hc, light, thick, ow, u);
   else if (O.helmet && nohelmet) { // bald old head with white side tufts
     for (const s of [-1, 1]) p.ell(cx + s * 0.9 * H.a, hc - 0.1 * H.b, 0.22 * H.a, 0.3 * H.b, "#f4f1ea", 3 * u);
   }
@@ -2724,21 +2738,6 @@ export const fxZ = (p, t) => {
 };
 /** falling leaf */
 export const fxLeaf = (p, col) => { p.poly([[300, 380], [420, 470], [300, 620], [180, 470]], col, 14); p.stroke([[300, 400], [300, 600]], 8); };
-/** paper confetti: small coloured paper rectangles falling + tumbling (k 0..1 fall cycle) */
-export const fxConfetti = (p, k, seed = 0) => {
-  const g = p.g, cols = ["#e84a4a", "#e8c96a", "#5a9a4a", "#4a7ab8", "#c25a7a", "#f2e8c8"];
-  for (let j = 0; j < 12; j++) {
-    const ph = ((j * 0.618 + seed * 0.33) % 1);
-    const y = 70 + (((k + ph) % 1) * 780);
-    const x = 70 + ((j * 137 + seed * 211) % 460) + Math.sin((k + ph) * 9 + j) * 26;
-    const rot = j * 1.7 + seed * 0.9 + k * 5;
-    g.save(); g.translate(x, y); g.rotate(rot);
-    g.fillStyle = cols[(j + seed) % cols.length];
-    g.fillRect(-22, -13, 44, 26);
-    g.lineWidth = 3; g.strokeStyle = INK; g.strokeRect(-22, -13, 44, 26);
-    g.restore();
-  }
-};
 /** dust cloud puff (k 0..1 growth) */
 export const fxDust = (p, k, col = "#e8dcc4") => {
   const g = p.g; g.save(); g.globalAlpha = Math.max(0, 1 - k * k);
@@ -2751,137 +2750,11 @@ export const fxWood = (p, seed) => { p.poly([[200, 420], [400, 400], [420, 560],
 
 export const headCenter = (seed = 3) => { const H = headBlob(seed, 118, 0), HH = 2 * H.b; return 975 - 1.38 * HH - 1.08 * HH - H.b; };
 
-// ---------------- Mike the headless chicken (our own design) ----------------
-// Drawn on the 600x1000 design canvas, soles at y=975. Body ~355px tall (~0.8 m at s=1).
-// Headless by design: a clean feathered neck stump, never blood or gore.
-// opts: pose 'peck'|'stand'|'crow'|'walk', seed, step (walk phase 0..1), tilt, bob, facing.
-export const chickenFront = (p, opts = {}) => {
-  const { pose = "stand", seed = 5, step = 0, tilt = 0, bob = 0 } = opts;
-  const light = rad(-120), thick = thickAngle(light), ow = 10, cx = 300;
-  const FEATHER = "#ffffff", FEATHER_D = "#e8e2d4", LEG = "#e8912d", STUMP = "#e8a0a0";
-  const by = 830 - bob * 100; // body centre y
-  const rot = tilt + (pose === "peck" ? 16 : pose === "crow" ? -14 : 0);
-  p.rot = rot ? [rad(rot), cx, by] : null;
-  // tail fan: 5 feathers fanning up-left from the back, drawn behind the body.
-  // This is the read that says "chicken, not egg": a big raised feather fan, not 3 thin spikes.
-  for (let i = -2; i <= 2; i++) {
-    const a = rad([-168, -152, -136, -120, -104][i + 2]);
-    const L = 122 - Math.abs(i) * 11;
-    const bx = cx - 92, byy = by - 24;
-    const tx = bx + Math.cos(a) * L, ty = byy + Math.sin(a) * L;
-    const px = -Math.sin(a), py = Math.cos(a);
-    const col = i === 0 ? FEATHER : FEATHER_D;
-    p.poly([[bx - px * 13, byy - py * 13], [tx - px * 6, ty - py * 6], [tx + px * 6, ty + py * 6], [bx + px * 13, byy + py * 13]], col, 3);
-  }
-  // legs (orange, 3-toed feet at the soles)
-  for (const s of [-1, 1]) {
-    const up = pose === "walk" ? Math.max(0, Math.sin(Math.PI * 2 * (step + (s > 0 ? 0.5 : 0)))) * 26 : 0;
-    const hx = cx + s * 42, fx = cx + s * 48, fy = 975 - up;
-    p.stroke([[hx, by + 78], [fx, fy - 6]], 9, LEG);
-    p.stroke([[fx - 16, fy], [fx + 20, fy]], 7, LEG);
-    p.stroke([[fx, fy], [fx - 14, fy - 12]], 5, LEG);
-    p.stroke([[fx, fy], [fx + 16, fy - 10]], 5, LEG);
-  }
-  // body: LONG horizontal teardrop, not a vertical egg. Fat rounded chest at the
-  // front (right, asym), tapering back toward the raised tail (left), tilted so
-  // the tail end sits high and the breast dips forward.
-  const body = blobPts(cx, by, { a: 148, b: 76, nTop: 2.2, nBot: 2.6, egg: 0.05, asym: 0.14, rot: rad(6), noise: 0.01, seed: seed + 2 });
-  p.shadedFill(body, FEATHER, mul(FEATHER, [0.86, 0.86, 0.9]), light, 148, 0.35);
-  p.clip(body, () => {
-    // feather scallops
-    for (let r = 0; r < 4; r++) for (let k = 0; k < 6; k++) {
-      const fx = cx - 110 + k * 44 + (r % 2) * 20, fy = by - 48 + r * 30;
-      p.stroke(ellPts(fx, fy, 20, 10, 0, 180, 0, 10), 2.5, "#d8d2c2");
-    }
-    // breast curve: one big arc on the chest so the front reads as a breast, not an egg wall
-    p.stroke(ellPts(cx + 98, by + 2, 52, 60, -70, 80, 0, 14), 3, "#d8d2c2");
-  });
-  p.inkRing(body, ow, thick);
-  // folded wing: a FLAT leaf lying along the flank (long, low, feather-lined),
-  // merged with the body — never a separate round grey patch.
-  const wing = blobPts(cx + 52, by + 34, { a: 82, b: 30, nTop: 2.0, nBot: 2.4, egg: 0.1, asym: 0, rot: rad(pose === "crow" ? -38 : -18), noise: 0.01, seed: seed + 3 });
-  p.shadedFill(wing, FEATHER_D, mul(FEATHER_D, [0.82, 0.82, 0.86]), light, 82, 0.3);
-  p.clip(wing, () => {
-    for (let i = 0; i < 3; i++) p.stroke(ellPts(cx + 22 + i * 32, by + 30, 26, 12, 180, 360, -18, 8), 2.5, "#c9c2b0");
-  });
-  p.inkRing(wing, ow * 0.8, thick);
-  if (pose === "crow") { // far wing thrown up (flattened too)
-    const wing2 = blobPts(cx - 78, by - 18, { a: 64, b: 26, nTop: 2.0, nBot: 2.4, egg: 0.1, asym: 0, rot: rad(48), noise: 0.01, seed: seed + 4 });
-    p.shadedFill(wing2, FEATHER_D, mul(FEATHER_D, [0.82, 0.82, 0.86]), light, 64, 0.3);
-    p.inkRing(wing2, ow * 0.8, thick);
-  }
-  // neck stump: short clean neck, rounded pale cap, feather tufts around the base. No blood.
-  const nx = cx + 24, ny = by - 88;
-  p.poly(rrect(nx - 26, ny - 26, nx + 26, ny + 30, 12), FEATHER, 3);
-  p.ell(nx, ny - 26, 26, 12, STUMP, 3);
-  for (let i = -2; i <= 2; i++) p.ell(nx + i * 12, ny + 22, 9, 6, FEATHER_D, 0);
-  p.rot = null;
-};
-
-// ---------------- Mike seen from BEHIND (post-axe) ----------------
-// Same canvas/soles as chickenFront, but the back read: big tail fan up the
-// centre, folded wings on BOTH sides, feathered neck stub peeking above the
-// body with tufts — no beak, no face, no pink stump cap facing the camera.
-// opts: pose 'stand'|'crow'|'walk', seed, step, tilt, bob.
-export const chickenBack = (p, opts = {}) => {
-  const { pose = "stand", seed = 5, step = 0, tilt = 0, bob = 0 } = opts;
-  const light = rad(-120), thick = thickAngle(light), ow = 10, cx = 300;
-  const FEATHER = "#ffffff", FEATHER_D = "#e8e2d4", LEG = "#e8912d";
-  const by = 830 - bob * 100; // body centre y
-  const rot = tilt + (pose === "crow" ? -14 : 0);
-  p.rot = rot ? [rad(rot), cx, by] : null;
-  // legs (orange, 3-toed feet at the soles)
-  for (const s of [-1, 1]) {
-    const up = pose === "walk" ? Math.max(0, Math.sin(Math.PI * 2 * (step + (s > 0 ? 0.5 : 0)))) * 26 : 0;
-    const hx = cx + s * 42, fx = cx + s * 48, fy = 975 - up;
-    p.stroke([[hx, by + 78], [fx, fy - 6]], 9, LEG);
-    p.stroke([[fx - 16, fy], [fx + 20, fy]], 7, LEG);
-    p.stroke([[fx, fy], [fx - 14, fy - 12]], 5, LEG);
-    p.stroke([[fx, fy], [fx + 16, fy - 10]], 5, LEG);
-  }
-  // neck stub from behind: short feathered column rising behind the body top.
-  // Drawn before the body so only its tufted top peeks above the back.
-  p.poly(rrect(cx - 24, by - 122, cx + 24, by - 60, 12), FEATHER, 3);
-  // body: same horizontal teardrop as the front view, symmetric, shoulders wide
-  // (egg -0.12) tapering down toward the legs — never a vertical egg.
-  const body = blobPts(cx, by, { a: 138, b: 80, nTop: 2.2, nBot: 2.6, egg: -0.12, asym: 0, rot: 0, noise: 0.01, seed: seed + 2 });
-  p.shadedFill(body, FEATHER, mul(FEATHER, [0.86, 0.86, 0.9]), light, 118, 0.35);
-  p.clip(body, () => {
-    // feather scallops across the back
-    for (let r = 0; r < 4; r++) for (let k = 0; k < 5; k++) {
-      const fx = cx - 80 + k * 40 + (r % 2) * 18, fy = by - 55 + r * 32;
-      p.stroke(ellPts(fx, fy, 20, 10, 0, 180, 0, 10), 2.5, "#d8d2c2");
-    }
-  });
-  p.inkRing(body, ow, thick);
-  // tail fan: the dominant back-view feature, 5 feathers fanning up the centre
-  for (let i = -2; i <= 2; i++) {
-    const tipX = cx + i * 38, tipY = by - 168 + Math.abs(i) * 20, baseX = cx + i * 16;
-    const col = i === 0 ? FEATHER : FEATHER_D;
-    p.poly([[baseX - 13, by - 52], [tipX - 11, tipY + 22], [tipX, tipY], [tipX + 11, tipY + 22], [baseX + 13, by - 52]], col, 3);
-  }
-  // folded wings on BOTH sides, flattened (long flat leaves, not round patches)
-  for (const s of [-1, 1]) {
-    const wing = blobPts(cx + s * 72, by + 16, { a: 70, b: 28, nTop: 2.0, nBot: 2.4, egg: 0.1, asym: 0, rot: rad(s * 16), noise: 0.01, seed: seed + 3 });
-    p.shadedFill(wing, FEATHER_D, mul(FEATHER_D, [0.82, 0.82, 0.86]), light, 70, 0.3);
-    p.inkRing(wing, ow * 0.8, thick);
-  }
-  if (pose === "crow") { // both wings thrown up (flattened too)
-    for (const s of [-1, 1]) {
-      const wing2 = blobPts(cx + s * 84, by - 22, { a: 60, b: 24, nTop: 2.0, nBot: 2.4, egg: 0.1, asym: 0, rot: rad(s * 48), noise: 0.01, seed: seed + 4 });
-      p.shadedFill(wing2, FEATHER_D, mul(FEATHER_D, [0.82, 0.82, 0.86]), light, 60, 0.3);
-      p.inkRing(wing2, ow * 0.8, thick);
-    }
-  }
-  // feather tufts crowning the neck stub (no pink cap visible from behind)
-  for (let i = -2; i <= 2; i++) p.ell(cx + i * 12, by - 118, 9, 6, FEATHER_D, 0);
-  p.rot = null;
-};
-
-// ---------------- chalkboard diagram (chicken head, brain, brain stem) ----------------
-// Big board card: dark chalkboard + wooden frame + easel, drawn on the 600x1000 canvas.
-// opts: cut (0..1) — how far the axe-cut highlight / brain-stem glow has progressed.
-export const diagramBoard = (p, opts = {}) => {
+// ---------------- Flying Dutchman: mirage diagram board, letter, lightning, rain ----------------
+// Chalkboard diagram for the fatamorgana explanation: sun -> light ray bends at the
+// sea surface -> reflected ray -> an inverted ghost-ship image above the horizon.
+// opts: cut (0..1) — how far the mirage image / PANTULAN highlight has appeared.
+export const mirageBoard = (p, opts = {}) => {
   const { cut = 1 } = opts;
   const light = rad(-120), thick = thickAngle(light), ow = 6;
   // easel legs + tray
@@ -2893,39 +2766,80 @@ export const diagramBoard = (p, opts = {}) => {
   p.gradFill(bd, "#2a3a2e", "#1c2a20", light);
   p.poly(bd, "#8a6a42", 10);
   p.poly(rrect(82, 102, 518, 548, 6), null, 3);
-  // chalk chicken-head profile (side view, facing left)
   const g = p.g;
-  g.save(); g.strokeStyle = "#f2f2e8"; g.lineWidth = 7; g.lineJoin = "round"; g.lineCap = "round";
-  g.beginPath();
-  g.moveTo(180, 480); // back of neck
-  g.bezierCurveTo(160, 380, 170, 300, 220, 250); // back of head
-  g.bezierCurveTo(260, 210, 330, 200, 380, 230); // crown
-  g.bezierCurveTo(430, 255, 450, 300, 440, 340); // forehead to beak base
-  g.lineTo(480, 360); g.lineTo(440, 385); // beak (closed)
-  g.bezierCurveTo(430, 430, 400, 470, 350, 490); // jaw to throat
-  g.bezierCurveTo(300, 505, 230, 500, 180, 480);
+  g.save(); g.strokeStyle = "#f2f2e8"; g.lineWidth = 6; g.lineJoin = "round"; g.lineCap = "round";
+  // sun (top-left) with rays
+  g.beginPath(); g.arc(150, 170, 30, 0, 7); g.stroke();
+  for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; g.beginPath(); g.moveTo(150 + Math.cos(a) * 40, 170 + Math.sin(a) * 40); g.lineTo(150 + Math.cos(a) * 52, 170 + Math.sin(a) * 52); g.stroke(); }
+  // sea surface (wavy horizontal line)
+  g.beginPath(); g.moveTo(100, 400);
+  for (let x = 100; x <= 500; x += 20) g.quadraticCurveTo(x + 10, 392, x + 20, 400);
   g.stroke();
-  // brain (pink chalk) at the back of the head — two-lobed, folded, not round
-  g.fillStyle = "#e8a0b8";
-  g.beginPath(); g.ellipse(232, 296, 46, 40, -0.2, 0, 7); g.ellipse(278, 306, 46, 38, -0.2, 0, 7); g.fill();
-  g.strokeStyle = "#c97a96"; g.lineWidth = 3;
-  g.beginPath(); g.ellipse(232, 296, 46, 40, -0.2, 0, 7); g.stroke();
-  g.beginPath(); g.ellipse(278, 306, 46, 38, -0.2, 0, 7); g.stroke();
-  g.beginPath(); g.moveTo(200, 282); g.quadraticCurveTo(250, 262, 300, 288); g.moveTo(200, 312); g.quadraticCurveTo(255, 292, 310, 316); g.moveTo(215, 332); g.quadraticCurveTo(260, 318, 295, 334); g.stroke();
-  // brain stem down the neck (glows in as cut progresses)
-  g.save(); g.globalAlpha = 0.35 + 0.65 * cut;
-  g.strokeStyle = "#f2a0b8"; g.lineWidth = 10;
-  g.beginPath(); g.moveTo(255, 345); g.bezierCurveTo(250, 400, 245, 440, 240, 480); g.stroke();
+  g.beginPath(); g.moveTo(120, 430);
+  for (let x = 120; x <= 480; x += 24) g.quadraticCurveTo(x + 12, 424, x + 24, 430);
+  g.stroke();
+  // light ray: sun -> bend point on the sea (dashed), then reflected ray up-right
+  g.save(); g.setLineDash([12, 10]); g.lineWidth = 5;
+  g.beginPath(); g.moveTo(185, 195); g.lineTo(300, 400); g.stroke();
   g.restore();
-  // dashed red axe-cut line through the front of the head
-  g.save(); g.strokeStyle = "#e84a4a"; g.lineWidth = 5; g.setLineDash([16, 12]);
-  g.beginPath(); g.moveTo(345, 195); g.lineTo(330, 505); g.stroke(); g.restore();
+  g.save(); g.globalAlpha = 0.3 + 0.7 * cut; g.strokeStyle = "#ffe9a8"; g.lineWidth = 5;
+  g.setLineDash([12, 10]);
+  g.beginPath(); g.moveTo(300, 400); g.lineTo(420, 290); g.stroke();
+  g.restore();
+  // real ship on the horizon (solid chalk silhouette)
+  g.fillStyle = "#f2f2e8";
+  g.beginPath(); g.moveTo(330, 400); g.lineTo(330, 350); g.lineTo(340, 350); g.lineTo(340, 330); g.lineTo(346, 330); g.lineTo(346, 350); g.lineTo(360, 350); g.lineTo(360, 400); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(320, 400); g.lineTo(370, 400); g.lineTo(360, 412); g.lineTo(330, 412); g.closePath(); g.fill();
+  // mirage image: the same ship, INVERTED and faint, floating above the horizon
+  g.save(); g.globalAlpha = 0.25 + 0.6 * cut; g.strokeStyle = "#a8e8d8"; g.lineWidth = 4; g.setLineDash([8, 8]);
+  g.beginPath(); g.moveTo(420, 290); g.lineTo(420, 250); g.lineTo(430, 250); g.lineTo(430, 270); g.lineTo(440, 270); g.lineTo(440, 290); g.closePath(); g.stroke();
+  g.beginPath(); g.moveTo(410, 290); g.lineTo(450, 290); g.lineTo(442, 280); g.lineTo(418, 280); g.closePath(); g.stroke();
+  g.restore();
   // chalk labels (read left to right, never mirrored)
-  g.fillStyle = "#f2f2e8"; g.font = "bold 34px Arial"; g.textAlign = "left";
-  g.fillText("OTAK", 130, 170);
-  g.font = "bold 30px Arial"; g.fillText("BATANG OTAK", 265, 520);
-  g.font = "bold 26px Arial"; g.fillStyle = "#e8a0b8";
-  g.fillText("tetap utuh", 310, 445);
+  g.fillStyle = "#f2f2e8"; g.font = "bold 32px Arial"; g.textAlign = "left";
+  g.fillText("CAHAYA", 100, 130);
+  g.save(); g.globalAlpha = 0.3 + 0.7 * cut; g.fillStyle = "#ffe9a8"; g.font = "bold 30px Arial";
+  g.fillText("PANTULAN", 300, 470); g.restore();
+  g.fillStyle = "#a8e8d8"; g.font = "bold 34px Arial"; g.textAlign = "center";
+  g.fillText("FATAMORGANA", 300, 530);
   g.restore();
   p.inkRing(bd, ow, thick);
+};
+
+/** a ghost letter: cream paper, folded corner, handwriting lines, red wax seal */
+export const fxLetter = (p) => {
+  const g = p.g;
+  g.save(); g.translate(300, 500); g.rotate(-0.12);
+  g.fillStyle = "#f2e8c8"; g.strokeStyle = INK; g.lineWidth = 8; g.lineJoin = "round";
+  g.beginPath(); g.rect(-130, -170, 260, 340); g.fill(); g.stroke();
+  g.beginPath(); g.moveTo(130, -170); g.lineTo(70, -110); g.lineTo(130, -110); g.closePath();
+  g.fillStyle = "#e2d4ae"; g.fill(); g.stroke();
+  g.strokeStyle = "#5a4a3a"; g.lineWidth = 5; g.lineCap = "round";
+  for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(-100, -90 + i * 52); g.lineTo(100 - (i % 2) * 30, -90 + i * 52); g.stroke(); }
+  g.fillStyle = "#b8282b"; g.beginPath(); g.arc(72, 118, 30, 0, 7); g.fill();
+  g.strokeStyle = "#8a1c22"; g.lineWidth = 4; g.beginPath(); g.arc(72, 118, 22, 0, 7); g.stroke();
+  g.fillStyle = "#e8c96a"; g.font = "bold 34px Georgia, serif"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText("V", 72, 120);
+  g.restore();
+};
+
+/** lightning bolt: jagged white core + warm glow, fades with t (0..1) */
+export const fxBolt = (p, t) => {
+  const g = p.g, a = Math.max(0, 1 - t);
+  const pts = [[300, 60], [260, 300], [310, 330], [240, 560], [300, 590], [255, 800], [310, 830]];
+  g.save(); g.globalAlpha = a; g.lineJoin = "round"; g.lineCap = "round";
+  g.strokeStyle = "#ffe9a8"; g.lineWidth = 34; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke();
+  g.strokeStyle = "#ffffff"; g.lineWidth = 14; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke();
+  g.restore();
+};
+
+/** slanted rain streaks; t (0..1) scrolls the drops down the card */
+export const fxRain = (p, t, seed = 0) => {
+  const g = p.g;
+  g.save(); g.strokeStyle = "#cfe0ee"; g.lineWidth = 5; g.lineCap = "round"; g.globalAlpha = 0.55;
+  for (let i = 0; i < 9; i++) {
+    const x = 40 + ((i * 67 + seed * 131) % 520), y0 = ((t * 900 + i * 173) % 900) - 40;
+    g.beginPath(); g.moveTo(x, y0); g.lineTo(x - 42, y0 + 120); g.stroke();
+  }
+  g.restore();
 };
