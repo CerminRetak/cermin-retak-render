@@ -9,7 +9,7 @@ import { ctex, grassHD, beamHD, cloudHD, rep } from "./paint";
 import { LIGHTS, LOOK } from "./lights";
 import { TONE, CHAR, untone } from "./shade";
 import { NOINK } from "./ink";
-import { Pool, Actor, Fx, SU } from "./dcast";
+import { Pool, Actor, SU } from "./dcast";
 import { flat, rbox, dust, lightCone } from "./pbrkit";
 import { FPS } from "./story";
 
@@ -55,12 +55,6 @@ const haloTex = () => ctex("moonHalo", 256, 256, (g) => {
   }
   g.putImageData(im, 0, 0);
 });
-const mistTex = () => ctex("mist", 256, 256, (g) => {
-  const gr = g.createRadialGradient(128, 128, 10, 128, 128, 128);
-  gr.addColorStop(0, "rgba(255,255,255,0.85)"); gr.addColorStop(0.6, "rgba(255,255,255,0.28)"); gr.addColorStop(1, "rgba(255,255,255,0)");
-  g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
-});
-
 /** moon direction (fixed in the world: low behind-left, so the disc is IN the wide shots near the top) */
 const MOON_DIR = new THREE.Vector3(-0.5, 0.3, -0.8).normalize();
 
@@ -75,7 +69,6 @@ export class World {
   private moonDisc: THREE.Sprite; private moonHalo: THREE.Sprite;
   private tree = new THREE.Group();
   private clouds: THREE.Mesh[] = [];
-  private mists: Fx[] = [];
   private fireflies: ReturnType<typeof dust>;
   private flashBeam: THREE.Mesh; private flashGlow: THREE.Sprite; private flashBody: THREE.Mesh;
   private groundFlashBeam: THREE.Mesh; private groundFlashGlow: THREE.Sprite; private groundFlashBody: THREE.Mesh;
@@ -217,18 +210,10 @@ export class World {
     makeHouse(13, -19, -0.2, 5, 3, 4.5, "#5a4a3a", true);
     makeHouse(21, -11, -0.5, 5.5, 3.2, 4.5, "#4a3a30", false);
 
-    // ---- fireflies + mist ----
+    // ---- fireflies ----
     this.fireflies = dust(70, [34, 7, 24], "#a8e06a", 4);
     this.fireflies.pts.position.set(0, 3, -8);
     R.add(this.fireflies.pts);
-    const mistT = mistTex();
-    for (let i = 0; i < 4; i++) {
-      const fx = new Fx(R);
-      fx.use(true);
-      fx.soft.map = mistT;
-      fx.soft.opacity = 0.2;
-      this.mists.push(fx);
-    }
 
     // ---- flashlight (held by Pak Darman) + dropped flashlight (F6) ----
     // lightCone's axis is -y (apex at origin, base below); bake rotateX(-90 deg) so the beam
@@ -324,20 +309,8 @@ export class World {
       const m = this.clouds[i];
       m.lookAt(cam.position.x, m.position.y, cam.position.z);
     }
-    // ---- fireflies + mist drift ----
+    // ---- fireflies ----
     this.fireflies.update(t, 1920);
-    this.frustum.setFromProjectionMatrix(this.m4.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
-    for (let i = 0; i < this.mists.length; i++) {
-      const fx = this.mists[i];
-      const mx = -12 + i * 8 + Math.sin(t * 0.12 + i * 1.7) * 3;
-      const mz = -14 + ((i * 5) % 12);
-      const inView = this.frustum.intersectsSphere(this.sph.set(this.v.set(mx, 1.0, mz), 6));
-      fx.mesh.visible = inView;
-      if (!inView) continue;
-      fx.mesh.position.set(mx, 0.9 + (i % 3) * 0.35, mz);
-      fx.mesh.quaternion.copy(cam.quaternion);
-      fx.mesh.scale.set(13 + (i % 3) * 4, 5 + (i % 2) * 2, 1);
-    }
     // ---- cast ----
     const place = (a: Actor, x: number, y: number, z: number, outfit: typeof KUNTILANAK, expr: Expr, seed: number,
       opts: { mode?: "march" | "stroll" | "stand"; phase?: number; scale?: number; hairVeil?: boolean } = {}) => {
