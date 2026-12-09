@@ -4,6 +4,18 @@ Repo: https://github.com/CerminRetak/cermin-retak-render (publik, akun CerminRet
 Proyek aktif: **Flying Dutchman v2** — Remotion, komposisi `Dutchman`,
 1350 frame @30fps, 1080x1920, VO `src/videos/dutchman/voice/voice.mp3` (44,47 dtk).
 
+> **Proyek aktif ke-3 (2026-12-09): Kuntilanak Pohon Beringin Bagian 2 "Senter yang Menyala Sendiri"** —
+> lanjutan Ep 1 (Ajayy ACC "gas" 2026-12-09 17:32 WIB). Komposisi `KuntilanakEp2`,
+> 1380 frame @30fps (46,0 dtk), 1080x1920, VO `src/videos/kuntilanak-ep2/voice/voice.mp3`
+> (45,47 dtk, `avocado_v2:vdc_2561`, speed 140). Dunia sama seperti Ep 1 + karakter baru
+> Budi (anak Pak Darman, varian rig Darman) + prop sandal. Naskah + VO di
+> `~/shorts/kuntilanak-ep2/`; komposisi di `src/videos/kuntilanak-ep2/`; draf
+> `~/workspace/animator-kit-project/kuntilanak-ep2-draft.md`; tracker
+> `~/workspace/animator-kit-project/PRODUKSI-KUNTILANAK.md`.
+> Cara run: sama seperti Ep 1, ganti input `composition=KuntilanakEp2`,
+> `total_frames=1380`, `label=kuntilanak-ep2`,
+> `voice_file=src/videos/kuntilanak-ep2/voice/voice.mp3`.
+
 > **Proyek aktif ke-2 (2026-12-09): Kuntilanak Pohon Beringin** — konten sampingan
 > kartun baru (BUKAN render ulang Dutchman; Ajayy memerintahkan ceritanya dibedakan).
 > Komposisi `Kuntilanak`, 1320 frame @30fps (44,0 dtk), 1080x1920,
