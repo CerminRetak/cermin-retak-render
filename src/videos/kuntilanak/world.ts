@@ -4,17 +4,19 @@
 // One three.js scene, posed per frame from the flow timeline (story.ts).
 // Implements FlowWorld: root + update(id, f, cam, scene) -> focus point.
 import * as THREE from "three";
-import { Pen, bodyFront, KUNTILANAK, PAKDARMAN, Expr } from "./toon";
+import { Pen, bodyFront, rightHandDesign, KUNTILANAK, PAKDARMAN, Expr } from "./toon";
 import { lam, V, boxGeo } from "./build";
 import { ctex, grassHD, beamHD, cloudHD, rep } from "./paint";
 import { LIGHTS, LOOK } from "./lights";
 import { TONE, CHAR, untone } from "./shade";
 import { NOINK } from "./ink";
-import { Pool, Actor, Fx } from "./dcast";
+import { Pool, Actor, Fx, SU } from "./dcast";
 import { flat, rbox, dust, lightCone } from "./pbrkit";
 import { FPS } from "./story";
 
 type V3 = [number, number, number];
+/** unit up vector (flashlight body orientation) */
+const UP = new THREE.Vector3(0, 1, 0);
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const smooth = (x: number) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
 const q = (v: number, n = 120) => Math.round(v * n) / n;
@@ -233,6 +235,9 @@ export class World {
     // axis is +z, then aim with lookAt() — unambiguous, no euler sign guessing.
     this.flashBeam = lightCone(0.6, 5, "#ffe9a8", 0.25);
     this.flashBeam.geometry.rotateX(-Math.PI / 2);
+    // NOINK: the beam cone must never be inked — its silhouette/crease edges render as thin
+    // black "strings" when the cone points near the camera (Ep 1 F5 defect).
+    this.flashBeam.layers.set(NOINK);
     this.flashBeam.visible = false;
     R.add(this.flashBeam);
     this.flashGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex(), color: new THREE.Color(1.4, 1.1, 0.6), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
@@ -243,6 +248,7 @@ export class World {
     R.add(this.flashBody);
     this.groundFlashBeam = lightCone(0.5, 4, "#ffe9a8", 0.25);
     this.groundFlashBeam.geometry.rotateX(-Math.PI / 2);
+    this.groundFlashBeam.layers.set(NOINK);
     this.groundFlashBeam.visible = false;
     R.add(this.groundFlashBeam);
     this.groundFlashGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex(), color: new THREE.Color(1.4, 1.1, 0.6), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
@@ -348,23 +354,41 @@ export class World {
     const showDar = id === 3 || id === 5;
     this.darman.mesh.visible = showDar;
     let dz = -2;
+    let darMode: "march" | "stroll" | "stand" = "stand";
+    let darPhase = 66 * 0.028;
     if (showDar) {
       dz = this.darmanZ(id, f);
       const walking = id === 3 && f < 438;
-      const mode = id === 5 ? "march" : walking ? "stroll" : "stand";
-      const phase = id === 5 ? (f - 789) * 0.05 : walking ? (f - 372) * 0.028 : 66 * 0.028;
-      place(this.darman, PATH_X, 0, dz, PAKDARMAN, this.exprDarman(id, f), 41, { mode, phase });
+      darMode = id === 5 ? "march" : walking ? "stroll" : "stand";
+      darPhase = id === 5 ? (f - 789) * 0.05 : walking ? (f - 372) * 0.028 : 66 * 0.028;
+      place(this.darman, PATH_X, 0, dz, PAKDARMAN, this.exprDarman(id, f), 41, { mode: darMode, phase: darPhase });
     }
-    // ---- flashlight in Darman's right hand (F3 toward the tree, F5 toward his run) ----
+    // ---- flashlight in Darman's right hand (F3 toward the tree, F5 down the path ahead) ----
+    // Anchored to the DRAWN right hand via rightHandDesign (mirrors bodyFront's arm math
+    // incl. walk bob + sway) so the flashlight swings with the arm instead of floating at a
+    // fixed offset — the Ep 1 defect (f500/f890: flashlight at a fixed (PATH_X-0.42, 1.15)
+    // while the hands hung/swung elsewhere). Beam target F5 is down the path ahead, never at
+    // the camera: a cone aimed at the camera reads as a floating disc / thin lines.
     const showFlash = showDar;
     this.flashBeam.visible = showFlash; this.flashGlow.visible = showFlash; this.flashBody.visible = showFlash;
     if (showFlash) {
-      const hx = PATH_X - 0.42, hy = 1.15, hz = dz + 0.25;
-      this.flashBody.position.set(hx, hy, hz);
-      this.flashBody.rotation.set(id === 3 ? Math.PI / 2.3 : -Math.PI / 2.3, 0, 0);
-      this.flashGlow.position.set(hx, hy, hz);
-      this.flashBeam.position.set(hx, hy, hz);
-      this.flashBeam.lookAt(id === 3 ? 0 : PATH_X, 1.0, id === 3 ? -9 : dz + 8);
+      const [hx, hy] = rightHandDesign(PAKDARMAN, { mode: darMode, phase: darPhase, seed: 41 });
+      // design (600x1000, y down, sole at 975) -> card-local metres -> world, same transform
+      // as the card mesh (yaw faces the camera, scale 1), +5 cm toward the camera so the grip
+      // reads in front of the hand instead of embedded in the card plane
+      const yaw = Math.atan2(cam.position.x - PATH_X, cam.position.z - dz);
+      const lx = (hx - 300) * SU, ly = (975 - hy) * SU;
+      const fx = Math.sin(yaw), fz = Math.cos(yaw);
+      const px = PATH_X + lx * Math.cos(yaw) + fx * 0.05;
+      const py = ly;
+      const pz = dz - lx * Math.sin(yaw) + fz * 0.05;
+      this.flashBody.position.set(px, py, pz);
+      this.flashGlow.position.set(px, py, pz);
+      this.flashBeam.position.set(px, py, pz);
+      const tx = id === 3 ? 0 : PATH_X + 0.4, ty = id === 3 ? 1.0 : 0.15, tz = id === 3 ? -9 : dz + 5.5;
+      this.flashBeam.lookAt(tx, ty, tz);
+      // orient the body along the beam so the grip reads (cylinder Y-axis -> beam dir)
+      this.flashBody.quaternion.setFromUnitVectors(UP, this.v.set(tx - px, ty - py, tz - pz).normalize());
     }
     // ---- dropped flashlight under the tree (F6 only) ----
     const showGround = id === 6;

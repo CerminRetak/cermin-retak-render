@@ -633,6 +633,31 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   p.rot = null;
 };
 
+/** Right-hand design point [x, y] (600x1000 canvas) for the hanging right arm — the hand that
+ *  holds the flashlight. Mirrors bodyFront's hang(-1, -sw) exactly (same bob, sway and body
+ *  rotation about the hips), so a 3D prop placed at this point lands ON the drawn hand instead
+ *  of floating at a fixed offset (the Ep 1 defect: flashlight at a fixed offset while the arms
+ *  swing with the walk cycle). KEEP IN SYNC with bodyFront: if the arm math changes, this must
+ *  change too. side=-1 is the card's right hand (screen-left when facing the camera). */
+export const rightHandDesign = (o: Outfit, opts: { mode?: "march" | "stroll" | "stand"; phase?: number; seed?: number; facing?: number; tilt?: number }): P2 => {
+  const { mode = "march", phase = 0, seed = 1, facing = 0, tilt = 0 } = opts;
+  const Bd = BUILD[o.build ?? "adult"], two = Math.PI * 2;
+  const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
+  const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
+  const bob = mode === "march" ? 0.025 * tall * Math.cos(2 * two * phase) : mode === "stroll" ? 0.015 * tall * Math.cos(2 * two * phase) : 0;
+  const torsoBot = sole - Bd.legs * HH + bob;
+  const chin = torsoBot - Bd.torso * HH, hipY = torsoBot - 0.12 * HH;
+  const Ta = ((Bd.tw / 2) * W) / 1.06, tcx = 300 + 3 * u * facing;
+  const sw = mode === "march" || mode === "stroll" ? Math.sin(two * phase) : 0;
+  // hang(-1, -sw): shoulder S = [tcx - 0.85*Ta, chin + 0.12*HH]; hand = 3rd point of the arm polyline
+  const ex = tcx - (1.12 * Ta + 4 * u);
+  const hx = ex - 3 * u + 6 * u * Math.max(0, -sw) - 4 * u * Math.max(0, sw);
+  const hy = chin + 1.04 * HH - Math.abs(sw) * 9 * u;
+  const sway = mode === "march" ? 1.6 * Math.sin(two * phase) : mode === "stroll" ? 1.0 * Math.sin(two * phase) : 0;
+  const A = tilt + sway;
+  return A ? rotAbout([hx, hy], rad(A), [300, hipY]) : [hx, hy];
+};
+
 export type SideOpts = {
   phase?: number; expr?: Expr; mode?: "march" | "stand" | "swing" | "push"; blink?: boolean | number; stomp?: number; pose?: number;
   /** step length as a multiple of 0.8 m (370 units): matches 1.6 m/s at 2 steps/s; scale by the view's foreshortening */

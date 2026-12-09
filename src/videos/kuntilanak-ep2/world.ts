@@ -3,17 +3,19 @@
 // One three.js scene, posed per frame from the flow timeline (story.ts).
 // Implements FlowWorld: root + update(id, f, cam, scene) -> focus point.
 import * as THREE from "three";
-import { Pen, bodyFront, KUNTILANAK, BUDI, Expr } from "./toon";
+import { Pen, bodyFront, rightHandDesign, KUNTILANAK, BUDI, Expr } from "./toon";
 import { lam, V, boxGeo } from "./build";
 import { ctex, grassHD, beamHD, cloudHD, rep } from "./paint";
 import { LIGHTS, LOOK } from "./lights";
 import { TONE, CHAR, untone } from "./shade";
 import { NOINK } from "./ink";
-import { Pool, Actor, Fx } from "./dcast";
+import { Pool, Actor, Fx, SU } from "./dcast";
 import { flat, rbox, dust, lightCone } from "./pbrkit";
 import { FPS } from "./story";
 
 type V3 = [number, number, number];
+/** unit up vector (flashlight body orientation) */
+const UP = new THREE.Vector3(0, 1, 0);
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const smooth = (x: number) => { const u = clamp01(x); return u * u * (3 - 2 * u); };
 const q = (v: number, n = 120) => Math.round(v * n) / n;
@@ -233,6 +235,9 @@ export class World {
     // axis is +z, then aim with lookAt() — unambiguous, no euler sign guessing.
     this.flashBeam = lightCone(0.6, 5, "#ffe9a8", 0.25);
     this.flashBeam.geometry.rotateX(-Math.PI / 2);
+    // NOINK: the beam cone must never be inked — its silhouette/crease edges render as thin
+    // black "strings" when the cone points near the camera (Ep 1 F5 defect).
+    this.flashBeam.layers.set(NOINK);
     this.flashBeam.visible = false;
     R.add(this.flashBeam);
     this.flashGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex(), color: new THREE.Color(1.4, 1.1, 0.6), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
@@ -243,6 +248,7 @@ export class World {
     R.add(this.flashBody);
     this.groundFlashBeam = lightCone(0.5, 4, "#ffe9a8", 0.25);
     this.groundFlashBeam.geometry.rotateX(-Math.PI / 2);
+    this.groundFlashBeam.layers.set(NOINK);
     this.groundFlashBeam.visible = false;
     R.add(this.groundFlashBeam);
     this.groundFlashGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex(), color: new THREE.Color(1.4, 1.1, 0.6), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
@@ -370,27 +376,43 @@ export class World {
     const showBudi = id === 2 || id === 4 || id === 6;
     this.budi.mesh.visible = showBudi;
     let bz = -1;
+    let budiMode: "march" | "stroll" | "stand" = "stand";
+    let budiPhase = 112 * 0.028;
     if (showBudi) {
       bz = this.budiZ(id, f);
       const walking = id === 2;
-      const mode = id === 6 ? "march" : walking ? "stroll" : "stand";
-      const phase = id === 6 ? (f - 911) * 0.05 : walking ? (f - 231) * 0.028 : 112 * 0.028;
-      place(this.budi, PATH_X, 0, bz, BUDI, this.exprBudi(id, f), 51, { mode, phase, scale: 0.95 });
+      budiMode = id === 6 ? "march" : walking ? "stroll" : "stand";
+      budiPhase = id === 6 ? (f - 911) * 0.05 : walking ? (f - 231) * 0.028 : 112 * 0.028;
+      place(this.budi, PATH_X, 0, bz, BUDI, this.exprBudi(id, f), 51, { mode: budiMode, phase: budiPhase, scale: 0.95 });
     }
     // ---- flashlight in Budi's right hand: F4 beam spins up to the top branch on its own, F6 dead ----
+    // Anchored to the DRAWN right hand via rightHandDesign (mirrors bodyFront's arm math
+    // incl. walk bob + sway, scale 0.95 like the card) so the flashlight swings with the arm
+    // instead of floating at a fixed offset — the Ep 1 defect, must not repeat in Ep 2.
     const showHeldBody = id === 4 || id === 6;
     const showHeldBeam = id === 4;
     this.flashBeam.visible = showHeldBeam; this.flashGlow.visible = showHeldBeam; this.flashBody.visible = showHeldBody;
     if (showHeldBody) {
-      const hx = PATH_X - 0.42, hy = 1.15, hz = bz + 0.25;
-      this.flashBody.position.set(hx, hy, hz);
-      this.flashBody.rotation.set(id === 4 ? Math.PI / 2.3 : -Math.PI / 2.3, 0, 0);
-      this.flashGlow.position.set(hx, hy, hz);
-      this.flashBeam.position.set(hx, hy, hz);
+      const [hx, hy] = rightHandDesign(BUDI, { mode: budiMode, phase: budiPhase, seed: 51 });
+      const yaw = Math.atan2(cam.position.x - PATH_X, cam.position.z - bz);
+      const lx = (hx - 300) * SU * 0.95, ly = (975 - hy) * SU * 0.95;
+      const fx = Math.sin(yaw), fz = Math.cos(yaw);
+      const px = PATH_X + lx * Math.cos(yaw) + fx * 0.05;
+      const py = ly;
+      const pz = bz - lx * Math.sin(yaw) + fz * 0.05;
+      this.flashBody.position.set(px, py, pz);
+      this.flashGlow.position.set(px, py, pz);
+      this.flashBeam.position.set(px, py, pz);
       if (id === 4) {
         // beam spins on its own: from the tree base up to the highest branch (f ~540-650)
         const spin = smooth((f - 540) / 110);
-        this.flashBeam.lookAt(0 + 0.6 * spin, 0.5 + 8.5 * spin, -9 - 1.5 * spin);
+        const tx = 0 + 0.6 * spin, ty = 0.5 + 8.5 * spin, tz = -9 - 1.5 * spin;
+        this.flashBeam.lookAt(tx, ty, tz);
+        this.flashBody.quaternion.setFromUnitVectors(UP, this.v.set(tx - px, ty - py, tz - pz).normalize());
+      } else {
+        // F6: dead flashlight carried while running — point it forward-down along the run,
+        // never leave the F4 (branch) orientation stuck on the body
+        this.flashBody.quaternion.setFromUnitVectors(UP, this.v.set(0.2, -0.35, 1).normalize());
       }
     }
     // ---- dropped flashlight under the tree: F1 glow in the wide, F3 CU, F7 glow again ----
