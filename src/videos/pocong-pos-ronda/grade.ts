@@ -173,7 +173,10 @@ export const GRADE_GOLDEN2: GradeParams = {
 export const GRADE_NIGHT: GradeParams = {
   ky: [0, 0.085, 0.26, 0.56, 0.82, 0.95, 1],
   sat: [1.0, 1.1, 1.0],
-  tintS: [0.045, 0.006], tintM: [0.01, 0.002], tintH: [0, 0],
+  // SHADOW-TINT FIX (Ajayy 2026-12-10 02:02): the old shadow tint (Cb 0.045) added +0.084
+  // blue (sRGB) to every shadow, on top of the too-blue shade lift — together they painted
+  // the "blue ribbons". Now only +0.022: shadows stay dark and only mildly cool.
+  tintS: [0.012, 0.002], tintM: [0.01, 0.002], tintH: [0, 0],
   vig: [0.24, 0.38],
 };
 export const GRADES: Record<"day" | "golden" | "night", GradeParams> = { day: GRADE_DAY2, golden: GRADE_GOLDEN2, night: GRADE_NIGHT };

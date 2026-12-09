@@ -33,7 +33,13 @@ export const LIGHTS: Record<"day" | "golden" | "night", LightPreset> = {
   },
   night: {
     az: 120, el: 38, // moon high behind-left of the camera axis (ghostly backlight on the ship)
-    lit: [0.74, 0.84, 1.12], shade: [0.07, 0.09, 0.2], lift: [0.02, 0.03, 0.07], lambert: 0.35, sideK: 0.84, term: 0.2,
+    // SHADOW-COLOUR FIX (Ajayy 2026-12-10 02:02, "tiga pita biru diagonal"): the old lift
+    // [0.02, 0.03, 0.07] was ADDITIVE and its blue channel (3.5x the red) DOMINATED the
+    // dark albedo*shade term, so shadowed ground measured B=67-98 vs lit grass B=17 —
+    // the "shadow" was BRIGHTER and bluer than the lit ground. A shadow must DARKEN the
+    // ground in every channel: lift is now small and near-neutral (B only 2x R), and
+    // shade is less blue, so shadowed ground is ~0.4x lit in R/G and ~0.5x in B.
+    lit: [0.74, 0.84, 1.12], shade: [0.08, 0.10, 0.16], lift: [0.006, 0.008, 0.012], lambert: 0.35, sideK: 0.84, term: 0.2,
     charTint: [0.88, 0.92, 1.0], charShade: 0.8, charGrad: 0.07, bodyGrad: 0.2, sideTint: [0.8, 0.85, 1.0],
     blob: [0.3, 0.35, 0.5], actorShadow: false,
     top: "#050d1a", hor: "#16283a", skyCurve: [0.0, 0.5, 0.6], fog: "#0c1c2c", fogNear: 30, fogFar: 420, sunDisc: "#e8f0ff",

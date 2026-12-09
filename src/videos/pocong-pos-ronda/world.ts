@@ -244,9 +244,16 @@ export class World {
     const woodM = lam("hutWood", () => ({ map: planksHD(), color: "#b08d63" }));
     const woodDark = lam("hutWoodDark", () => ({ map: planksHD(), color: "#7a5a3c" }));
     const roofM = lam("hutRoof", () => ({ map: roofHD("#2e2018"), color: "#ffffff" }));
+    // SHADOW FIX (Ajayy 2026-12-10 02:02, "tiga pita biru diagonal"): the posts do NOT
+    // cast shadows. Each 2.9 m post threw a 9.1 m moon shadow across the foreground
+    // (moon elevation only 17.6 deg) and the four ribbons fanned across the ground in
+    // screen space, reading as blue tape, not as shadows — the same failure mode as the
+    // roof slabs (castShadow=false, Ajayy 23:20). The back wall + bench still cast
+    // (short, attached contact shadows), so the hut stays grounded. The shadow COLOUR
+    // itself is fixed in lights.ts (night lift) + grade.ts (GRADE_NIGHT tintS).
     for (const [px, pz] of [[-2.2, -7.2], [2.2, -7.2], [-2.2, -4.8], [2.2, -4.8]] as const) {
       const post = new THREE.Mesh(boxGeo(V(px - 0.09, 0, pz - 0.09), V(px + 0.09, 2.9, pz + 0.09)), woodM);
-      post.castShadow = true; post.receiveShadow = true;
+      post.castShadow = false; post.receiveShadow = true;
       R.add(post);
     }
     const backWall = new THREE.Mesh(boxGeo(V(-2.2, 0, -7.29), V(2.2, 1.1, -7.11)), woodM);
@@ -429,21 +436,22 @@ export class World {
     this.fireflies.update(t, 1920);
     // ---- cast ----
     const place = (a: Actor, x: number, y: number, z: number, outfit: typeof JOKO, expr: Expr, seed: number,
-      opts: { mode?: "march" | "stroll" | "stand" | "sit"; phase?: number; scale?: number; shroudVeil?: boolean; hideLegs?: boolean; tilt?: number; yawOff?: number } = {}) => {
+      opts: { mode?: "march" | "stroll" | "stand" | "sit"; phase?: number; scale?: number; shroudVeil?: boolean; hideLegs?: boolean; hideArms?: boolean; tilt?: number; yawOff?: number } = {}) => {
       const d = cam.position.distanceTo(this.v.set(x, y + 1.2, z)) / (opts.scale ?? 1);
       const [w, h, k] = tier(d);
       const blink = lidAt(t, seed);
       const lightAng = -2.1;
-      const key = `F|${outfit === POCONG ? "poc" : outfit === BUDI ? "bud" : "jok"}|${fkey({ expr, blink, light: lightAng, seed, mode: opts.mode ?? "stand", phase: q(opts.phase ?? 0, 30), veil: !!opts.shroudVeil, hideLegs: !!opts.hideLegs, tilt: opts.tilt ?? 0 })}`;
+      const key = `F|${outfit === POCONG ? "poc" : outfit === BUDI ? "bud" : "jok"}|${fkey({ expr, blink, light: lightAng, seed, mode: opts.mode ?? "stand", phase: q(opts.phase ?? 0, 30), veil: !!opts.shroudVeil, hideLegs: !!opts.hideLegs, hideArms: !!opts.hideArms, tilt: opts.tilt ?? 0 })}`;
       a.r = this.pool.req(key, w, h, k, (p) => {
-        bodyFront(p, outfit, { mode: opts.mode ?? "stand", phase: opts.phase ?? 0, expr, blink, bigEyes: true, light: lightAng, seed, tilt: opts.tilt ?? 0, hideLegs: opts.hideLegs });
+        bodyFront(p, outfit, { mode: opts.mode ?? "stand", phase: opts.phase ?? 0, expr, blink, bigEyes: true, light: lightAng, seed, tilt: opts.tilt ?? 0, hideLegs: opts.hideLegs, hideArms: opts.hideArms });
         if (opts.shroudVeil) {
-          // SHROUD VEIL: the pocong has NO face — a white cloth covers the whole head
-          // (sit-mode adult head after the 2026-12-10 leg fix: crown ~y322, chin ~y558,
-          // centre ~(300, 440); drawn with margin so seed noise / head rotation never
-          // exposes an eye or mouth), a tied knot on top, cloth folds, and a dark rope
-          // tie under the chin that SEPARATES the head cloth from the body cloth —
-          // without it the two white masses merge into one sack (round-1 defect, f450/f650).
+          // SHROUD VEIL: the pocong's head cloth (sit-mode adult head after the 2026-12-10
+          // leg fix: crown ~y322, chin ~y558, centre ~(300, 440); drawn with margin so
+          // seed noise / head rotation never exposes the UNDERLYING bodyFront face) — a
+          // tied knot on top, cloth folds, and a dark rope tie under the chin that
+          // SEPARATES the head cloth from the body cloth — without it the two white masses
+          // merge into one sack (round-1 defect, f450/f650). The face ITSELF (two big dark
+          // eyes, below) is drawn ON this cloth — AMANDEMENT 2026-12-10, Ajayy 02:07.
           // The hem is a short shroud fold draped over the seat's front edge (bottom y860,
           // just below seat-top y818) — it ends ON the bench, it is NOT legs. The sit legs
           // are NOT drawn for the pocong (hideLegs): the old bundle tried to COVER the two
@@ -461,6 +469,19 @@ export class World {
           p.line([[228, 390], [222, 540]], "#cfc7b0", 2.5, false);
           p.line([[372, 390], [378, 540]], "#cfc7b0", 2.5, false);
           p.line([[240, 410], [236, 530]], "#f7f3e8", 6, false);
+          // FACE (AMANDEMENT 2026-12-10, Ajayy 02:07 "pocong gapunya tangan anj terus gapunya
+          // wajah juga" — the old "TIDAK PUNYA WAJAH / jangan pernah menggambar wajah pada
+          // pocong" rules are REVOKED by that order): the pocong was a blank white sack that
+          // read as "seen from behind", and its thin stick arms were ambiguous (four arms
+          // in one shot, none in another). It now has TWO BIG DARK EYES on the head cloth
+          // (ricksclips: big eyes are the house style — same ~1/4-face-width language as
+          // the human big eyes, but dark sockets instead of white ovals + pupil) with a
+          // small white catchlight in each, so the face reads at a glance in every shot.
+          // No mouth yet — decided from stills (eyes alone may be enough for a ghost).
+          p.ell(258, 452, 22, 27, "#221627", 2.5);
+          p.ell(342, 452, 22, 27, "#221627", 2.5);
+          p.dot(251, 443, 3, "#ffffff");
+          p.dot(335, 443, 3, "#ffffff");
           // dark rope tie under the chin: head cloth / body cloth separation
           p.band([[215, 590], [385, 590]], "#8a6a42", 13, 1.5);
           // hem: shroud fold draped over the seat's front edge (drawn BEFORE the arms,
@@ -468,11 +489,14 @@ export class World {
           p.poly([[228, 752], [372, 752], [408, 860], [192, 860]], "#f2ede0", 4);
           // tie band at the hem
           p.band([[205, 840], [395, 840]], "#ddd5c0", 10, 1.5);
-          // arms resting on the lap (in front of the torso, on top of the hem)
-          p.line([[224, 610], [222, 700], [252, 778]], "#efe9da", 20);
-          p.line([[376, 610], [378, 700], [348, 778]], "#efe9da", 20);
-          p.dot(252, 778, 11, "#efe9da");
-          p.dot(348, 778, 11, "#efe9da");
+          // arms resting on the lap (in front of the torso, on top of the hem) — the pocong's
+          // ONLY arms (hideArms: true suppresses bodyFront's thin hanging pair, which was
+          // the "four arms" defect). Drawn THICK (24u, up from 20u) with clear hand dots,
+          // so they read as arms, not sticks — upper arm + forearm + hand, both on the lap.
+          p.line([[224, 610], [222, 700], [252, 778]], "#efe9da", 24);
+          p.line([[376, 610], [378, 700], [348, 778]], "#efe9da", 24);
+          p.dot(252, 778, 12, "#efe9da");
+          p.dot(348, 778, 12, "#efe9da");
           // centre seam down the torso (shroud fold) — the white band first erases the
           // 4 shirt buttons bodyFront draws on every outfit (a shroud has no buttons)
           p.line([[300, 595], [300, 752]], "#f2ede0", 16, false);
@@ -510,7 +534,7 @@ export class World {
       const hopY = id === 11 && f < 2985 ? 0.9 * Math.sin(Math.PI * hopU) : 0;
       const sway = 0.03 * Math.sin(t * 1.1); // the shroud breathes / sways gently
       place(this.pocong, POCONG_X, SIT_Y + settle + sway + hopY, SIT_Z, POCONG, "neutral", 61,
-        { mode: "sit", shroudVeil: true, hideLegs: true, yawOff: turnP + turnP11 });
+        { mode: "sit", shroudVeil: true, hideLegs: true, hideArms: true, yawOff: turnP + turnP11 });
     }
     // ---- Budi: F8 walks in on the path, F9-F12 sits on Joko's empty bench ----
     const showBudi = id === 8 || id === 9 || id === 10 || id === 11 || id === 12;
