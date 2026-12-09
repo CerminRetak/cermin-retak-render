@@ -1,0 +1,428 @@
+{
+ "duration": 95.192958,
+ "frames30": 2856,
+ "source": "silence-align (cost 7.89)",
+ "segments": [
+  [
+   0.0,
+   3.956875
+  ],
+  [
+   4.381917,
+   12.582792
+  ],
+  [
+   12.839292,
+   15.505625
+  ],
+  [
+   15.777292,
+   20.391417
+  ],
+  [
+   20.830042,
+   22.243333
+  ],
+  [
+   22.855208,
+   29.125208
+  ],
+  [
+   29.429708,
+   33.916167
+  ],
+  [
+   34.4075,
+   37.231125
+  ],
+  [
+   37.643375,
+   40.009792
+  ],
+  [
+   40.430125,
+   40.807292
+  ],
+  [
+   41.231292,
+   47.549792
+  ],
+  [
+   48.001375,
+   48.943792
+  ],
+  [
+   49.214958,
+   50.509583
+  ],
+  [
+   51.11275,
+   52.116542
+  ],
+  [
+   52.522208,
+   54.226917
+  ],
+  [
+   54.567375,
+   56.319
+  ],
+  [
+   56.60125,
+   58.781333
+  ],
+  [
+   59.244833,
+   60.122875
+  ],
+  [
+   60.561875,
+   63.572667
+  ],
+  [
+   64.037083,
+   67.504875
+  ],
+  [
+   67.853458,
+   70.402792
+  ],
+  [
+   70.731667,
+   74.148583
+  ],
+  [
+   74.42025,
+   76.678375
+  ],
+  [
+   77.138542,
+   78.229375
+  ],
+  [
+   78.609292,
+   81.10925
+  ],
+  [
+   81.4415,
+   84.340875
+  ],
+  [
+   84.725708,
+   85.514667
+  ],
+  [
+   85.99775,
+   88.495917
+  ],
+  [
+   88.830917,
+   91.242708
+  ],
+  [
+   91.529625,
+   93.4395
+  ],
+  [
+   93.7385,
+   95.192958
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Kaleng uang Pak Slamet selalu kurang lima ribu.",
+   "s": 0.0,
+   "e": 3.166
+  },
+  {
+   "text": "Tiap malam.",
+   "s": 3.166,
+   "e": 3.957
+  },
+  {
+   "text": "Pak Slamet jualan angkringan di pinggir jalan ini sudah belasan tahun.",
+   "s": 4.382,
+   "e": 8.931
+  },
+  {
+   "text": "Nasi kucing,",
+   "s": 8.931,
+   "e": 9.764
+  },
+  {
+   "text": "sate usus,",
+   "s": 9.764,
+   "e": 10.469
+  },
+  {
+   "text": "wedang jahe.",
+   "s": 10.469,
+   "e": 11.301
+  },
+  {
+   "text": "Orang-orang bilang,",
+   "s": 11.301,
+   "e": 12.583
+  },
+  {
+   "text": "angkringan Pak Slamet itu paling enak sedesa.",
+   "s": 12.839,
+   "e": 15.506
+  },
+  {
+   "text": "Harganya murah,",
+   "s": 15.777,
+   "e": 16.749
+  },
+  {
+   "text": "nasinya hangat,",
+   "s": 16.749,
+   "e": 17.72
+  },
+  {
+   "text": "jahe-nya pedas.",
+   "s": 17.72,
+   "e": 18.691
+  },
+  {
+   "text": "Dagangannya laris.",
+   "s": 18.691,
+   "e": 19.845
+  },
+  {
+   "text": "Anehnya,",
+   "s": 19.845,
+   "e": 20.391
+  },
+  {
+   "text": "laris sekali.",
+   "s": 20.83,
+   "e": 22.243
+  },
+  {
+   "text": "Tapi tiap pagi,",
+   "s": 22.855,
+   "e": 23.889
+  },
+  {
+   "text": "waktu ia menghitung uang di kaleng,",
+   "s": 23.889,
+   "e": 26.216
+  },
+  {
+   "text": "selalu saja kurang lima ribu.",
+   "s": 26.216,
+   "e": 28.156
+  },
+  {
+   "text": "Pas lima ribu.",
+   "s": 28.156,
+   "e": 29.125
+  },
+  {
+   "text": "Tidak lebih,",
+   "s": 29.43,
+   "e": 30.251
+  },
+  {
+   "text": "tidak kurang.",
+   "s": 30.251,
+   "e": 31.136
+  },
+  {
+   "text": "Malam itu,",
+   "s": 31.136,
+   "e": 31.831
+  },
+  {
+   "text": "Pak Slamet sengaja tidak pulang.",
+   "s": 31.831,
+   "e": 33.916
+  },
+  {
+   "text": "Ia duduk di bangku,",
+   "s": 34.407,
+   "e": 35.453
+  },
+  {
+   "text": "pura-pura tertidur,",
+   "s": 35.453,
+   "e": 36.499
+  },
+  {
+   "text": "dan menunggu.",
+   "s": 36.499,
+   "e": 37.231
+  },
+  {
+   "text": "Tengah malam,",
+   "s": 37.643,
+   "e": 38.539
+  },
+  {
+   "text": "terdengar suara kecil.",
+   "s": 38.539,
+   "e": 40.01
+  },
+  {
+   "text": "Kring.",
+   "s": 40.43,
+   "e": 40.807
+  },
+  {
+   "text": "Kring.",
+   "s": 41.231,
+   "e": 41.707
+  },
+  {
+   "text": "Dari arah gerobak,",
+   "s": 41.707,
+   "e": 42.998
+  },
+  {
+   "text": "anak kecil botak berkepala besar sedang mengutil koin dari kaleng.",
+   "s": 42.998,
+   "e": 47.55
+  },
+  {
+   "text": "Matanya besar.",
+   "s": 48.001,
+   "e": 48.944
+  },
+  {
+   "text": "Ia menatap Pak Slamet.",
+   "s": 49.215,
+   "e": 50.51
+  },
+  {
+   "text": "Pak Slamet tidak marah.",
+   "s": 51.113,
+   "e": 52.117
+  },
+  {
+   "text": "Ia malah menuang segelas susu,",
+   "s": 52.522,
+   "e": 54.227
+  },
+  {
+   "text": "dan meletakkannya di atas gerobak.",
+   "s": 54.567,
+   "e": 56.319
+  },
+  {
+   "text": "Anak itu meminumnya pelan-pelan.",
+   "s": 56.601,
+   "e": 58.781
+  },
+  {
+   "text": "Lalu ia tersenyum.",
+   "s": 59.245,
+   "e": 60.123
+  },
+  {
+   "text": "Senyum anak kecil yang sudah lama tidak minum susu.",
+   "s": 60.562,
+   "e": 63.573
+  },
+  {
+   "text": "Sejak malam itu,",
+   "s": 64.037,
+   "e": 65.054
+  },
+  {
+   "text": "angkringan Pak Slamet tidak pernah sepi.",
+   "s": 65.054,
+   "e": 67.505
+  },
+  {
+   "text": "Pembeli datang terus,",
+   "s": 67.853,
+   "e": 69.073
+  },
+  {
+   "text": "bahkan di jam-jam sepi.",
+   "s": 69.073,
+   "e": 70.403
+  },
+  {
+   "text": "Ada yang bilang,",
+   "s": 70.732,
+   "e": 71.669
+  },
+  {
+   "text": "mereka datang karena rindu suara Pak Slamet.",
+   "s": 71.669,
+   "e": 74.149
+  },
+  {
+   "text": "Ada yang bilang,",
+   "s": 74.42,
+   "e": 75.255
+  },
+  {
+   "text": "mereka cuma kebetulan lewat.",
+   "s": 75.255,
+   "e": 76.678
+  },
+  {
+   "text": "Pak Slamet tidak peduli.",
+   "s": 77.139,
+   "e": 78.229
+  },
+  {
+   "text": "Yang penting,",
+   "s": 78.609,
+   "e": 79.405
+  },
+  {
+   "text": "gerobaknya tidak pernah sepi.",
+   "s": 79.405,
+   "e": 81.109
+  },
+  {
+   "text": "Tapi pagi ini,",
+   "s": 81.442,
+   "e": 82.294
+  },
+  {
+   "text": "waktu Pak Slamet membuka kalengnya,",
+   "s": 82.294,
+   "e": 84.341
+  },
+  {
+   "text": "ia terdiam.",
+   "s": 84.726,
+   "e": 85.515
+  },
+  {
+   "text": "Kaleng itu penuh.",
+   "s": 85.998,
+   "e": 87.283
+  },
+  {
+   "text": "Penuh koin emas.",
+   "s": 87.283,
+   "e": 88.496
+  },
+  {
+   "text": "Dan di tanah,",
+   "s": 88.831,
+   "e": 89.769
+  },
+  {
+   "text": "ada jejak kaki kecil.",
+   "s": 89.769,
+   "e": 91.243
+  },
+  {
+   "text": "Jejak kaki yang menuju gerobak.",
+   "s": 91.53,
+   "e": 93.439
+  },
+  {
+   "text": "Gerobak yang kosong.",
+   "s": 93.739,
+   "e": 95.193
+  }
+ ]
+}
