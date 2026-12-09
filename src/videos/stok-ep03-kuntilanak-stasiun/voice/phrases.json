@@ -1,0 +1,414 @@
+{
+ "duration": 99.601958,
+ "frames30": 2988,
+ "source": "silence-align (cost 8.08)",
+ "segments": [
+  [
+   0.0,
+   4.029542
+  ],
+  [
+   4.570417,
+   8.790208
+  ],
+  [
+   9.303375,
+   13.690667
+  ],
+  [
+   14.349958,
+   16.198083
+  ],
+  [
+   16.520417,
+   19.985042
+  ],
+  [
+   20.734167,
+   23.459417
+  ],
+  [
+   23.940625,
+   29.005333
+  ],
+  [
+   29.29925,
+   30.567708
+  ],
+  [
+   31.000333,
+   31.979667
+  ],
+  [
+   32.419,
+   33.71075
+  ],
+  [
+   34.011208,
+   35.942542
+  ],
+  [
+   36.53925,
+   37.505792
+  ],
+  [
+   37.806042,
+   41.652833
+  ],
+  [
+   41.992,
+   44.629792
+  ],
+  [
+   45.146792,
+   46.015167
+  ],
+  [
+   46.411417,
+   50.499125
+  ],
+  [
+   51.233708,
+   52.912208
+  ],
+  [
+   53.456292,
+   54.985083
+  ],
+  [
+   55.356792,
+   59.701083
+  ],
+  [
+   60.131917,
+   62.653083
+  ],
+  [
+   63.252708,
+   65.497542
+  ],
+  [
+   66.001708,
+   68.842625
+  ],
+  [
+   69.239292,
+   71.630667
+  ],
+  [
+   72.057583,
+   73.672083
+  ],
+  [
+   74.014917,
+   75.153
+  ],
+  [
+   75.443375,
+   76.661333
+  ],
+  [
+   77.023,
+   77.899417
+  ],
+  [
+   78.224583,
+   79.285958
+  ],
+  [
+   79.663042,
+   80.561625
+  ],
+  [
+   81.056625,
+   83.060708
+  ],
+  [
+   83.436083,
+   84.477667
+  ],
+  [
+   84.770042,
+   86.984792
+  ],
+  [
+   87.2465,
+   91.186125
+  ],
+  [
+   91.554875,
+   92.751792
+  ],
+  [
+   93.283667,
+   99.601958
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Kereta terakhir berangkat jam sembilan.",
+   "s": 0.0,
+   "e": 2.37
+  },
+  {
+   "text": "Ini jam setengah dua belas.",
+   "s": 2.37,
+   "e": 4.03
+  },
+  {
+   "text": "Pak Darno penjaga stasiun tua itu sudah dua puluh tahun menjaga peron ini.",
+   "s": 4.57,
+   "e": 8.79
+  },
+  {
+   "text": "Setiap malam ia menunggu kereta terakhir,",
+   "s": 9.303,
+   "e": 11.551
+  },
+  {
+   "text": "lalu mengunci pintu stasiun dan pulang.",
+   "s": 11.551,
+   "e": 13.691
+  },
+  {
+   "text": "Malam ini peronnya sepi sekali.",
+   "s": 14.35,
+   "e": 16.198
+  },
+  {
+   "text": "Hanya lampu peron yang menyala,",
+   "s": 16.52,
+   "e": 18.127
+  },
+  {
+   "text": "dan jam dinding yang berdetak pelan.",
+   "s": 18.127,
+   "e": 19.985
+  },
+  {
+   "text": "Tengah malam,",
+   "s": 20.734,
+   "e": 21.513
+  },
+  {
+   "text": "rel di depan peron bergetar pelan.",
+   "s": 21.513,
+   "e": 23.459
+  },
+  {
+   "text": "Pak Darno menoleh.",
+   "s": 23.941,
+   "e": 25.1
+  },
+  {
+   "text": "Sebuah kereta berhenti di peron,",
+   "s": 25.1,
+   "e": 27.114
+  },
+  {
+   "text": "padahal jadwalnya sudah habis.",
+   "s": 27.114,
+   "e": 29.005
+  },
+  {
+   "text": "Pintunya terbuka sendiri.",
+   "s": 29.299,
+   "e": 30.568
+  },
+  {
+   "text": "Tidak ada yang turun.",
+   "s": 31.0,
+   "e": 31.98
+  },
+  {
+   "text": "Tidak ada suara apa-apa,",
+   "s": 32.419,
+   "e": 33.711
+  },
+  {
+   "text": "selain derit pintu yang terbuka pelan.",
+   "s": 34.011,
+   "e": 35.943
+  },
+  {
+   "text": "Lalu ia melihatnya.",
+   "s": 36.539,
+   "e": 37.506
+  },
+  {
+   "text": "Di ujung peron,",
+   "s": 37.806,
+   "e": 38.753
+  },
+  {
+   "text": "seorang perempuan bergaun putih duduk di bangku.",
+   "s": 38.753,
+   "e": 41.653
+  },
+  {
+   "text": "Rambutnya hitam panjang sampai ke lantai peron.",
+   "s": 41.992,
+   "e": 44.63
+  },
+  {
+   "text": "Ia tidak bergerak.",
+   "s": 45.147,
+   "e": 46.015
+  },
+  {
+   "text": "Ia hanya menatap Pak Darno,",
+   "s": 46.411,
+   "e": 48.023
+  },
+  {
+   "text": "dengan dua mata besar yang tidak berkedip.",
+   "s": 48.023,
+   "e": 50.499
+  },
+  {
+   "text": "Pak Darno mendekat,",
+   "s": 51.234,
+   "e": 52.251
+  },
+  {
+   "text": "pelan-pelan.",
+   "s": 52.251,
+   "e": 52.912
+  },
+  {
+   "text": "Perempuan itu menoleh ke arahnya.",
+   "s": 53.456,
+   "e": 54.985
+  },
+  {
+   "text": "Wajahnya pucat,",
+   "s": 55.357,
+   "e": 56.426
+  },
+  {
+   "text": "matanya besar dan gelap,",
+   "s": 56.426,
+   "e": 58.097
+  },
+  {
+   "text": "dan ia tersenyum tipis.",
+   "s": 58.097,
+   "e": 59.701
+  },
+  {
+   "text": "Senyum yang membuat bulu kuduk Pak Darno berdiri.",
+   "s": 60.132,
+   "e": 62.653
+  },
+  {
+   "text": "Ia tidak berani bertanya siapa perempuan itu.",
+   "s": 63.253,
+   "e": 65.498
+  },
+  {
+   "text": "Pak Darno menoleh ke papan jadwal di dinding stasiun.",
+   "s": 66.002,
+   "e": 68.843
+  },
+  {
+   "text": "Ada satu baris yang tak pernah ia tulis.",
+   "s": 69.239,
+   "e": 71.631
+  },
+  {
+   "text": "Dua tiga titik tiga puluh,",
+   "s": 72.058,
+   "e": 73.672
+  },
+  {
+   "text": "KA Penumpang Terakhir.",
+   "s": 74.015,
+   "e": 75.153
+  },
+  {
+   "text": "Penumpang:",
+   "s": 75.443,
+   "e": 76.231
+  },
+  {
+   "text": "satu.",
+   "s": 76.231,
+   "e": 76.661
+  },
+  {
+   "text": "Dan di bawahnya,",
+   "s": 77.023,
+   "e": 77.899
+  },
+  {
+   "text": "tertulis sebuah nama.",
+   "s": 78.225,
+   "e": 79.286
+  },
+  {
+   "text": "Namanya sendiri.",
+   "s": 79.663,
+   "e": 80.562
+  },
+  {
+   "text": "Pagi harinya,",
+   "s": 81.057,
+   "e": 81.933
+  },
+  {
+   "text": "peron itu kosong.",
+   "s": 81.933,
+   "e": 83.061
+  },
+  {
+   "text": "Kereta sudah tidak ada.",
+   "s": 83.436,
+   "e": 84.478
+  },
+  {
+   "text": "Di bangku peron,",
+   "s": 84.77,
+   "e": 85.761
+  },
+  {
+   "text": "ada selembar karcis.",
+   "s": 85.761,
+   "e": 86.985
+  },
+  {
+   "text": "Karcis itu sudah terpotong,",
+   "s": 87.246,
+   "e": 88.845
+  },
+  {
+   "text": "dan di baliknya tertulis nama Pak Darno.",
+   "s": 88.845,
+   "e": 91.186
+  },
+  {
+   "text": "Dengan tanggal hari ini.",
+   "s": 91.555,
+   "e": 92.752
+  },
+  {
+   "text": "Malam ini,",
+   "s": 93.284,
+   "e": 94.073
+  },
+  {
+   "text": "bangku di ujung peron itu terisi lagi.",
+   "s": 94.073,
+   "e": 96.874
+  },
+  {
+   "text": "Dan bangku penjaga stasiun...",
+   "s": 96.874,
+   "e": 99.028
+  },
+  {
+   "text": "kosong.",
+   "s": 99.028,
+   "e": 99.602
+  }
+ ]
+}
