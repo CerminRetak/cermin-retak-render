@@ -35,10 +35,17 @@ const fkey = (o: object) => JSON.stringify(o, (_k, v) => (typeof v === "number" 
 
 // ---- pos ronda layout ----
 const HUT = { x: 0, z: -6 }; // hut centre
-const BENCH = { x: 0, z: -4.3, seatY: 0.3 }; // bench centre + seat height
+const BENCH = { x: 0, z: -4.3, seatY: 0.3 }; // bench centre + seat height (seat top 0.34)
 const JOKO_X = -0.55, POCONG_X = 0.55; // seats on the bench
-/** sitting cards are raised so the butt (design torsoBot ~0.095 m) lands on the seat */
-const SIT_Y = BENCH.seatY - 0.095;
+/** sitting cards (Ajayy 2026-12-10 00:42-00:43: missing legs + clipping): the sit pose
+ *  now draws the butt exactly one seat-top-height above the soles, so the mesh origin
+ *  (the soles) goes on the GROUND (SIT_Y = 0) and the card sits FORWARD of the seat
+ *  front face (SIT_Z = -4.0 > -4.025) — the legs hang IN FRONT of the bench, never
+ *  inside/behind the seat mesh. The old SIT_Y = seatY - 0.095 put the card THROUGH
+ *  the seat box: Joko/Budi's thin sit legs were occluded by the seat (no legs at all)
+ *  and the pocong's feet poked out below the bundle, piercing the plank. */
+const SIT_Y = 0;
+const SIT_Z = BENCH.z + 0.3; // -4.0, just in front of the seat front face (-4.025)
 const PATH_X = 0.5;
 
 const discTex = () => ctex("moonDisc", 128, 128, (g) => {
@@ -195,13 +202,15 @@ export class World {
     this.moonHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex(), color: new THREE.Color(0.30, 0.36, 0.50), fog: false, depthWrite: false, transparent: true, blending: THREE.AdditiveBlending }));
     this.moonDisc.renderOrder = -0.5; this.moonHalo.renderOrder = 5;
     for (const m of [this.moonDisc, this.moonHalo]) { m.frustumCulled = false; m.layers.set(NOINK); R.add(m); }
-    this.hemi = new THREE.HemisphereLight("#0d1f38", "#0a1420", 0.7);
-    this.moon = new THREE.DirectionalLight("#cfe0ff", 2.2);
+    this.hemi = new THREE.HemisphereLight("#0a1830", "#070d16", 0.55);
+    this.moon = new THREE.DirectionalLight("#d6e4ff", 2.6);
     this.moon.castShadow = true;
     this.moon.shadow.mapSize.set(2048, 2048);
     R.add(this.hemi, this.moon, this.moon.target);
     // warm lamp light over the bench (night flights only; off in the golden morning)
-    this.lampLight = new THREE.PointLight("#ffb45e", 6, 14, 1.6);
+    // INTENSE NIGHT (Ajayy 2026-12-10 00:46): the lamp is the ONE warm point in a cold
+    // night — warmer colour (#ff9e3e), stronger light (8), brighter glow.
+    this.lampLight = new THREE.PointLight("#ff9e3e", 8, 14, 1.6);
     this.lampLight.position.set(0, 2.3, -4.4);
     R.add(this.lampLight);
     const cloudMaps = [0, 1, 2, 3].map((k) => cloudHD(k, K.cloud));
@@ -261,14 +270,14 @@ export class World {
     const lampCap = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.14, 10), new THREE.MeshLambertMaterial({ color: "#222226" }));
     lampCap.position.set(0, 2.62, -4.5);
     R.add(lampCap);
-    const lampBulb = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 1.5, 0.6) }));
+    const lampBulb = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.9, 1.45, 0.45) }));
     this.lampBulb = lampBulb;
     lampBulb.position.set(0, 2.52, -4.5);
     R.add(lampBulb);
     const lampCord = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.5, 6), new THREE.MeshLambertMaterial({ color: "#1a1a1a" }));
     lampCord.position.set(0, 2.9, -4.5);
     R.add(lampCord);
-    this.lampGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex(), color: new THREE.Color(1.5, 1.0, 0.5), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.85 }));
+    this.lampGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex(), color: new THREE.Color(1.8, 1.05, 0.45), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.9 }));
     this.lampGlow.position.set(0, 2.52, -4.5); this.lampGlow.scale.setScalar(2.4); this.lampGlow.layers.set(NOINK);
     R.add(this.lampGlow);
     // smoke puff for the F5 vanish (soft white sprite, NOINK, additive — NOT a mist card)
@@ -358,7 +367,7 @@ export class World {
   /** Budi expressions per flight + frame (EXTENSION, night 2) */
   private exprBudi(id: number, f: number): Expr {
     switch (id) {
-      case 8: return f < 1480 ? "neutral" : "nervous"; // sees the pocong on the bench as he gets close
+      case 8: return f < 1871 ? "neutral" : "nervous"; // sees the pocong on the bench as he gets close
       case 9: return "shock"; // the pocong is already sitting beside him
       case 10: return "shock"; // his name is already written in the book
       case 11: return "shock"; // the pocong turns, hops, vanishes
@@ -370,9 +379,9 @@ export class World {
   /** Joko expressions per flight + frame (reactions land on the word) */
   private exprJoko(id: number, f: number): Expr {
     switch (id) {
-      case 2: return f < 297 ? "neutral" : "nervous"; // bench creaks at f ~297
+      case 2: return f < 351 ? "neutral" : "nervous"; // bench creaks at f ~351
       case 3: return "shock";
-      case 4: return f < 660 ? "shock" : "neutral"; // fear settles into uneasy company
+      case 4: return f < 832 ? "shock" : "neutral"; // fear settles into uneasy company
       case 6: return "relief";
       default: return "neutral";
     }
@@ -410,62 +419,64 @@ export class World {
       const m = this.clouds[i];
       m.lookAt(cam.position.x, m.position.y, cam.position.z);
     }
-    // lamp glow + light: on at night, off in the golden morning; F8: ONE flicker as Budi arrives (f ~1450)
-    const flick = id === 8 ? 1 - 0.75 * Math.exp(-(((f - 1450) / 7) ** 2)) : 1;
+    // lamp glow + light: on at night, off in the golden morning; F8: ONE flicker as Budi arrives (f ~1834)
+    const flick = id === 8 ? 1 - 0.75 * Math.exp(-(((f - 1834) / 7) ** 2)) : 1;
     this.lampGlow.visible = light === "night";
-    (this.lampGlow.material as THREE.SpriteMaterial).opacity = 0.85 * flick;
-    this.lampLight.intensity = light === "night" ? 6 * flick : 0;
-    (this.lampBulb.material as THREE.MeshBasicMaterial).color.setRGB(2.4 * flick, 1.5 * flick, 0.6 * flick);
+    (this.lampGlow.material as THREE.SpriteMaterial).opacity = 0.9 * flick;
+    this.lampLight.intensity = light === "night" ? 8 * flick : 0;
+    (this.lampBulb.material as THREE.MeshBasicMaterial).color.setRGB(2.9 * flick, 1.45 * flick, 0.45 * flick);
     // ---- fireflies ----
     this.fireflies.update(t, 1920);
     // ---- cast ----
     const place = (a: Actor, x: number, y: number, z: number, outfit: typeof JOKO, expr: Expr, seed: number,
-      opts: { mode?: "march" | "stroll" | "stand" | "sit"; phase?: number; scale?: number; shroudVeil?: boolean; tilt?: number; yawOff?: number } = {}) => {
+      opts: { mode?: "march" | "stroll" | "stand" | "sit"; phase?: number; scale?: number; shroudVeil?: boolean; hideLegs?: boolean; tilt?: number; yawOff?: number } = {}) => {
       const d = cam.position.distanceTo(this.v.set(x, y + 1.2, z)) / (opts.scale ?? 1);
       const [w, h, k] = tier(d);
       const blink = lidAt(t, seed);
       const lightAng = -2.1;
-      const key = `F|${outfit === POCONG ? "poc" : outfit === BUDI ? "bud" : "jok"}|${fkey({ expr, blink, light: lightAng, seed, mode: opts.mode ?? "stand", phase: q(opts.phase ?? 0, 30), veil: !!opts.shroudVeil, tilt: opts.tilt ?? 0 })}`;
+      const key = `F|${outfit === POCONG ? "poc" : outfit === BUDI ? "bud" : "jok"}|${fkey({ expr, blink, light: lightAng, seed, mode: opts.mode ?? "stand", phase: q(opts.phase ?? 0, 30), veil: !!opts.shroudVeil, hideLegs: !!opts.hideLegs, tilt: opts.tilt ?? 0 })}`;
       a.r = this.pool.req(key, w, h, k, (p) => {
-        bodyFront(p, outfit, { mode: opts.mode ?? "stand", phase: opts.phase ?? 0, expr, blink, bigEyes: true, light: lightAng, seed, tilt: opts.tilt ?? 0 });
+        bodyFront(p, outfit, { mode: opts.mode ?? "stand", phase: opts.phase ?? 0, expr, blink, bigEyes: true, light: lightAng, seed, tilt: opts.tilt ?? 0, hideLegs: opts.hideLegs });
         if (opts.shroudVeil) {
           // SHROUD VEIL: the pocong has NO face — a white cloth covers the whole head
-          // (sit-mode adult head: crown ~y465, chin ~y687, centre ~(300, 576); drawn with
-          // margin so seed noise / head rotation never exposes an eye or mouth),
-          // a tied knot on top, cloth folds, and a dark rope tie under the chin that
-          // SEPARATES the head cloth from the body cloth — without it the two white
-          // masses merge into one sack (round-1 defect, f450/f650).
-          // Arms resting on the lap + a bound leg bundle are drawn here too: in sit mode
-          // bodyFront draws the arms BEHIND the torso (invisible on white) and the legs
-          // as two thin sticks — both read wrong for a shrouded figure.
-          p.poly([[205, 490], [240, 452], [300, 442], [360, 452], [395, 490], [408, 560], [398, 640], [370, 695], [300, 708], [230, 695], [202, 640], [192, 560]], "#f2ede0", 4);
+          // (sit-mode adult head after the 2026-12-10 leg fix: crown ~y322, chin ~y558,
+          // centre ~(300, 440); drawn with margin so seed noise / head rotation never
+          // exposes an eye or mouth), a tied knot on top, cloth folds, and a dark rope
+          // tie under the chin that SEPARATES the head cloth from the body cloth —
+          // without it the two white masses merge into one sack (round-1 defect, f450/f650).
+          // The hem is a short shroud fold draped over the seat's front edge (bottom y860,
+          // just below seat-top y818) — it ends ON the bench, it is NOT legs. The sit legs
+          // are NOT drawn for the pocong (hideLegs): the old bundle tried to COVER the two
+          // thin sit-mode legs, but their shoes poked out past the bundle's bottom corners
+          // and read as grey sticks piercing the bench plank (Ajayy 2026-12-10 00:43).
+          p.poly([[205, 380], [240, 342], [300, 332], [360, 342], [395, 380], [408, 450], [398, 530], [370, 585], [300, 598], [230, 585], [202, 530], [192, 450]], "#f2ede0", 4);
           // knot: tied bundle on top of the head — the pocong's signature, drawn BIG
-          p.ell(300, 428, 40, 24, "#f2ede0", 3.5);
-          p.ell(300, 402, 14, 18, "#f2ede0", 3);
-          p.line([[300, 414], [300, 448]], "#d8d0ba", 4);
+          p.ell(300, 318, 40, 24, "#f2ede0", 3.5);
+          p.ell(300, 292, 14, 18, "#f2ede0", 3);
+          p.line([[300, 304], [300, 338]], "#d8d0ba", 4);
           // cloth folds (light grey, no ink — fabric, not a mask)
-          p.line([[258, 480], [252, 660]], "#cfc7b0", 3, false);
-          p.line([[342, 480], [348, 660]], "#cfc7b0", 3, false);
+          p.line([[258, 370], [252, 550]], "#cfc7b0", 3, false);
+          p.line([[342, 370], [348, 550]], "#cfc7b0", 3, false);
           // outer folds + soft cloth shading (Ajayy 23:24: the shroud fabric must read, not flat white)
-          p.line([[228, 500], [222, 650]], "#cfc7b0", 2.5, false);
-          p.line([[372, 500], [378, 650]], "#cfc7b0", 2.5, false);
-          p.line([[240, 520], [236, 640]], "#f7f3e8", 6, false);
+          p.line([[228, 390], [222, 540]], "#cfc7b0", 2.5, false);
+          p.line([[372, 390], [378, 540]], "#cfc7b0", 2.5, false);
+          p.line([[240, 410], [236, 530]], "#f7f3e8", 6, false);
           // dark rope tie under the chin: head cloth / body cloth separation
-          p.band([[215, 700], [385, 700]], "#8a6a42", 13, 1.5);
-          // arms resting on the lap (in front of the torso)
-          p.line([[224, 720], [222, 810], [252, 888]], "#efe9da", 20);
-          p.line([[376, 720], [378, 810], [348, 888]], "#efe9da", 20);
-          p.dot(252, 888, 11, "#efe9da");
-          p.dot(348, 888, 11, "#efe9da");
+          p.band([[215, 590], [385, 590]], "#8a6a42", 13, 1.5);
+          // hem: shroud fold draped over the seat's front edge (drawn BEFORE the arms,
+          // so the hands rest visibly ON it, not under it)
+          p.poly([[228, 752], [372, 752], [408, 860], [192, 860]], "#f2ede0", 4);
+          // tie band at the hem
+          p.band([[205, 840], [395, 840]], "#ddd5c0", 10, 1.5);
+          // arms resting on the lap (in front of the torso, on top of the hem)
+          p.line([[224, 610], [222, 700], [252, 778]], "#efe9da", 20);
+          p.line([[376, 610], [378, 700], [348, 778]], "#efe9da", 20);
+          p.dot(252, 778, 11, "#efe9da");
+          p.dot(348, 778, 11, "#efe9da");
           // centre seam down the torso (shroud fold) — the white band first erases the
           // 4 shirt buttons bodyFront draws on every outfit (a shroud has no buttons)
-          p.line([[300, 705], [300, 865]], "#f2ede0", 16, false);
-          p.line([[300, 730], [300, 860]], "#cfc7b0", 3, false);
-          // leg bundle: ONE bound shroud bundle covering the two thin sit-mode legs
-          // (hips x 265-335, knees x 215-385, feet x 196-404)
-          p.poly([[228, 865], [372, 865], [408, 968], [192, 968]], "#f2ede0", 4);
-          // tie band at the ankles
-          p.band([[205, 940], [395, 940]], "#ddd5c0", 10, 1.5);
+          p.line([[300, 595], [300, 752]], "#f2ede0", 16, false);
+          p.line([[300, 620], [300, 748]], "#cfc7b0", 3, false);
         }
       });
       a.mesh.visible = true;
@@ -478,28 +489,28 @@ export class World {
     const showJoko = id === 2 || id === 3 || id === 4 || id === 6;
     this.joko.mesh.visible = showJoko;
     if (showJoko) {
-      // F2: Joko turns toward the creak at the end (yaw toward the empty seat, f 340-372)
-      const turnJ = id === 2 ? 0.22 * smooth((f - 340) / 32) : 0;
-      place(this.joko, JOKO_X, SIT_Y, BENCH.z, JOKO, this.exprJoko(id, f), 51,
+      // F2: Joko turns toward the creak at the end (yaw toward the empty seat, f 405-445)
+      const turnJ = id === 2 ? 0.22 * smooth((f - 405) / 40) : 0;
+      place(this.joko, JOKO_X, SIT_Y, SIT_Z, JOKO, this.exprJoko(id, f), 51,
         { mode: "sit", tilt: id === 6 ? 5 : 0, yawOff: turnJ });
     }
     // ---- Pocong: F3-F5 sitting beside Joko, F7 alone on the bench, F9-F10 beside Budi, F11 hop + vanish, F13 alone again ----
     const showPoc = id === 3 || id === 4 || id === 5 || id === 7 || id === 9 || id === 10 || id === 11 || id === 13;
     let pocVisible = showPoc;
-    if (id === 5 && f >= 820) pocVisible = false; // vanished into smoke
-    if (id === 11 && f >= 2335) pocVisible = false; // hopped, then vanished into smoke
+    if (id === 5 && f >= 1044) pocVisible = false; // vanished into smoke
+    if (id === 11 && f >= 2985) pocVisible = false; // hopped, then vanished into smoke
     this.pocong.mesh.visible = pocVisible;
     if (pocVisible) {
       // F3: soft drop-in settle as it sits down; F4: slow turn toward Joko from f ~744
-      const settle = id === 3 ? 0.12 * Math.exp(-(f - 372) / 8) : 0;
-      const turnP = id === 4 ? -0.28 * smooth((f - 744) / 26) : 0;
-      const turnP11 = id === 11 ? -0.28 * smooth((f - 2260) / 20) : 0; // F11: turns toward Budi
-      // F11: ONE high hop (f 2265-2330, lands on the kick at f 2330), then smoke
-      const hopU = id === 11 ? clamp01((f - 2265) / 65) : 0;
-      const hopY = id === 11 && f < 2335 ? 0.9 * Math.sin(Math.PI * hopU) : 0;
+      const settle = id === 3 ? 0.12 * Math.exp(-(f - 445) / 8) : 0;
+      const turnP = id === 4 ? -0.28 * smooth((f - 943) / 35) : 0;
+      const turnP11 = id === 11 ? -0.28 * smooth((f - 2877) / 29) : 0; // F11: turns toward Budi
+      // F11: ONE high hop (f 2884-2978, lands on the kick at f 2978), then smoke
+      const hopU = id === 11 ? clamp01((f - 2884) / 93) : 0;
+      const hopY = id === 11 && f < 2985 ? 0.9 * Math.sin(Math.PI * hopU) : 0;
       const sway = 0.03 * Math.sin(t * 1.1); // the shroud breathes / sways gently
-      place(this.pocong, POCONG_X, SIT_Y + settle + sway + hopY, BENCH.z, POCONG, "neutral", 61,
-        { mode: "sit", shroudVeil: true, yawOff: turnP + turnP11 });
+      place(this.pocong, POCONG_X, SIT_Y + settle + sway + hopY, SIT_Z, POCONG, "neutral", 61,
+        { mode: "sit", shroudVeil: true, hideLegs: true, yawOff: turnP + turnP11 });
     }
     // ---- Budi: F8 walks in on the path, F9-F12 sits on Joko's empty bench ----
     const showBudi = id === 8 || id === 9 || id === 10 || id === 11 || id === 12;
@@ -513,16 +524,16 @@ export class World {
         place(this.budi, 0.5, 0, bz, BUDI, this.exprBudi(8, f), 71,
           { mode: "stroll", phase: 3.5 * wu });
       } else {
-        const turnB = id === 9 ? 0.15 * smooth((f - 1750) / 40) : 0; // turns toward the pocong
-        place(this.budi, JOKO_X, SIT_Y, BENCH.z, BUDI, this.exprBudi(id, f), 71,
+        const turnB = id === 9 ? 0.15 * smooth((f - 2203) / 48) : 0; // turns toward the pocong
+        place(this.budi, JOKO_X, SIT_Y, SIT_Z, BUDI, this.exprBudi(id, f), 71,
           { mode: "sit", tilt: id === 12 ? 5 : 0, yawOff: turnB });
       }
     }
     // ---- F5 + F11 smoke: the pocong dissolves into smoke ----
-    const showSmoke = (id === 5 && f > 810 && f < 875) || (id === 11 && f > 2335 && f < 2395);
+    const showSmoke = (id === 5 && f > 1031 && f < 1115) || (id === 11 && f > 2985 && f < 3071);
     this.smoke.visible = showSmoke;
     if (showSmoke) {
-      const st = id === 5 ? (f - 810) / 65 : (f - 2335) / 60;
+      const st = id === 5 ? (f - 1031) / 84 : (f - 2985) / 86;
       this.smoke.position.set(POCONG_X, 1.0 + st * 0.5, BENCH.z);
       this.smoke.scale.setScalar(0.8 + st * 2.2);
       (this.smoke.material as THREE.SpriteMaterial).opacity = 0.75 * (1 - st);

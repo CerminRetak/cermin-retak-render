@@ -33,11 +33,11 @@ export const LIGHTS: Record<"day" | "golden" | "night", LightPreset> = {
   },
   night: {
     az: 120, el: 38, // moon high behind-left of the camera axis (ghostly backlight on the ship)
-    lit: [0.62, 0.72, 0.98], shade: [0.1, 0.13, 0.26], lift: [0.03, 0.04, 0.09], lambert: 0.35, sideK: 0.84, term: 0.2,
+    lit: [0.74, 0.84, 1.12], shade: [0.07, 0.09, 0.2], lift: [0.02, 0.03, 0.07], lambert: 0.35, sideK: 0.84, term: 0.2,
     charTint: [0.88, 0.92, 1.0], charShade: 0.8, charGrad: 0.07, bodyGrad: 0.2, sideTint: [0.8, 0.85, 1.0],
     blob: [0.3, 0.35, 0.5], actorShadow: false,
-    top: "#0a1830", hor: "#274b63", skyCurve: [0.0, 0.5, 0.6], fog: "#1a3247", fogNear: 30, fogFar: 420, sunDisc: "#e8f0ff",
-    sunCol: "#cfe0ff", sunI: 2.2, sky: "#274b63", ground: "#0a1420", hemiI: 1.1,
+    top: "#050d1a", hor: "#16283a", skyCurve: [0.0, 0.5, 0.6], fog: "#0c1c2c", fogNear: 30, fogFar: 420, sunDisc: "#e8f0ff",
+    sunCol: "#d6e4ff", sunI: 2.6, sky: "#16283a", ground: "#04080e", hemiI: 0.85,
     bias: -0.00025, normalBias: 0.015,
   },
 };
@@ -71,7 +71,9 @@ export const LOOK: Record<"day" | "golden" | "night", WorldLook> = {
   },
   night: {
     // moonlit sea: deep navy sky, teal horizon glow, dark blue water with pale moonlit crests
-    sky: { c: ["#274b63", "#1d3a52", "#122a44", "#0b1e33", "#060f1e"], e: [0, 3, 8, 16, 40] },
+    // INTENSE NIGHT (Ajayy 2026-12-10 00:46): sky a full stop deeper, horizon colder —
+    // the night must feel menacing, not merely dark blue. NO mist (Kuntilanak defect).
+    sky: { c: ["#1a3247", "#12283c", "#0a1828", "#060f1e", "#02060c"], e: [0, 3, 8, 16, 40] },
     water: { near: "#0e2a44", mid: "#0c2238", far: "#0a1a2e", crest: "#7fb2d9", trough: "#06101e", glint: "#cfe4ff", shade: [0.5, 0.56, 0.72] },
     cloud: { lit: "#6a8296", mid: "#42586c", shade: "#26384a" },
     bounce: [0, 0, 0],

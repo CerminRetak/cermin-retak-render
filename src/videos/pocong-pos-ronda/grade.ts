@@ -166,12 +166,15 @@ export const GRADE_GOLDEN2: GradeParams = {
   tintS: [0.02, 0.002], tintM: [0, 0], tintH: [-0.012, 0.006],
   vig: [0.2, 0.4],
 };
-/** Night (Dutchman): gentle S-curve, shadows lifted a touch so the sea keeps detail, cool blue shadow tint. */
+/** Night (Dutchman): gentle S-curve, shadows lifted a touch so the sea keeps detail, cool blue shadow tint.
+ *  INTENSE NIGHT (Ajayy 2026-12-10 00:46): darks pressed harder, highlights lifted — higher
+ *  contrast (bright moon vs deep shadow); colder shadow tint; stronger vignette so the
+ *  frame edges close in. The golden morning grade is untouched (warm contrast to the night). */
 export const GRADE_NIGHT: GradeParams = {
-  ky: [0, 0.11, 0.3, 0.58, 0.82, 0.94, 1],
-  sat: [1.0, 1.08, 1.0],
-  tintS: [0.03, 0.004], tintM: [0.01, 0.002], tintH: [0, 0],
-  vig: [0.14, 0.45],
+  ky: [0, 0.085, 0.26, 0.56, 0.82, 0.95, 1],
+  sat: [1.0, 1.1, 1.0],
+  tintS: [0.045, 0.006], tintM: [0.01, 0.002], tintH: [0, 0],
+  vig: [0.24, 0.38],
 };
 export const GRADES: Record<"day" | "golden" | "night", GradeParams> = { day: GRADE_DAY2, golden: GRADE_GOLDEN2, night: GRADE_NIGHT };
 /** One strength (0..1, the effect's `amount`) per preset, set against the NEW world (bridge_world, 2026-10-31): full-strength

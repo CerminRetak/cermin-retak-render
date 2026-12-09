@@ -472,6 +472,8 @@ export type FrontOpts = {
   light?: number; facing?: -1 | 0 | 1; seed?: number;
   /** ricksclips variant: big white-oval eyes with pupil + catchlight, whatever the expression */
   bigEyes?: boolean;
+  /** skip the sit-mode legs entirely (pocong: the shroud bundle covers the lap — drawn legs poke out as grey sticks) */
+  hideLegs?: boolean;
 };
 
 const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
@@ -481,13 +483,21 @@ const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
 
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave,
-    light = DEF_LIGHT, facing = 0, seed = 1, bigEyes = false } = opts;
+    light = DEF_LIGHT, facing = 0, seed = 1, bigEyes = false, hideLegs = false } = opts;
   const Bd = BUILD[o.build ?? "adult"], skin = o.skin ?? SKIN, two = Math.PI * 2, lid = lidOf(blink);
   const H = headBlob(seed, Bd.a, facing), W = 2 * H.a, HH = 2 * H.b, u = W / 100;
   const tall = (1 + Bd.torso + Bd.legs) * HH, sole = 975;
   // body bob 5 % (march) / 3 % (stroll) of the height, lowest at contact (phase 0 and 0.5)
   const bob = mode === "march" ? 0.025 * tall * Math.cos(2 * two * phase) : mode === "stroll" ? 0.015 * tall * Math.cos(2 * two * phase) : 0;
-  const torsoBot = mode === "sit" ? sole - 0.2 * HH : sole - Bd.legs * HH + bob;
+  /** seat-TOP height in design units: 0.34 m / 0.00216 m-per-unit = 157. A seated figure's
+   *  butt sits exactly one seat-top-height above the soles, so the mesh origin (the soles)
+   *  goes on the GROUND (y = 0) and the butt lands on the seat top (0.34 m).
+   *  The old value (sole - 0.2*HH ≈ sole - 47) put the butt only ~0.10 m above the soles:
+   *  the card had to be raised (SIT_Y = 0.205) so the butt reached the seat, which left the
+   *  feet floating 0.20 m above the ground AND the thin sit legs hidden inside the seat
+   *  mesh — Joko/Budi sat with NO visible legs at all (Ajayy 2026-12-10 00:42). */
+  const SEAT_UNITS = 157;
+  const torsoBot = mode === "sit" ? sole - SEAT_UNITS : sole - Bd.legs * HH + bob;
   const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 5 * u;
   const legCol = mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
@@ -495,10 +505,23 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   // ---- legs + feet (not rotated) ----
   p.rot = null;
   if (mode === "sit") {
-    for (const side of [-1, 1]) {
-      const h: P2 = [300 + side * 15 * u, hipY], k: P2 = [300 + side * 36 * u, hipY + 0.2 * HH], f: P2 = [300 + side * 44 * u, sole - 8 * u];
-      p.stroke(curve(h, k, f), legW, legCol);
-      footStroke(p, [f[0] - side * 2 * u, f[1]], [f[0] + side * 12 * u, f[1] - 5 * u], footW, footCol);
+    // SITTING LEGS (Ajayy 2026-12-10: "orang duduk masa gada kaki nya") — the old sit
+    // legs were thin (5.8u), dark (mixed 55% toward INK) strokes ending at bench height,
+    // hidden inside the seat mesh. Real sitting legs, drawn to be SEEN: thick thigh
+    // splayed out past the torso edge, knee just below seat level, long shin straight
+    // down to a shoe ON THE GROUND (sole = mesh origin). Pants colour unmixed so the
+    // legs read against the dark under-bench shadow; the white sticker halo outlines them.
+    // hideLegs (pocong): the shroud hem covers the lap — draw NO legs at all. A bare
+    // `if (mode === "sit" && !hideLegs)` would fall through to the standing-legs
+    // else-branch below and draw thin sticks under the hem — the exact "kaki stik
+    // menembus bangku" defect (2026-12-10 00:43), caught in still f550.
+    if (!hideLegs) {
+      const sitLegW = 10 * u, sitFootW = 9 * u, sitLegCol = o.pants;
+      for (const side of [-1, 1]) {
+        const h: P2 = [300 + side * 15 * u, hipY], k: P2 = [300 + side * 50 * u, hipY + 0.18 * HH], f: P2 = [300 + side * 54 * u, sole - 8 * u];
+        p.stroke(curve(h, k, f), sitLegW, sitLegCol);
+        footStroke(p, [f[0] - side * 2 * u, f[1]], [f[0] + side * 13 * u, f[1] - 5 * u], sitFootW, footCol);
+      }
     }
   } else if (mode === "fall") {
     const legs: [P2, P2, P2][] = [
