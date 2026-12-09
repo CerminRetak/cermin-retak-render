@@ -4,6 +4,18 @@ Repo: https://github.com/CerminRetak/cermin-retak-render (publik, akun CerminRet
 Proyek aktif: **Flying Dutchman v2** — Remotion, komposisi `Dutchman`,
 1350 frame @30fps, 1080x1920, VO `src/videos/dutchman/voice/voice.mp3` (44,47 dtk).
 
+> **Proyek aktif ke-2 (2026-12-09): Kuntilanak Pohon Beringin** — konten sampingan
+> kartun baru (BUKAN render ulang Dutchman; Ajayy memerintahkan ceritanya dibedakan).
+> Komposisi `Kuntilanak`, 1320 frame @30fps (44,0 dtk), 1080x1920,
+> VO `src/videos/kuntilanak/voice/voice.mp3` (43,36 dtk, `avocado_v2:vdc_2561`,
+> speed 140). Dunia baru: desa malam + pohon beringin raksasa + Pak Darman (ronda,
+> senter) + kuntilanak (gaun putih, rambut hitam panjang, mata besar).
+> Naskah + VO di `~/shorts/kuntilanak/`; komposisi di `src/videos/kuntilanak/`;
+> tracker `~/workspace/animator-kit-project/PRODUKSI-KUNTILANAK.md`.
+> Cara run: sama seperti Dutchman, ganti input `composition=Kuntilanak`,
+> `total_frames=1320`, `label=kuntilanak-pohon-beringin`,
+> `voice_file=src/videos/kuntilanak/voice/voice.mp3`.
+
 > **Perubahan besar 2026-12-09:** farm di-rework dari kit lama (render.mjs +
 > frame JPG) ke **Remotion**. Isi repo diganti total: file kit lama (web/,
 > render.mjs, phrases.json, script.txt) DIHAPUS dari main — semuanya masih

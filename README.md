@@ -8,6 +8,12 @@ Proyek aktif: **Flying Dutchman v2** — komposisi `Dutchman`, 1350 frame
 @30fps, 1080x1920. Render lokal di VM CPU-only makan ±8 jam; di farm ini
 targetnya **±20-30 menit** (20 chunk paralel, tanpa sewa GPU).
 
+Proyek aktif ke-2 (2026-12-09): **Kuntilanak Pohon Beringin** — komposisi
+`Kuntilanak`, 1320 frame @30fps (44,0 dtk), 1080x1920, VO
+`src/videos/kuntilanak/voice/voice.mp3` (43,36 dtk). Cara run sama, ganti input:
+`composition=Kuntilanak`, `total_frames=1320`, `label=kuntilanak-pohon-beringin`,
+`voice_file=src/videos/kuntilanak/voice/voice.mp3`.
+
 ## Cara pakai (ringkas)
 
 1. Tab **Actions** > **Render kartun (Remotion)** > **Run workflow**.
@@ -23,7 +29,7 @@ Detail lengkap, estimasi jujur, batasan, dan rencana tes ada di
 
 ## Isi repo
 
-- `src/` — proyek Remotion (komposisi `Dutchman` + `StarterTest`).
+- `src/` — proyek Remotion (komposisi `Dutchman` + `Kuntilanak` + `StarterTest`).
 - `public/captions/caption.ttf` — font caption yang dipakai komposisi.
 - `src/videos/dutchman/voice/voice.mp3` — VO narator (konten sendiri,
   memang akan publik di YouTube — dipakai combine untuk mux + loudnorm).
