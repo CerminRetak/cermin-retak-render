@@ -1,0 +1,395 @@
+{
+ "duration": 96.6215,
+ "frames30": 2899,
+ "source": "silence-align (cost 5.91)",
+ "segments": [
+  [
+   0.0,
+   1.409458
+  ],
+  [
+   1.7495,
+   3.391167
+  ],
+  [
+   3.740125,
+   6.520792
+  ],
+  [
+   6.773958,
+   11.936208
+  ],
+  [
+   12.25925,
+   18.242208
+  ],
+  [
+   18.54825,
+   21.386958
+  ],
+  [
+   21.664708,
+   24.598208
+  ],
+  [
+   25.2295,
+   26.165625
+  ],
+  [
+   26.594917,
+   32.415958
+  ],
+  [
+   32.7175,
+   34.300667
+  ],
+  [
+   34.556125,
+   35.414042
+  ],
+  [
+   35.689417,
+   36.261542
+  ],
+  [
+   36.649875,
+   41.511625
+  ],
+  [
+   41.817958,
+   43.134458
+  ],
+  [
+   43.462667,
+   44.705833
+  ],
+  [
+   45.044583,
+   45.579125
+  ],
+  [
+   45.859917,
+   48.362875
+  ],
+  [
+   48.767708,
+   54.226625
+  ],
+  [
+   54.555792,
+   58.152917
+  ],
+  [
+   58.462458,
+   61.22075
+  ],
+  [
+   61.553,
+   64.315125
+  ],
+  [
+   64.722167,
+   65.774958
+  ],
+  [
+   66.065958,
+   68.253542
+  ],
+  [
+   68.545667,
+   72.434167
+  ],
+  [
+   72.690708,
+   73.671667
+  ],
+  [
+   73.93975,
+   75.034458
+  ],
+  [
+   75.508792,
+   79.395167
+  ],
+  [
+   79.705292,
+   86.303708
+  ],
+  [
+   86.754125,
+   87.785667
+  ],
+  [
+   88.099,
+   90.049875
+  ],
+  [
+   90.477042,
+   91.321208
+  ],
+  [
+   91.674625,
+   93.817292
+  ],
+  [
+   94.270667,
+   95.526292
+  ],
+  [
+   95.987833,
+   96.6215
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Liang itu sudah digali.",
+   "s": 0.0,
+   "e": 1.409
+  },
+  {
+   "text": "Tapi yang dikubur belum datang.",
+   "s": 1.75,
+   "e": 3.391
+  },
+  {
+   "text": "Wakijan penggali kubur lembur sendirian.",
+   "s": 3.74,
+   "e": 6.521
+  },
+  {
+   "text": "Jenazah tanpa keluarga itu baru datang besok pagi,",
+   "s": 6.774,
+   "e": 9.8
+  },
+  {
+   "text": "tapi liangnya harus siap malam ini.",
+   "s": 9.8,
+   "e": 11.936
+  },
+  {
+   "text": "Ia sudah dua puluh tahun menggali kubur di desa ini,",
+   "s": 12.259,
+   "e": 15.399
+  },
+  {
+   "text": "dan malam ini terasa lebih sunyi dari biasanya.",
+   "s": 15.399,
+   "e": 18.242
+  },
+  {
+   "text": "Cangkulnya menancap di gundukan tanah di sebelah liang.",
+   "s": 18.548,
+   "e": 21.387
+  },
+  {
+   "text": "Tengah malam,",
+   "s": 21.665,
+   "e": 22.486
+  },
+  {
+   "text": "tanah di sebelahnya berderit pelan.",
+   "s": 22.486,
+   "e": 24.598
+  },
+  {
+   "text": "Wakijan menoleh.",
+   "s": 25.23,
+   "e": 26.166
+  },
+  {
+   "text": "Sesosok pocong duduk di tepi liang,",
+   "s": 26.595,
+   "e": 28.778
+  },
+  {
+   "text": "diam,",
+   "s": 28.778,
+   "e": 29.142
+  },
+  {
+   "text": "menatapnya dengan dua mata besar gelap di balik kain.",
+   "s": 29.142,
+   "e": 32.416
+  },
+  {
+   "text": "Pocong itu tidak bergerak.",
+   "s": 32.718,
+   "e": 34.301
+  },
+  {
+   "text": "Tidak melompat.",
+   "s": 34.556,
+   "e": 35.414
+  },
+  {
+   "text": "Hanya duduk.",
+   "s": 35.689,
+   "e": 36.262
+  },
+  {
+   "text": "Menemaninya sampai azan subuh.",
+   "s": 36.65,
+   "e": 38.714
+  },
+  {
+   "text": "Wakijan terus bekerja,",
+   "s": 38.714,
+   "e": 40.246
+  },
+  {
+   "text": "tangannya gemetar.",
+   "s": 40.246,
+   "e": 41.512
+  },
+  {
+   "text": "Setiap kali ia menoleh,",
+   "s": 41.818,
+   "e": 43.134
+  },
+  {
+   "text": "pocong itu masih di sana.",
+   "s": 43.463,
+   "e": 44.706
+  },
+  {
+   "text": "Menunggu.",
+   "s": 45.045,
+   "e": 45.579
+  },
+  {
+   "text": "Seperti sudah lama menunggu seseorang datang.",
+   "s": 45.86,
+   "e": 48.363
+  },
+  {
+   "text": "Bulan di atas kuburan bersinar dingin,",
+   "s": 48.768,
+   "e": 51.107
+  },
+  {
+   "text": "dan bayangan nisan-nisan berbaris panjang di tanah.",
+   "s": 51.107,
+   "e": 54.227
+  },
+  {
+   "text": "Menjelang subuh,",
+   "s": 54.556,
+   "e": 55.592
+  },
+  {
+   "text": "pocong itu menoleh pelan ke arah Wakijan.",
+   "s": 55.592,
+   "e": 58.153
+  },
+  {
+   "text": "Dua mata besar gelapnya menatapnya lama sekali.",
+   "s": 58.462,
+   "e": 61.221
+  },
+  {
+   "text": "Lalu ia hilang,",
+   "s": 61.553,
+   "e": 62.474
+  },
+  {
+   "text": "seperti asap ditiup angin pagi.",
+   "s": 62.474,
+   "e": 64.315
+  },
+  {
+   "text": "Wakijan berhenti.",
+   "s": 64.722,
+   "e": 65.775
+  },
+  {
+   "text": "Di batu nisan sementara di ujung liang,",
+   "s": 66.066,
+   "e": 68.254
+  },
+  {
+   "text": "ada nama yang baru dipahat.",
+   "s": 68.546,
+   "e": 70.391
+  },
+  {
+   "text": "Ia mendekat dan membaca pelan.",
+   "s": 70.391,
+   "e": 72.434
+  },
+  {
+   "text": "Namanya sendiri.",
+   "s": 72.691,
+   "e": 73.672
+  },
+  {
+   "text": "Dengan tanggal hari ini.",
+   "s": 73.94,
+   "e": 75.034
+  },
+  {
+   "text": "Pagi harinya,",
+   "s": 75.509,
+   "e": 76.463
+  },
+  {
+   "text": "liang itu sudah tertutup rapi.",
+   "s": 76.463,
+   "e": 78.577
+  },
+  {
+   "text": "Dari dalam.",
+   "s": 78.577,
+   "e": 79.395
+  },
+  {
+   "text": "Tidak ada yang menggali.",
+   "s": 79.705,
+   "e": 81.127
+  },
+  {
+   "text": "Tidak ada yang menimbun.",
+   "s": 81.127,
+   "e": 82.549
+  },
+  {
+   "text": "Dan di atas gundukan tanahnya yang baru,",
+   "s": 82.549,
+   "e": 84.882
+  },
+  {
+   "text": "ada sepasang jejak kaki.",
+   "s": 84.882,
+   "e": 86.304
+  },
+  {
+   "text": "Jejak kaki Wakijan.",
+   "s": 86.754,
+   "e": 87.786
+  },
+  {
+   "text": "Yang baru saja ia tinggalkan semalam.",
+   "s": 88.099,
+   "e": 90.05
+  },
+  {
+   "text": "Malam ini,",
+   "s": 90.477,
+   "e": 91.321
+  },
+  {
+   "text": "bangku di tepi liang itu terisi lagi.",
+   "s": 91.675,
+   "e": 93.817
+  },
+  {
+   "text": "Dan bangku Wakijan...",
+   "s": 94.271,
+   "e": 95.526
+  },
+  {
+   "text": "kosong.",
+   "s": 95.988,
+   "e": 96.621
+  }
+ ]
+}
