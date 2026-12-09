@@ -65,6 +65,9 @@ export const JOKO: Outfit = { jacket: "#2f4a6a", pants: "#2e3242", boots: "#3a2a
 /** Pocong — kain kafan putih dari ujung kepala sampai kaki; wajah TIDAK digambar:
  *  skin putih + overlay kain (shroudVeil di world.ts) menutup mata/mulut + simpul di atas kepala */
 export const POCONG: Outfit = { jacket: "#f2ede0", pants: "#f2ede0", boots: "#e8e2d2", hat: null, belt: null, buttons: undefined, rifle: false, skin: "#f2ede0" };
+/** Budi — hansip baru pengganti Joko (perpanjangan ≥90 dtk): hijau gelap + topi hijau,
+ *  dibedakan dari Joko (navy) supaya langsung terbaca sebagai orang berbeda */
+export const BUDI: Outfit = { jacket: "#2f5a3a", pants: "#33302a", boots: "#3a2a1e", hat: "cap", cap: "#1f4028", belt: "#d9c27a", buttons: "#e8c45a", rifle: false, skin: "#e8c39a" };
 export const KID: Outfit = { jacket: "#f08a2c", pants: "#3b5b9a", boots: "#f4f1ea", hat: "cap", cap: "#e2453c", build: "kid" };
 export const PARENT: Outfit = { jacket: "#7b5ac9", pants: "#3b3f52", boots: "#5a3b2a", hat: "hair", hair: "#5a3b2a" };
 export const SKINS = [SKIN, "#f5c9a0", "#ecd0b6", "#c99067"];

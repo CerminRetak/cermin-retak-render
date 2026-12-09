@@ -36,6 +36,20 @@ export class Pool {
         const g = e.cv.getContext("2d")!;
         g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, e.w, e.h); g.setTransform(r.k, 0, 0, r.k, 0, 0);
         r.draw(new Pen(g));
+        // WHITE STICKER OUTLINE (ricksclips, Ajayy 2026-12-09 23:31): dilate the silhouette
+        // alpha, fill it white, and composite it UNDER the drawing — the character pops from the
+        // background with a white halo outside its dark ink outline. Every pooled drawing is a
+        // character, so this applies to Joko, Budi and the pocong alike.
+        const d = Math.max(4, Math.round(e.w * 0.012));
+        const snap = document.createElement("canvas"); snap.width = e.w; snap.height = e.h;
+        snap.getContext("2d")!.drawImage(e.cv, 0, 0);
+        const sil = document.createElement("canvas"); sil.width = e.w; sil.height = e.h;
+        const sg = sil.getContext("2d")!;
+        sg.drawImage(snap, 0, 0); sg.globalCompositeOperation = "source-in";
+        sg.fillStyle = "#ffffff"; sg.fillRect(0, 0, e.w, e.h);
+        g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, e.w, e.h);
+        for (const [dx, dy] of [[-d, 0], [d, 0], [0, -d], [0, d], [-d, -d], [d, -d], [-d, d], [d, d]] as const) g.drawImage(sil, dx, dy);
+        g.drawImage(snap, 0, 0);
         e.tex.needsUpdate = true;
         this.live.set(key, e);
       }
