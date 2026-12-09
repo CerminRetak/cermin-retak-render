@@ -1,0 +1,271 @@
+{
+ "duration": 42.70275,
+ "frames30": 1281,
+ "source": "silence-align (cost 3.34)",
+ "segments": [
+  [
+   0.0,
+   2.194708
+  ],
+  [
+   2.539542,
+   3.2745
+  ],
+  [
+   3.821083,
+   5.090167
+  ],
+  [
+   5.560542,
+   8.895667
+  ],
+  [
+   9.409583,
+   11.002958
+  ],
+  [
+   11.480708,
+   12.06725
+  ],
+  [
+   12.476458,
+   13.782958
+  ],
+  [
+   14.155958,
+   15.3605
+  ],
+  [
+   15.732417,
+   16.869125
+  ],
+  [
+   17.131458,
+   18.254042
+  ],
+  [
+   18.823125,
+   19.669958
+  ],
+  [
+   20.013833,
+   21.308667
+  ],
+  [
+   21.618375,
+   23.249333
+  ],
+  [
+   23.723625,
+   26.545875
+  ],
+  [
+   26.88425,
+   27.3915
+  ],
+  [
+   27.695458,
+   28.837333
+  ],
+  [
+   29.30775,
+   31.329625
+  ],
+  [
+   31.714875,
+   33.406292
+  ],
+  [
+   33.69925,
+   35.62075
+  ],
+  [
+   35.952583,
+   37.925375
+  ],
+  [
+   38.3015,
+   40.199958
+  ],
+  [
+   40.557375,
+   41.186292
+  ],
+  [
+   41.448417,
+   42.70275
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Pos ronda itu sudah kosong dua puluh tahun.",
+   "s": 0.0,
+   "e": 2.195
+  },
+  {
+   "text": "Sampai tadi malam.",
+   "s": 2.54,
+   "e": 3.275
+  },
+  {
+   "text": "Joko baru sehari jadi hansip.",
+   "s": 3.821,
+   "e": 5.09
+  },
+  {
+   "text": "Malam pertama jaga,",
+   "s": 5.561,
+   "e": 6.462
+  },
+  {
+   "text": "dia duduk sendirian,",
+   "s": 6.462,
+   "e": 7.408
+  },
+  {
+   "text": "ditemani kopi yang sudah dingin.",
+   "s": 7.408,
+   "e": 8.896
+  },
+  {
+   "text": "Tengah malam,",
+   "s": 9.41,
+   "e": 9.905
+  },
+  {
+   "text": "bangku di sebelahnya berderit.",
+   "s": 9.905,
+   "e": 11.003
+  },
+  {
+   "text": "Joko menoleh.",
+   "s": 11.481,
+   "e": 12.067
+  },
+  {
+   "text": "Sesosok pocong duduk di sana.",
+   "s": 12.476,
+   "e": 13.783
+  },
+  {
+   "text": "Kain kafannya putih bersih.",
+   "s": 14.156,
+   "e": 15.361
+  },
+  {
+   "text": "Wajahnya...",
+   "s": 15.732,
+   "e": 16.325
+  },
+  {
+   "text": "tidak ada.",
+   "s": 16.325,
+   "e": 16.869
+  },
+  {
+   "text": "Hanya kain yang terikat rapat.",
+   "s": 17.131,
+   "e": 18.254
+  },
+  {
+   "text": "Pocong itu tidak bergerak.",
+   "s": 18.823,
+   "e": 19.67
+  },
+  {
+   "text": "Tidak melompat.",
+   "s": 20.014,
+   "e": 20.728
+  },
+  {
+   "text": "Hanya duduk.",
+   "s": 20.728,
+   "e": 21.309
+  },
+  {
+   "text": "Menemaninya jaga sampai azan subuh.",
+   "s": 21.618,
+   "e": 23.249
+  },
+  {
+   "text": "Waktu azan berkumandang,",
+   "s": 23.724,
+   "e": 24.826
+  },
+  {
+   "text": "pocong itu menoleh pelan ke arah Joko.",
+   "s": 24.826,
+   "e": 26.546
+  },
+  {
+   "text": "Lalu hilang —",
+   "s": 26.884,
+   "e": 27.392
+  },
+  {
+   "text": "seperti asap ditiup angin.",
+   "s": 27.695,
+   "e": 28.837
+  },
+  {
+   "text": "Pagi harinya,",
+   "s": 29.308,
+   "e": 29.966
+  },
+  {
+   "text": "Joko membuka buku jaga lama.",
+   "s": 29.966,
+   "e": 31.33
+  },
+  {
+   "text": "Entri terakhir,",
+   "s": 31.715,
+   "e": 32.427
+  },
+  {
+   "text": "dua puluh tahun lalu,",
+   "s": 32.427,
+   "e": 33.406
+  },
+  {
+   "text": "tertulis tangan yang sama persis dengan tulisannya:",
+   "s": 33.699,
+   "e": 35.621
+  },
+  {
+   "text": "\"Joko —",
+   "s": 35.953,
+   "e": 36.305
+  },
+  {
+   "text": "jaga malam,",
+   "s": 36.305,
+   "e": 37.15
+  },
+  {
+   "text": "pos ronda.\"",
+   "s": 37.15,
+   "e": 37.925
+  },
+  {
+   "text": "Malam berikutnya,",
+   "s": 38.301,
+   "e": 39.115
+  },
+  {
+   "text": "bangku itu terisi lagi.",
+   "s": 39.115,
+   "e": 40.2
+  },
+  {
+   "text": "Dan kali ini...",
+   "s": 40.557,
+   "e": 41.186
+  },
+  {
+   "text": "bangku Joko yang kosong.",
+   "s": 41.448,
+   "e": 42.703
+  }
+ ]
+}
