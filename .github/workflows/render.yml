@@ -135,7 +135,7 @@ jobs:
       - name: Install Chromium Playwright (full build, bukan headless-shell)
         run: |
           npx -y playwright@latest install chromium
-          CHROME=$(find "$HOME/.cache/ms-playwright" -name chrome -path "*chrome-linux/chrome" | head -n 1)
+          CHROME=$(find "$HOME/.cache/ms-playwright" -name chrome -path "*chrome-linux*/chrome" | head -n 1)
           test -n "$CHROME" || { echo "chromium tidak ketemu"; exit 1; }
           echo "CHROME=$CHROME" >> "$GITHUB_ENV"
           echo "Chromium: $CHROME"
@@ -145,7 +145,7 @@ jobs:
             echo "Smoke test gagal — install deps sistem via apt (fallback)"
             sudo apt-get update -qq
             npx -y playwright@latest install --with-deps chromium
-            CHROME=$(find "$HOME/.cache/ms-playwright" -name chrome -path "*chrome-linux/chrome" | head -n 1)
+            CHROME=$(find "$HOME/.cache/ms-playwright" -name chrome -path "*chrome-linux*/chrome" | head -n 1)
             echo "CHROME=$CHROME" >> "$GITHUB_ENV"
             "$CHROME" --headless=new --disable-gpu --no-sandbox --dump-dom about:blank >/dev/null 2>&1
           fi
