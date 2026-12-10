@@ -1,0 +1,375 @@
+{
+ "duration": 98.442958,
+ "frames30": 2953,
+ "source": "silence-align (cost 6.46)",
+ "segments": [
+  [
+   0.0,
+   1.870542
+  ],
+  [
+   2.194875,
+   3.894583
+  ],
+  [
+   4.281667,
+   12.017792
+  ],
+  [
+   12.271708,
+   14.99775
+  ],
+  [
+   15.320917,
+   19.684458
+  ],
+  [
+   20.212583,
+   21.8245
+  ],
+  [
+   22.364292,
+   25.228958
+  ],
+  [
+   25.598292,
+   26.327708
+  ],
+  [
+   26.695667,
+   27.98175
+  ],
+  [
+   28.453375,
+   30.315167
+  ],
+  [
+   30.64125,
+   32.204667
+  ],
+  [
+   32.512833,
+   35.021917
+  ],
+  [
+   35.461208,
+   37.824542
+  ],
+  [
+   38.282792,
+   40.222208
+  ],
+  [
+   40.6135,
+   42.625083
+  ],
+  [
+   43.142125,
+   44.117167
+  ],
+  [
+   44.532708,
+   46.025667
+  ],
+  [
+   46.482542,
+   47.571792
+  ],
+  [
+   47.84575,
+   49.793083
+  ],
+  [
+   50.163125,
+   52.407167
+  ],
+  [
+   52.817583,
+   54.480333
+  ],
+  [
+   54.859333,
+   61.794875
+  ],
+  [
+   62.328583,
+   64.437458
+  ],
+  [
+   64.857583,
+   67.6945
+  ],
+  [
+   68.029167,
+   70.134542
+  ],
+  [
+   70.515208,
+   71.63475
+  ],
+  [
+   71.958583,
+   73.968958
+  ],
+  [
+   74.253417,
+   76.720208
+  ],
+  [
+   77.008917,
+   79.904167
+  ],
+  [
+   80.223125,
+   85.356917
+  ],
+  [
+   85.880042,
+   87.535875
+  ],
+  [
+   87.981125,
+   90.693583
+  ],
+  [
+   91.090667,
+   94.662167
+  ],
+  [
+   94.924083,
+   98.442958
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Suara itu seperti suara ibunya.",
+   "s": 0.0,
+   "e": 1.871
+  },
+  {
+   "text": "Ibunya sudah meninggal sepuluh tahun.",
+   "s": 2.195,
+   "e": 3.895
+  },
+  {
+   "text": "Pak Karso petani pisang.",
+   "s": 4.282,
+   "e": 5.725
+  },
+  {
+   "text": "Setiap sore ia pulang dari kebunnya lewat jalan tanah yang sama,",
+   "s": 5.725,
+   "e": 9.478
+  },
+  {
+   "text": "di antara rumpun pisang yang tinggi-tinggi.",
+   "s": 9.478,
+   "e": 12.018
+  },
+  {
+   "text": "Malam itu ia pulang lebih larut dari biasanya.",
+   "s": 12.272,
+   "e": 14.998
+  },
+  {
+   "text": "Bulan di atas kebun bersinar dingin,",
+   "s": 15.321,
+   "e": 17.474
+  },
+  {
+   "text": "dan daun-daun pisang bergoyang pelan.",
+   "s": 17.474,
+   "e": 19.684
+  },
+  {
+   "text": "Tidak ada orang lain di jalan itu.",
+   "s": 20.213,
+   "e": 21.825
+  },
+  {
+   "text": "Di ujung kebun,",
+   "s": 22.364,
+   "e": 23.155
+  },
+  {
+   "text": "di bawah rumpun pisang yang paling besar,",
+   "s": 23.155,
+   "e": 25.229
+  },
+  {
+   "text": "ada yang duduk.",
+   "s": 25.598,
+   "e": 26.328
+  },
+  {
+   "text": "Sosok perempuan tua.",
+   "s": 26.696,
+   "e": 27.982
+  },
+  {
+   "text": "Rambutnya panjang sampai ke tanah,",
+   "s": 28.453,
+   "e": 30.315
+  },
+  {
+   "text": "menutupi sebagian wajahnya.",
+   "s": 30.641,
+   "e": 32.205
+  },
+  {
+   "text": "Di pangkuannya ada sesuatu yang dibungkus kain.",
+   "s": 32.513,
+   "e": 35.022
+  },
+  {
+   "text": "Dua mata besarnya menatap Pak Karso.",
+   "s": 35.461,
+   "e": 37.825
+  },
+  {
+   "text": "Lalu seseorang memanggil namanya.",
+   "s": 38.283,
+   "e": 40.222
+  },
+  {
+   "text": "Dengan suara seperti suara ibunya.",
+   "s": 40.614,
+   "e": 42.625
+  },
+  {
+   "text": "Pak Karso berhenti.",
+   "s": 43.142,
+   "e": 44.117
+  },
+  {
+   "text": "Kakinya tidak bisa melangkah.",
+   "s": 44.533,
+   "e": 46.026
+  },
+  {
+   "text": "Ia tahu suara itu.",
+   "s": 46.483,
+   "e": 47.572
+  },
+  {
+   "text": "Sepuluh tahun ia tidak mendengarnya.",
+   "s": 47.846,
+   "e": 49.793
+  },
+  {
+   "text": "Suara yang dulu membangunkannya tiap pagi.",
+   "s": 50.163,
+   "e": 52.407
+  },
+  {
+   "text": "Perempuan tua itu tidak bergerak.",
+   "s": 52.818,
+   "e": 54.48
+  },
+  {
+   "text": "Ia hanya duduk di bawah rumpun pisang,",
+   "s": 54.859,
+   "e": 57.113
+  },
+  {
+   "text": "menggendong bungkusan kain itu,",
+   "s": 57.113,
+   "e": 58.963
+  },
+  {
+   "text": "dan menatapnya dengan dua mata besar yang sedih.",
+   "s": 58.963,
+   "e": 61.795
+  },
+  {
+   "text": "Pak Karso memberanikan diri mendekat.",
+   "s": 62.329,
+   "e": 64.437
+  },
+  {
+   "text": "Pelan-pelan,",
+   "s": 64.858,
+   "e": 65.659
+  },
+  {
+   "text": "ia mengintip bungkusan kain itu.",
+   "s": 65.659,
+   "e": 67.695
+  },
+  {
+   "text": "Yang digendong itu bukan anak.",
+   "s": 68.029,
+   "e": 70.135
+  },
+  {
+   "text": "Itu boneka kain.",
+   "s": 70.515,
+   "e": 71.635
+  },
+  {
+   "text": "Boneka kecil berwajah anak kecil.",
+   "s": 71.959,
+   "e": 73.969
+  },
+  {
+   "text": "Wajah Pak Karso waktu ia masih kecil.",
+   "s": 74.253,
+   "e": 76.72
+  },
+  {
+   "text": "Pagi harinya,",
+   "s": 77.009,
+   "e": 77.871
+  },
+  {
+   "text": "Pak Karso terbangun di rumahnya.",
+   "s": 77.871,
+   "e": 79.904
+  },
+  {
+   "text": "Di atas bantalnya,",
+   "s": 80.223,
+   "e": 81.49
+  },
+  {
+   "text": "ada boneka kain itu.",
+   "s": 81.49,
+   "e": 82.89
+  },
+  {
+   "text": "Boneka berwajah dirinya waktu kecil.",
+   "s": 82.89,
+   "e": 85.357
+  },
+  {
+   "text": "Ia menatapnya lama sekali.",
+   "s": 85.88,
+   "e": 87.536
+  },
+  {
+   "text": "Lalu ia menoleh ke jendela,",
+   "s": 87.981,
+   "e": 89.5
+  },
+  {
+   "text": "ke arah kebun pisang.",
+   "s": 89.5,
+   "e": 90.694
+  },
+  {
+   "text": "Sejak pagi itu,",
+   "s": 91.091,
+   "e": 92.076
+  },
+  {
+   "text": "suara ibunya tidak pernah memanggil lagi.",
+   "s": 92.076,
+   "e": 94.662
+  },
+  {
+   "text": "Tapi boneka itu tidak pernah pergi dari atas bantalnya.",
+   "s": 94.924,
+   "e": 98.443
+  }
+ ]
+}
