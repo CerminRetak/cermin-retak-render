@@ -1,0 +1,432 @@
+{
+ "duration": 104.942958,
+ "frames30": 3148,
+ "source": "silence-align (cost 6.41)",
+ "segments": [
+  [
+   0.0,
+   1.887
+  ],
+  [
+   2.266333,
+   3.333417
+  ],
+  [
+   4.026917,
+   10.1465
+  ],
+  [
+   10.575833,
+   13.490292
+  ],
+  [
+   13.919958,
+   20.64275
+  ],
+  [
+   21.133375,
+   23.2135
+  ],
+  [
+   23.681375,
+   27.820667
+  ],
+  [
+   28.2275,
+   29.493
+  ],
+  [
+   29.862667,
+   31.556333
+  ],
+  [
+   32.049583,
+   32.831083
+  ],
+  [
+   33.308708,
+   37.700667
+  ],
+  [
+   38.094458,
+   40.721958
+  ],
+  [
+   41.48475,
+   42.51425
+  ],
+  [
+   42.816208,
+   44.682583
+  ],
+  [
+   45.057083,
+   46.863583
+  ],
+  [
+   47.264167,
+   47.845875
+  ],
+  [
+   48.195417,
+   48.789667
+  ],
+  [
+   49.230708,
+   53.040042
+  ],
+  [
+   53.456333,
+   56.130958
+  ],
+  [
+   56.383167,
+   59.096542
+  ],
+  [
+   59.779625,
+   61.072458
+  ],
+  [
+   61.425,
+   62.241042
+  ],
+  [
+   62.586458,
+   63.762833
+  ],
+  [
+   64.095667,
+   67.304708
+  ],
+  [
+   67.8345,
+   72.756208
+  ],
+  [
+   73.402833,
+   76.236333
+  ],
+  [
+   76.655625,
+   79.181167
+  ],
+  [
+   79.734625,
+   80.545417
+  ],
+  [
+   80.847417,
+   83.21975
+  ],
+  [
+   83.615792,
+   86.835708
+  ],
+  [
+   87.260083,
+   93.019917
+  ],
+  [
+   93.2895,
+   94.515417
+  ],
+  [
+   94.768125,
+   97.335292
+  ],
+  [
+   97.633167,
+   98.661
+  ],
+  [
+   99.022042,
+   101.924208
+  ],
+  [
+   102.363958,
+   103.244375
+  ],
+  [
+   103.674708,
+   104.942958
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Dermaga itu kosong tiap subuh.",
+   "s": 0.0,
+   "e": 1.887
+  },
+  {
+   "text": "Kecuali subuh ini.",
+   "s": 2.266,
+   "e": 3.333
+  },
+  {
+   "text": "Beni nelayan itu pulang larut dari laut,",
+   "s": 4.027,
+   "e": 6.439
+  },
+  {
+   "text": "mendayung perahunya yang kosong menuju dermaga kayu yang sepi,",
+   "s": 6.439,
+   "e": 10.146
+  },
+  {
+   "text": "ketika ia melihat seseorang duduk di ujung dermaga.",
+   "s": 10.576,
+   "e": 13.49
+  },
+  {
+   "text": "Seorang perempuan berambut panjang,",
+   "s": 13.92,
+   "e": 16.12
+  },
+  {
+   "text": "duduk membelakangi laut,",
+   "s": 16.12,
+   "e": 17.648
+  },
+  {
+   "text": "menyisir rambutnya yang hitam dengan sisir emas.",
+   "s": 17.648,
+   "e": 20.643
+  },
+  {
+   "text": "Srek...",
+   "s": 21.133,
+   "e": 21.827
+  },
+  {
+   "text": "Srek...",
+   "s": 21.827,
+   "e": 22.52
+  },
+  {
+   "text": "Srek...",
+   "s": 22.52,
+   "e": 23.213
+  },
+  {
+   "text": "Suaranya pelan,",
+   "s": 23.681,
+   "e": 24.67
+  },
+  {
+   "text": "teratur,",
+   "s": 24.67,
+   "e": 25.226
+  },
+  {
+   "text": "seperti ombak yang menepuk tiang dermaga.",
+   "s": 25.226,
+   "e": 27.821
+  },
+  {
+   "text": "Beni berhenti mendayung.",
+   "s": 28.227,
+   "e": 29.493
+  },
+  {
+   "text": "Jantungnya berdegup kencang.",
+   "s": 29.863,
+   "e": 31.556
+  },
+  {
+   "text": "Rambut itu...",
+   "s": 32.05,
+   "e": 32.831
+  },
+  {
+   "text": "Ia mengenali rambut itu.",
+   "s": 33.309,
+   "e": 34.735
+  },
+  {
+   "text": "Rambut yang dulu sering ia lihat di dapur rumahnya,",
+   "s": 34.735,
+   "e": 37.701
+  },
+  {
+   "text": "sebelum laut mengambil ibunya dua puluh tahun lalu.",
+   "s": 38.094,
+   "e": 40.722
+  },
+  {
+   "text": "Perempuan itu menoleh,",
+   "s": 41.485,
+   "e": 42.514
+  },
+  {
+   "text": "dan di bawah rambutnya yang panjang,",
+   "s": 42.816,
+   "e": 44.683
+  },
+  {
+   "text": "dua mata besar menatap Beni.",
+   "s": 45.057,
+   "e": 46.864
+  },
+  {
+   "text": "Diam...",
+   "s": 47.264,
+   "e": 47.846
+  },
+  {
+   "text": "Menunggu...",
+   "s": 48.195,
+   "e": 48.79
+  },
+  {
+   "text": "Lalu ia tersenyum,",
+   "s": 49.231,
+   "e": 50.38
+  },
+  {
+   "text": "seperti seseorang yang sudah lama menunggu.",
+   "s": 50.38,
+   "e": 53.04
+  },
+  {
+   "text": "Ia mengangkat satu lengannya,",
+   "s": 53.456,
+   "e": 55.28
+  },
+  {
+   "text": "pelan sekali,",
+   "s": 55.28,
+   "e": 56.131
+  },
+  {
+   "text": "dan mengulurkan sisir emas itu ke arah Beni.",
+   "s": 56.383,
+   "e": 59.097
+  },
+  {
+   "text": "Beni menahan napas.",
+   "s": 59.78,
+   "e": 61.072
+  },
+  {
+   "text": "Sisir itu...",
+   "s": 61.425,
+   "e": 62.241
+  },
+  {
+   "text": "Sisir emas ibunya,",
+   "s": 62.586,
+   "e": 63.763
+  },
+  {
+   "text": "yang hilang di laut bersama ibunya,",
+   "s": 64.096,
+   "e": 66.087
+  },
+  {
+   "text": "dua puluh tahun lalu.",
+   "s": 66.087,
+   "e": 67.305
+  },
+  {
+   "text": "Perempuan itu tersenyum lebih lebar,",
+   "s": 67.835,
+   "e": 70.083
+  },
+  {
+   "text": "lalu berbisik,",
+   "s": 70.083,
+   "e": 70.994
+  },
+  {
+   "text": "suaranya seperti air pasang:",
+   "s": 70.994,
+   "e": 72.756
+  },
+  {
+   "text": "sisir ini kembali,",
+   "s": 73.403,
+   "e": 74.573
+  },
+  {
+   "text": "tapi dengan satu syarat...",
+   "s": 74.573,
+   "e": 76.236
+  },
+  {
+   "text": "Jangan pernah melaut di malam Jumat.",
+   "s": 76.656,
+   "e": 79.181
+  },
+  {
+   "text": "Beni mengangguk.",
+   "s": 79.735,
+   "e": 80.545
+  },
+  {
+   "text": "Tangannya gemetar saat menerima sisir itu.",
+   "s": 80.847,
+   "e": 83.22
+  },
+  {
+   "text": "Dingin...",
+   "s": 83.616,
+   "e": 84.273
+  },
+  {
+   "text": "Seperti baru diangkat dari dasar laut.",
+   "s": 84.273,
+   "e": 86.836
+  },
+  {
+   "text": "Pagi harinya,",
+   "s": 87.26,
+   "e": 88.156
+  },
+  {
+   "text": "perahu Beni sudah terisi ikan penuh,",
+   "s": 88.156,
+   "e": 90.524
+  },
+  {
+   "text": "sampai hampir tenggelam.",
+   "s": 90.524,
+   "e": 92.124
+  },
+  {
+   "text": "Dan di rumah,",
+   "s": 92.124,
+   "e": 93.02
+  },
+  {
+   "text": "di dinding ruang tamu,",
+   "s": 93.29,
+   "e": 94.515
+  },
+  {
+   "text": "foto lama ibunya tergantung seperti biasa.",
+   "s": 94.768,
+   "e": 97.335
+  },
+  {
+   "text": "Tapi kali ini...",
+   "s": 97.633,
+   "e": 98.661
+  },
+  {
+   "text": "Di tangan ibunya di foto itu ada sisir emas.",
+   "s": 99.022,
+   "e": 101.924
+  },
+  {
+   "text": "Dan malam ini...",
+   "s": 102.364,
+   "e": 103.244
+  },
+  {
+   "text": "Malam Jumat.",
+   "s": 103.675,
+   "e": 104.943
+  }
+ ]
+}
