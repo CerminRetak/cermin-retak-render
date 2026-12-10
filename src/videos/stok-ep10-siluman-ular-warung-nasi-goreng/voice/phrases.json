@@ -1,0 +1,436 @@
+{
+ "duration": 94.157208,
+ "frames30": 2825,
+ "source": "silence-align (cost 16.88)",
+ "segments": [
+  [
+   0.0,
+   2.834417
+  ],
+  [
+   3.540292,
+   7.652042
+  ],
+  [
+   8.185833,
+   11.236833
+  ],
+  [
+   11.529292,
+   12.226375
+  ],
+  [
+   12.575083,
+   14.135458
+  ],
+  [
+   14.608208,
+   17.415625
+  ],
+  [
+   17.937583,
+   19.032958
+  ],
+  [
+   19.50625,
+   20.737292
+  ],
+  [
+   21.004667,
+   21.9195
+  ],
+  [
+   22.514208,
+   25.92325
+  ],
+  [
+   26.617125,
+   27.881875
+  ],
+  [
+   28.134833,
+   32.81425
+  ],
+  [
+   33.456167,
+   34.927583
+  ],
+  [
+   35.341583,
+   38.976208
+  ],
+  [
+   39.680583,
+   41.479583
+  ],
+  [
+   42.04275,
+   44.791
+  ],
+  [
+   45.294042,
+   48.689667
+  ],
+  [
+   49.154708,
+   49.897708
+  ],
+  [
+   50.534667,
+   52.468417
+  ],
+  [
+   52.930875,
+   53.687917
+  ],
+  [
+   54.041083,
+   54.741667
+  ],
+  [
+   55.154,
+   56.19
+  ],
+  [
+   56.490583,
+   59.51725
+  ],
+  [
+   60.047833,
+   62.968083
+  ],
+  [
+   63.523375,
+   64.6325
+  ],
+  [
+   65.020542,
+   67.183042
+  ],
+  [
+   67.770333,
+   71.313042
+  ],
+  [
+   71.711167,
+   74.977
+  ],
+  [
+   75.3615,
+   76.628667
+  ],
+  [
+   76.934167,
+   78.438625
+  ],
+  [
+   78.786333,
+   80.728083
+  ],
+  [
+   81.114042,
+   83.162833
+  ],
+  [
+   83.733833,
+   84.258958
+  ],
+  [
+   84.541542,
+   86.398917
+  ],
+  [
+   86.7855,
+   89.644375
+  ],
+  [
+   90.202667,
+   92.26175
+  ],
+  [
+   92.700083,
+   93.130875
+  ],
+  [
+   93.515958,
+   94.157208
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Ia membeli tiap malam.",
+   "s": 0.0,
+   "e": 1.417
+  },
+  {
+   "text": "Ia tidak pernah makan.",
+   "s": 1.417,
+   "e": 2.834
+  },
+  {
+   "text": "Bang Udin jualan nasi goreng di gerobak pinggir jalan,",
+   "s": 3.54,
+   "e": 6.332
+  },
+  {
+   "text": "buka sampai tengah malam.",
+   "s": 6.332,
+   "e": 7.652
+  },
+  {
+   "text": "Tiap malam,",
+   "s": 8.186,
+   "e": 8.806
+  },
+  {
+   "text": "jam dua belas lewat,",
+   "s": 8.806,
+   "e": 9.892
+  },
+  {
+   "text": "datang seorang perempuan.",
+   "s": 9.892,
+   "e": 11.237
+  },
+  {
+   "text": "Cantik.",
+   "s": 11.529,
+   "e": 12.226
+  },
+  {
+   "text": "Rambutnya panjang sampai pinggang.",
+   "s": 12.575,
+   "e": 14.135
+  },
+  {
+   "text": "Ia membeli satu porsi,",
+   "s": 14.608,
+   "e": 15.874
+  },
+  {
+   "text": "membayar lebih,",
+   "s": 15.874,
+   "e": 16.755
+  },
+  {
+   "text": "lalu pergi.",
+   "s": 16.755,
+   "e": 17.416
+  },
+  {
+   "text": "Tidak pernah makan di tempat.",
+   "s": 17.938,
+   "e": 19.033
+  },
+  {
+   "text": "Tidak pernah bicara banyak.",
+   "s": 19.506,
+   "e": 20.737
+  },
+  {
+   "text": "Hanya tersenyum.",
+   "s": 21.005,
+   "e": 21.919
+  },
+  {
+   "text": "Matanya besar,",
+   "s": 22.514,
+   "e": 23.411
+  },
+  {
+   "text": "dan selalu menatap Bang Udin lama sekali.",
+   "s": 23.411,
+   "e": 25.923
+  },
+  {
+   "text": "Gerobak Bang Udin sederhana.",
+   "s": 26.617,
+   "e": 27.882
+  },
+  {
+   "text": "Wajan besar,",
+   "s": 28.135,
+   "e": 28.946
+  },
+  {
+   "text": "api biru,",
+   "s": 28.946,
+   "e": 29.57
+  },
+  {
+   "text": "dan lampu kuning yang bergoyang ditiup angin malam.",
+   "s": 29.57,
+   "e": 32.814
+  },
+  {
+   "text": "Pembeli lain datang dan pergi.",
+   "s": 33.456,
+   "e": 34.928
+  },
+  {
+   "text": "Tapi perempuan itu selalu datang terakhir,",
+   "s": 35.342,
+   "e": 37.64
+  },
+  {
+   "text": "saat jalanan sudah sepi.",
+   "s": 37.64,
+   "e": 38.976
+  },
+  {
+   "text": "Malam itu,",
+   "s": 39.681,
+   "e": 40.299
+  },
+  {
+   "text": "Bang Udin penasaran.",
+   "s": 40.299,
+   "e": 41.48
+  },
+  {
+   "text": "Waktu perempuan itu pergi,",
+   "s": 42.043,
+   "e": 43.417
+  },
+  {
+   "text": "ia mengikutinya dari jauh.",
+   "s": 43.417,
+   "e": 44.791
+  },
+  {
+   "text": "Perempuan itu berjalan pelan menyusuri gang gelap di ujung jalan.",
+   "s": 45.294,
+   "e": 48.69
+  },
+  {
+   "text": "Lalu ia berhenti.",
+   "s": 49.155,
+   "e": 49.898
+  },
+  {
+   "text": "Bang Udin mengintip dari balik tembok.",
+   "s": 50.535,
+   "e": 52.468
+  },
+  {
+   "text": "Dan kakinya… bukan kaki.",
+   "s": 52.931,
+   "e": 53.688
+  },
+  {
+   "text": "Di bawah gaunnya,",
+   "s": 54.041,
+   "e": 54.742
+  },
+  {
+   "text": "ada ekor panjang bersisik,",
+   "s": 55.154,
+   "e": 56.19
+  },
+  {
+   "text": "melingkar di tanah.",
+   "s": 56.491,
+   "e": 57.836
+  },
+  {
+   "text": "Ekor itu bergerak pelan,",
+   "s": 57.836,
+   "e": 59.517
+  },
+  {
+   "text": "seperti sedang mendengarkan.",
+   "s": 60.048,
+   "e": 61.56
+  },
+  {
+   "text": "Bang Udin tidak berteriak.",
+   "s": 61.56,
+   "e": 62.968
+  },
+  {
+   "text": "Ia pulang,",
+   "s": 63.523,
+   "e": 64.632
+  },
+  {
+   "text": "dan tidak tidur semalam itu.",
+   "s": 65.021,
+   "e": 67.183
+  },
+  {
+   "text": "Tapi pagi harinya,",
+   "s": 67.77,
+   "e": 68.892
+  },
+  {
+   "text": "waktu ia membuka gerobaknya,",
+   "s": 68.892,
+   "e": 70.605
+  },
+  {
+   "text": "ia terdiam.",
+   "s": 70.605,
+   "e": 71.313
+  },
+  {
+   "text": "Di depan gerobak,",
+   "s": 71.711,
+   "e": 74.977
+  },
+  {
+   "text": "ada seporsi nasi goreng.",
+   "s": 75.362,
+   "e": 76.629
+  },
+  {
+   "text": "Masih hangat.",
+   "s": 76.934,
+   "e": 78.439
+  },
+  {
+   "text": "Lauknya tidak ia kenal.",
+   "s": 78.786,
+   "e": 80.728
+  },
+  {
+   "text": "Tapi waktu ia mencicipinya,",
+   "s": 81.114,
+   "e": 83.163
+  },
+  {
+   "text": "rasanya seperti masakan ibunya.",
+   "s": 83.734,
+   "e": 84.259
+  },
+  {
+   "text": "Ibu yang sudah meninggal sepuluh tahun lalu.",
+   "s": 84.542,
+   "e": 86.399
+  },
+  {
+   "text": "Hari itu,",
+   "s": 86.785,
+   "e": 87.381
+  },
+  {
+   "text": "gerobaknya laris habis sebelum subuh.",
+   "s": 87.381,
+   "e": 89.644
+  },
+  {
+   "text": "Orang-orang antre sebelum ia sempat menyalakan api.",
+   "s": 90.203,
+   "e": 92.262
+  },
+  {
+   "text": "Dan perempuan itu tidak pernah datang lagi.",
+   "s": 92.7,
+   "e": 93.131
+  },
+  {
+   "text": "Atau… belum.",
+   "s": 93.516,
+   "e": 94.157
+  }
+ ]
+}
