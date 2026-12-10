@@ -1,0 +1,427 @@
+{
+ "duration": 104.52875,
+ "frames30": 3136,
+ "source": "silence-align (cost 5.06)",
+ "segments": [
+  [
+   0.0,
+   1.715958
+  ],
+  [
+   1.992708,
+   3.76625
+  ],
+  [
+   4.1535,
+   11.243167
+  ],
+  [
+   11.641958,
+   16.960792
+  ],
+  [
+   17.468542,
+   19.643375
+  ],
+  [
+   20.097625,
+   23.452042
+  ],
+  [
+   24.099917,
+   28.048167
+  ],
+  [
+   28.376,
+   32.353417
+  ],
+  [
+   32.799958,
+   35.827333
+  ],
+  [
+   36.137583,
+   37.199
+  ],
+  [
+   37.737375,
+   39.144792
+  ],
+  [
+   39.409708,
+   41.617167
+  ],
+  [
+   41.994875,
+   43.362667
+  ],
+  [
+   43.776542,
+   47.390167
+  ],
+  [
+   47.814667,
+   49.570875
+  ],
+  [
+   49.836792,
+   55.074042
+  ],
+  [
+   55.454833,
+   56.660042
+  ],
+  [
+   56.918667,
+   57.687875
+  ],
+  [
+   57.951833,
+   59.204417
+  ],
+  [
+   59.740625,
+   65.646458
+  ],
+  [
+   65.951667,
+   68.334792
+  ],
+  [
+   68.740917,
+   75.312125
+  ],
+  [
+   75.757458,
+   76.746167
+  ],
+  [
+   77.025083,
+   79.889583
+  ],
+  [
+   80.399958,
+   82.724208
+  ],
+  [
+   82.980708,
+   86.582542
+  ],
+  [
+   86.913667,
+   89.395792
+  ],
+  [
+   89.766583,
+   90.589083
+  ],
+  [
+   90.846208,
+   95.822208
+  ],
+  [
+   96.449375,
+   97.070917
+  ],
+  [
+   97.371458,
+   102.767875
+  ],
+  [
+   103.173458,
+   104.52875
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Rumah itu kosong tiga tahun.",
+   "s": 0.0,
+   "e": 1.716
+  },
+  {
+   "text": "Lampunya menyala tiap malam.",
+   "s": 1.993,
+   "e": 3.766
+  },
+  {
+   "text": "Agus satpam perumahan baru.",
+   "s": 4.154,
+   "e": 5.958
+  },
+  {
+   "text": "Seragam satpamnya masih baru,",
+   "s": 5.958,
+   "e": 7.892
+  },
+  {
+   "text": "topinya sedikit miring.",
+   "s": 7.892,
+   "e": 9.439
+  },
+  {
+   "text": "Malam ini ronda pertamanya.",
+   "s": 9.439,
+   "e": 11.243
+  },
+  {
+   "text": "Ia berjalan pelan melewati deretan rumah yang gelap,",
+   "s": 11.642,
+   "e": 14.609
+  },
+  {
+   "text": "sampai ke rumah kosong di ujung kompleks.",
+   "s": 14.609,
+   "e": 16.961
+  },
+  {
+   "text": "Rumah itu sudah tiga tahun tidak berpenghuni.",
+   "s": 17.469,
+   "e": 19.643
+  },
+  {
+   "text": "Tapi jendelanya menyala hangat,",
+   "s": 20.098,
+   "e": 21.887
+  },
+  {
+   "text": "seperti ada orang di dalam.",
+   "s": 21.887,
+   "e": 23.452
+  },
+  {
+   "text": "Dari balik jendela,",
+   "s": 24.1,
+   "e": 25.296
+  },
+  {
+   "text": "seorang perempuan bergaun putih berdiri diam.",
+   "s": 25.296,
+   "e": 28.048
+  },
+  {
+   "text": "Rambutnya panjang,",
+   "s": 28.376,
+   "e": 29.615
+  },
+  {
+   "text": "wajahnya cantik,",
+   "s": 29.615,
+   "e": 30.723
+  },
+  {
+   "text": "matanya besar dan sedih.",
+   "s": 30.723,
+   "e": 32.353
+  },
+  {
+   "text": "Ia menatap Agus,",
+   "s": 32.8,
+   "e": 33.809
+  },
+  {
+   "text": "lalu melambaikan tangannya pelan,",
+   "s": 33.809,
+   "e": 35.827
+  },
+  {
+   "text": "memanggilnya masuk.",
+   "s": 36.138,
+   "e": 37.199
+  },
+  {
+   "text": "Agus berhenti di teras.",
+   "s": 37.737,
+   "e": 39.145
+  },
+  {
+   "text": "Ia menatap perempuan itu lama sekali.",
+   "s": 39.41,
+   "e": 41.617
+  },
+  {
+   "text": "Perempuan itu tidak bersuara.",
+   "s": 41.995,
+   "e": 43.363
+  },
+  {
+   "text": "Ia hanya tersenyum sedih,",
+   "s": 43.777,
+   "e": 45.222
+  },
+  {
+   "text": "lalu membalikkan badannya pelan-pelan.",
+   "s": 45.222,
+   "e": 47.39
+  },
+  {
+   "text": "Punggung perempuan itu bolong.",
+   "s": 47.815,
+   "e": 49.571
+  },
+  {
+   "text": "Lubang gelap di tengah punggungnya,",
+   "s": 49.837,
+   "e": 51.909
+  },
+  {
+   "text": "dan di dalam bolong itu Agus melihat kamarnya sendiri.",
+   "s": 51.909,
+   "e": 55.074
+  },
+  {
+   "text": "Di dalam kamar itu,",
+   "s": 55.455,
+   "e": 56.66
+  },
+  {
+   "text": "ada dirinya,",
+   "s": 56.919,
+   "e": 57.688
+  },
+  {
+   "text": "sedang tidur di kasur.",
+   "s": 57.952,
+   "e": 59.204
+  },
+  {
+   "text": "Agus mundur selangkah.",
+   "s": 59.741,
+   "e": 61.233
+  },
+  {
+   "text": "Kakinya gemetar.",
+   "s": 61.233,
+   "e": 62.337
+  },
+  {
+   "text": "Ia berlari meninggalkan teras,",
+   "s": 62.337,
+   "e": 64.348
+  },
+  {
+   "text": "tanpa menoleh lagi.",
+   "s": 64.348,
+   "e": 65.646
+  },
+  {
+   "text": "Di belakangnya,",
+   "s": 65.952,
+   "e": 66.929
+  },
+  {
+   "text": "lampu rumah itu padam.",
+   "s": 66.929,
+   "e": 68.335
+  },
+  {
+   "text": "Agus berhenti di ujung jalan.",
+   "s": 68.741,
+   "e": 70.533
+  },
+  {
+   "text": "Napasnya tersengal,",
+   "s": 70.533,
+   "e": 71.728
+  },
+  {
+   "text": "tangannya bertumpu di lutut.",
+   "s": 71.728,
+   "e": 73.46
+  },
+  {
+   "text": "Ia menoleh sekali ke belakang.",
+   "s": 73.46,
+   "e": 75.312
+  },
+  {
+   "text": "Rumah itu gelap.",
+   "s": 75.757,
+   "e": 76.746
+  },
+  {
+   "text": "Jendelanya gelap.",
+   "s": 77.025,
+   "e": 78.056
+  },
+  {
+   "text": "Tidak ada siapa-siapa di teras.",
+   "s": 78.056,
+   "e": 79.89
+  },
+  {
+   "text": "Pagi harinya,",
+   "s": 80.4,
+   "e": 81.304
+  },
+  {
+   "text": "rumah itu gelap lagi.",
+   "s": 81.304,
+   "e": 82.724
+  },
+  {
+   "text": "Jendelanya gelap,",
+   "s": 82.981,
+   "e": 84.099
+  },
+  {
+   "text": "terasnya kosong,",
+   "s": 84.099,
+   "e": 85.154
+  },
+  {
+   "text": "tidak ada siapa-siapa.",
+   "s": 85.154,
+   "e": 86.583
+  },
+  {
+   "text": "Tapi di teras,",
+   "s": 86.914,
+   "e": 87.948
+  },
+  {
+   "text": "ada sepasang sandal.",
+   "s": 87.948,
+   "e": 89.396
+  },
+  {
+   "text": "Sandal Agus.",
+   "s": 89.767,
+   "e": 90.589
+  },
+  {
+   "text": "Ia mengambil sandalnya pelan-pelan,",
+   "s": 90.846,
+   "e": 92.954
+  },
+  {
+   "text": "lalu menatap jendela yang gelap itu lama sekali.",
+   "s": 92.954,
+   "e": 95.822
+  },
+  {
+   "text": "Malam ini,",
+   "s": 96.449,
+   "e": 97.071
+  },
+  {
+   "text": "lampu rumah itu menyala lagi.",
+   "s": 97.371,
+   "e": 99.19
+  },
+  {
+   "text": "Dan di balik jendela,",
+   "s": 99.19,
+   "e": 100.524
+  },
+  {
+   "text": "perempuan itu masih berdiri di sana.",
+   "s": 100.524,
+   "e": 102.768
+  },
+  {
+   "text": "Menunggu Agus pulang.",
+   "s": 103.173,
+   "e": 104.529
+  }
+ ]
+}

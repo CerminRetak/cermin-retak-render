@@ -8,6 +8,7 @@ import { PocongPosRonda, POCONG_POS_RONDA_FRAMES } from "./videos/pocong-pos-ron
 import { TuyulAngkringan, TUYUL_ANGKRINGAN_FRAMES } from "./videos/stok-ep01-tuyul-angkringan/TuyulAngkringan";
 import { PocongKuburan, POCONG_KUBURAN_FRAMES } from "./videos/stok-ep02-pocong-kuburan/PocongKuburan";
 import { KuntilanakStasiun, KUNTILANAK_STASIUN_FRAMES } from "./videos/stok-ep03-kuntilanak-stasiun/KuntilanakStasiun";
+import { SundelBolongRumahKosong, SUNDEL_BOLONG_RUMAH_KOSONG_FRAMES } from "./videos/stok-ep04-sundel-bolong-rumah-kosong/SundelBolongRumahKosong";
 
 // Register each new short here, e.g.:
 // <Composition id="MyShort" component={MyShort} durationInFrames={MY_FRAMES} fps={30} width={1080} height={1920} />
@@ -21,5 +22,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="TuyulAngkringan" component={TuyulAngkringan} durationInFrames={TUYUL_ANGKRINGAN_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="PocongKuburan" component={PocongKuburan} durationInFrames={POCONG_KUBURAN_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="KuntilanakStasiun" component={KuntilanakStasiun} durationInFrames={KUNTILANAK_STASIUN_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="SundelBolongRumahKosong" component={SundelBolongRumahKosong} durationInFrames={SUNDEL_BOLONG_RUMAH_KOSONG_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );
