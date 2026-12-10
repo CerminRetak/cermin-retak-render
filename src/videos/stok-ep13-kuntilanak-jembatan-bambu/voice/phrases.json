@@ -1,0 +1,436 @@
+{
+ "duration": 97.514375,
+ "frames30": 2925,
+ "source": "silence-align (cost 6.80)",
+ "segments": [
+  [
+   0.0,
+   1.332083
+  ],
+  [
+   1.600625,
+   3.986833
+  ],
+  [
+   4.602958,
+   6.879333
+  ],
+  [
+   7.266833,
+   12.648958
+  ],
+  [
+   13.400042,
+   15.07625
+  ],
+  [
+   15.34975,
+   18.592875
+  ],
+  [
+   19.25575,
+   21.13075
+  ],
+  [
+   21.617417,
+   23.450417
+  ],
+  [
+   23.793667,
+   25.632417
+  ],
+  [
+   25.95975,
+   29.036833
+  ],
+  [
+   29.596667,
+   32.063375
+  ],
+  [
+   32.558417,
+   33.14025
+  ],
+  [
+   33.469333,
+   34.679708
+  ],
+  [
+   35.288167,
+   37.474292
+  ],
+  [
+   38.10925,
+   38.869792
+  ],
+  [
+   39.344375,
+   40.722417
+  ],
+  [
+   41.176583,
+   42.50275
+  ],
+  [
+   42.988375,
+   45.506458
+  ],
+  [
+   45.843708,
+   47.1035
+  ],
+  [
+   47.691458,
+   48.903542
+  ],
+  [
+   49.330708,
+   50.319542
+  ],
+  [
+   50.862792,
+   52.338042
+  ],
+  [
+   52.673,
+   54.578542
+  ],
+  [
+   54.98125,
+   56.370958
+  ],
+  [
+   56.702,
+   60.254708
+  ],
+  [
+   60.619792,
+   62.349917
+  ],
+  [
+   62.9235,
+   64.549583
+  ],
+  [
+   65.005292,
+   65.762708
+  ],
+  [
+   66.074917,
+   67.375875
+  ],
+  [
+   67.745583,
+   70.067542
+  ],
+  [
+   70.585667,
+   71.796167
+  ],
+  [
+   72.149708,
+   73.505708
+  ],
+  [
+   73.990208,
+   76.594333
+  ],
+  [
+   77.087958,
+   79.918833
+  ],
+  [
+   80.473958,
+   81.701042
+  ],
+  [
+   82.020792,
+   83.383042
+  ],
+  [
+   83.675625,
+   85.8675
+  ],
+  [
+   86.461083,
+   87.169042
+  ],
+  [
+   87.45875,
+   89.654875
+  ],
+  [
+   90.046667,
+   90.803667
+  ],
+  [
+   91.075958,
+   92.743667
+  ],
+  [
+   93.194708,
+   94.048625
+  ],
+  [
+   94.404625,
+   97.514375
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Jembatan itu pendek.",
+   "s": 0.0,
+   "e": 1.332
+  },
+  {
+   "text": "Tapi malam ini terasa panjang sekali.",
+   "s": 1.601,
+   "e": 3.987
+  },
+  {
+   "text": "Sari petani itu pulang larut dari sawah,",
+   "s": 4.603,
+   "e": 6.879
+  },
+  {
+   "text": "memikul cangkul di bahunya,",
+   "s": 7.267,
+   "e": 8.82
+  },
+  {
+   "text": "menyusuri jalan tanah yang sepi menuju jembatan bambu di atas parit.",
+   "s": 8.82,
+   "e": 12.649
+  },
+  {
+   "text": "Bulan purnama menggantung rendah,",
+   "s": 13.4,
+   "e": 15.076
+  },
+  {
+   "text": "cahayanya jatuh di atas papan-papan bambu yang sudah lapuk.",
+   "s": 15.35,
+   "e": 18.593
+  },
+  {
+   "text": "Di tengah jembatan,",
+   "s": 19.256,
+   "e": 20.297
+  },
+  {
+   "text": "ada yang duduk.",
+   "s": 20.297,
+   "e": 21.131
+  },
+  {
+   "text": "Seorang perempuan bergaun putih,",
+   "s": 21.617,
+   "e": 23.45
+  },
+  {
+   "text": "kakinya menggantung di atas parit,",
+   "s": 23.794,
+   "e": 25.632
+  },
+  {
+   "text": "rambutnya yang panjang terurai sampai menyentuh papan.",
+   "s": 25.96,
+   "e": 29.037
+  },
+  {
+   "text": "Ia menyisir rambutnya,",
+   "s": 29.597,
+   "e": 31.015
+  },
+  {
+   "text": "perlahan sekali.",
+   "s": 31.015,
+   "e": 32.063
+  },
+  {
+   "text": "Srek...",
+   "s": 32.558,
+   "e": 33.14
+  },
+  {
+   "text": "Srek...",
+   "s": 33.469,
+   "e": 34.075
+  },
+  {
+   "text": "Srek...",
+   "s": 34.075,
+   "e": 34.68
+  },
+  {
+   "text": "Lalu ia tertawa pelan,",
+   "s": 35.288,
+   "e": 36.611
+  },
+  {
+   "text": "tanpa menoleh.",
+   "s": 36.611,
+   "e": 37.474
+  },
+  {
+   "text": "Sari berhenti.",
+   "s": 38.109,
+   "e": 38.87
+  },
+  {
+   "text": "Jantungnya berdegup kencang.",
+   "s": 39.344,
+   "e": 40.722
+  },
+  {
+   "text": "Ia mengenali tawa itu.",
+   "s": 41.177,
+   "e": 42.503
+  },
+  {
+   "text": "Tawa yang dulu sering ia dengar dari rumah sebelah,",
+   "s": 42.988,
+   "e": 45.506
+  },
+  {
+   "text": "sebelum rumah itu kosong.",
+   "s": 45.844,
+   "e": 47.103
+  },
+  {
+   "text": "Sari menahan napas.",
+   "s": 47.691,
+   "e": 48.904
+  },
+  {
+   "text": "Perempuan itu menoleh...",
+   "s": 49.331,
+   "e": 50.32
+  },
+  {
+   "text": "Di bawah rambutnya yang panjang,",
+   "s": 50.863,
+   "e": 52.338
+  },
+  {
+   "text": "dua mata besar menatap Sari.",
+   "s": 52.673,
+   "e": 54.579
+  },
+  {
+   "text": "Diam...",
+   "s": 54.981,
+   "e": 55.537
+  },
+  {
+   "text": "Menunggu...",
+   "s": 55.537,
+   "e": 56.371
+  },
+  {
+   "text": "Lalu perempuan itu mengangkat satu lengannya,",
+   "s": 56.702,
+   "e": 59.426
+  },
+  {
+   "text": "pelan sekali,",
+   "s": 59.426,
+   "e": 60.255
+  },
+  {
+   "text": "menunjuk ke arah bawah jembatan.",
+   "s": 60.62,
+   "e": 62.35
+  },
+  {
+   "text": "Sari memberanikan diri menunduk.",
+   "s": 62.923,
+   "e": 64.55
+  },
+  {
+   "text": "Di bawah sana,",
+   "s": 65.005,
+   "e": 65.763
+  },
+  {
+   "text": "mengapung di atas air,",
+   "s": 66.075,
+   "e": 67.376
+  },
+  {
+   "text": "ada sandal jepitnya yang hilang seminggu lalu.",
+   "s": 67.746,
+   "e": 70.068
+  },
+  {
+   "text": "Tapi parit itu kering.",
+   "s": 70.586,
+   "e": 71.796
+  },
+  {
+   "text": "Tidak ada air sama sekali.",
+   "s": 72.15,
+   "e": 73.506
+  },
+  {
+   "text": "Sandal itu mengapung di atas tanah yang retak.",
+   "s": 73.99,
+   "e": 76.594
+  },
+  {
+   "text": "Sari ingin lari.",
+   "s": 77.088,
+   "e": 78.05
+  },
+  {
+   "text": "Tapi kakinya tidak mau bergerak.",
+   "s": 78.05,
+   "e": 79.919
+  },
+  {
+   "text": "Perempuan itu tersenyum,",
+   "s": 80.474,
+   "e": 81.701
+  },
+  {
+   "text": "lalu menghilang perlahan,",
+   "s": 82.021,
+   "e": 83.383
+  },
+  {
+   "text": "seperti asap yang tertiup angin malam.",
+   "s": 83.676,
+   "e": 85.868
+  },
+  {
+   "text": "Pagi harinya,",
+   "s": 86.461,
+   "e": 87.169
+  },
+  {
+   "text": "sandal itu ada di depan pintu rumah Sari.",
+   "s": 87.459,
+   "e": 89.655
+  },
+  {
+   "text": "Berpasangan...",
+   "s": 90.047,
+   "e": 90.804
+  },
+  {
+   "text": "Dengan sandal yang tidak ia kenal.",
+   "s": 91.076,
+   "e": 92.744
+  },
+  {
+   "text": "Dan di sampingnya,",
+   "s": 93.195,
+   "e": 94.049
+  },
+  {
+   "text": "ada jejak kaki basah yang mengarah ke jembatan.",
+   "s": 94.405,
+   "e": 97.514
+  }
+ ]
+}
