@@ -1,0 +1,450 @@
+{
+ "duration": 97.978667,
+ "frames30": 2939,
+ "source": "silence-align (cost 6.49)",
+ "segments": [
+  [
+   0.0,
+   2.189167
+  ],
+  [
+   2.524292,
+   3.989417
+  ],
+  [
+   4.571125,
+   7.066292
+  ],
+  [
+   7.355458,
+   9.42925
+  ],
+  [
+   9.775833,
+   12.515625
+  ],
+  [
+   13.040167,
+   14.992958
+  ],
+  [
+   15.447417,
+   19.151542
+  ],
+  [
+   19.676833,
+   22.54125
+  ],
+  [
+   23.135292,
+   26.829667
+  ],
+  [
+   27.283708,
+   31.511917
+  ],
+  [
+   31.918667,
+   32.519167
+  ],
+  [
+   33.034667,
+   34.273958
+  ],
+  [
+   34.604417,
+   36.687542
+  ],
+  [
+   37.071083,
+   38.4815
+  ],
+  [
+   39.074208,
+   41.688167
+  ],
+  [
+   42.171625,
+   43.448917
+  ],
+  [
+   44.010958,
+   45.013208
+  ],
+  [
+   45.441542,
+   49.055958
+  ],
+  [
+   49.686333,
+   51.52825
+  ],
+  [
+   51.986208,
+   53.596792
+  ],
+  [
+   53.928792,
+   55.519875
+  ],
+  [
+   56.02725,
+   57.886917
+  ],
+  [
+   58.195417,
+   59.477917
+  ],
+  [
+   59.971417,
+   61.213625
+  ],
+  [
+   61.622625,
+   62.529958
+  ],
+  [
+   62.99625,
+   65.042292
+  ],
+  [
+   65.610292,
+   66.525958
+  ],
+  [
+   66.920458,
+   70.050333
+  ],
+  [
+   70.616792,
+   72.79575
+  ],
+  [
+   73.206542,
+   74.372167
+  ],
+  [
+   74.852292,
+   77.028667
+  ],
+  [
+   77.466625,
+   79.560708
+  ],
+  [
+   79.979083,
+   83.10075
+  ],
+  [
+   83.619917,
+   85.315417
+  ],
+  [
+   85.728,
+   88.375417
+  ],
+  [
+   88.867417,
+   91.517125
+  ],
+  [
+   91.871667,
+   94.740375
+  ],
+  [
+   95.162167,
+   95.685792
+  ],
+  [
+   95.942958,
+   97.978667
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Lelaki itu menawarkan kekayaan.",
+   "s": 0.0,
+   "e": 2.189
+  },
+  {
+   "text": "Harganya satu janji.",
+   "s": 2.524,
+   "e": 3.989
+  },
+  {
+   "text": "Pak Rudi montir bengkel di kaki Gunung Kawi.",
+   "s": 4.571,
+   "e": 7.066
+  },
+  {
+   "text": "Malam itu ia lembur sampai tengah malam.",
+   "s": 7.355,
+   "e": 9.429
+  },
+  {
+   "text": "Pulangnya,",
+   "s": 9.776,
+   "e": 10.344
+  },
+  {
+   "text": "ia memotong jalan lewat lereng yang sepi.",
+   "s": 10.344,
+   "e": 12.516
+  },
+  {
+   "text": "Di tengah tanjakan,",
+   "s": 13.04,
+   "e": 14.125
+  },
+  {
+   "text": "motornya mogok.",
+   "s": 14.125,
+   "e": 14.993
+  },
+  {
+   "text": "Ia memarkirnya di bawah lampu jalan dan membuka kotak perkakas di tanah.",
+   "s": 15.447,
+   "e": 19.152
+  },
+  {
+   "text": "Alat-alatnya tergeletak,",
+   "s": 19.677,
+   "e": 21.169
+  },
+  {
+   "text": "tapi mesin tetap diam.",
+   "s": 21.169,
+   "e": 22.541
+  },
+  {
+   "text": "Tiba-tiba,",
+   "s": 23.135,
+   "e": 23.77
+  },
+  {
+   "text": "dari balik pohon,",
+   "s": 23.77,
+   "e": 24.809
+  },
+  {
+   "text": "muncul lelaki tua berpakaian lama.",
+   "s": 24.809,
+   "e": 26.83
+  },
+  {
+   "text": "Dua mata besarnya menatap Pak Rudi.",
+   "s": 27.284,
+   "e": 29.369
+  },
+  {
+   "text": "Dua lengannya diam di sisi tubuhnya.",
+   "s": 29.369,
+   "e": 31.512
+  },
+  {
+   "text": "Ia berkata,",
+   "s": 31.919,
+   "e": 32.519
+  },
+  {
+   "text": "\"Kau bisa kaya,",
+   "s": 33.035,
+   "e": 33.92
+  },
+  {
+   "text": "Rudi.",
+   "s": 33.92,
+   "e": 34.274
+  },
+  {
+   "text": "Bengkelmu besar.",
+   "s": 34.604,
+   "e": 35.711
+  },
+  {
+   "text": "Utangmu lunas.",
+   "s": 35.711,
+   "e": 36.688
+  },
+  {
+   "text": "Syaratnya satu janji.\"",
+   "s": 37.071,
+   "e": 38.481
+  },
+  {
+   "text": "Pak Rudi gemetar.",
+   "s": 39.074,
+   "e": 39.979
+  },
+  {
+   "text": "Ia tidak pernah menyebut namanya.",
+   "s": 39.979,
+   "e": 41.688
+  },
+  {
+   "text": "\"Janji apa?\"",
+   "s": 42.172,
+   "e": 42.841
+  },
+  {
+   "text": "tanyanya.",
+   "s": 42.841,
+   "e": 43.449
+  },
+  {
+   "text": "Lelaki itu tersenyum.",
+   "s": 44.011,
+   "e": 45.013
+  },
+  {
+   "text": "\"Janji bahwa tanganmu tidak akan pernah memperbaiki motor lagi.\"",
+   "s": 45.442,
+   "e": 49.056
+  },
+  {
+   "text": "Seketika,",
+   "s": 49.686,
+   "e": 50.3
+  },
+  {
+   "text": "jari Pak Rudi kaku.",
+   "s": 50.3,
+   "e": 51.528
+  },
+  {
+   "text": "Ia menatap alat-alat di tanah,",
+   "s": 51.986,
+   "e": 53.597
+  },
+  {
+   "text": "tapi lupa urutan memakainya.",
+   "s": 53.929,
+   "e": 55.52
+  },
+  {
+   "text": "Keahlian tiga puluh tahun hilang,",
+   "s": 56.027,
+   "e": 57.887
+  },
+  {
+   "text": "seperti tidak pernah ada.",
+   "s": 58.195,
+   "e": 59.478
+  },
+  {
+   "text": "Pak Rudi mundur selangkah.",
+   "s": 59.971,
+   "e": 61.214
+  },
+  {
+   "text": "\"Tidak,\"",
+   "s": 61.623,
+   "e": 62.02
+  },
+  {
+   "text": "katanya.",
+   "s": 62.02,
+   "e": 62.53
+  },
+  {
+   "text": "\"Tangan ini yang menghidupi keluarga saya.\"",
+   "s": 62.996,
+   "e": 65.042
+  },
+  {
+   "text": "Lelaki itu diam.",
+   "s": 65.61,
+   "e": 66.526
+  },
+  {
+   "text": "Lalu ia mengangguk dan berjalan menjauh ke kegelapan lereng.",
+   "s": 66.92,
+   "e": 70.05
+  },
+  {
+   "text": "Perlahan,",
+   "s": 70.617,
+   "e": 71.112
+  },
+  {
+   "text": "jari Pak Rudi bisa bergerak lagi.",
+   "s": 71.112,
+   "e": 72.796
+  },
+  {
+   "text": "Ia ingat semuanya.",
+   "s": 73.207,
+   "e": 74.372
+  },
+  {
+   "text": "Pagi harinya,",
+   "s": 74.852,
+   "e": 75.614
+  },
+  {
+   "text": "ia kembali ke lereng itu.",
+   "s": 75.614,
+   "e": 77.029
+  },
+  {
+   "text": "Motornya masih parkir di bawah lampu jalan.",
+   "s": 77.467,
+   "e": 79.561
+  },
+  {
+   "text": "Tiba-tiba mesinnya menyala sendiri,",
+   "s": 79.979,
+   "e": 81.884
+  },
+  {
+   "text": "padahal semalam rusak.",
+   "s": 81.884,
+   "e": 83.101
+  },
+  {
+   "text": "Lelaki itu tidak ada di mana-mana.",
+   "s": 83.62,
+   "e": 85.315
+  },
+  {
+   "text": "Hanya ada jejak kaki menuju pohon,",
+   "s": 85.728,
+   "e": 87.658
+  },
+  {
+   "text": "lalu hilang.",
+   "s": 87.658,
+   "e": 88.375
+  },
+  {
+   "text": "Malam berikutnya,",
+   "s": 88.867,
+   "e": 89.821
+  },
+  {
+   "text": "Pak Rudi memilih jalan memutar.",
+   "s": 89.821,
+   "e": 91.517
+  },
+  {
+   "text": "Tapi di ujung lereng,",
+   "s": 91.872,
+   "e": 93.16
+  },
+  {
+   "text": "lelaki itu sudah menunggu.",
+   "s": 93.16,
+   "e": 94.74
+  },
+  {
+   "text": "Kali ini,",
+   "s": 95.162,
+   "e": 95.686
+  },
+  {
+   "text": "ia tidak menawarkan apa-apa.",
+   "s": 95.943,
+   "e": 97.979
+  }
+ ]
+}
