@@ -1,0 +1,368 @@
+{
+ "duration": 98.385875,
+ "frames30": 2952,
+ "source": "silence-align (cost 6.35)",
+ "segments": [
+  [
+   0.0,
+   1.786708
+  ],
+  [
+   2.148167,
+   3.926083
+  ],
+  [
+   4.50825,
+   6.481208
+  ],
+  [
+   6.922,
+   10.578583
+  ],
+  [
+   10.851333,
+   13.084583
+  ],
+  [
+   13.423375,
+   14.498542
+  ],
+  [
+   14.967208,
+   17.411125
+  ],
+  [
+   17.986042,
+   25.572792
+  ],
+  [
+   26.259792,
+   30.596333
+  ],
+  [
+   30.898042,
+   32.219917
+  ],
+  [
+   32.538625,
+   34.897167
+  ],
+  [
+   35.326917,
+   37.524
+  ],
+  [
+   37.890125,
+   39.553458
+  ],
+  [
+   39.93775,
+   43.241375
+  ],
+  [
+   43.752208,
+   44.822208
+  ],
+  [
+   45.126167,
+   48.548083
+  ],
+  [
+   49.022542,
+   51.889667
+  ],
+  [
+   52.385708,
+   57.21975
+  ],
+  [
+   57.677542,
+   60.71275
+  ],
+  [
+   61.1565,
+   62.772542
+  ],
+  [
+   63.086667,
+   65.392208
+  ],
+  [
+   66.02,
+   67.302167
+  ],
+  [
+   67.669917,
+   70.085792
+  ],
+  [
+   70.554917,
+   73.269542
+  ],
+  [
+   73.863458,
+   79.209292
+  ],
+  [
+   79.575042,
+   81.616583
+  ],
+  [
+   81.888958,
+   85.6795
+  ],
+  [
+   86.143875,
+   89.139667
+  ],
+  [
+   89.532417,
+   92.026917
+  ],
+  [
+   92.373083,
+   93.563333
+  ],
+  [
+   94.041708,
+   98.385875
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Ia memotong kuku saat senja.",
+   "s": 0.0,
+   "e": 1.787
+  },
+  {
+   "text": "Malam ini,",
+   "s": 2.148,
+   "e": 2.873
+  },
+  {
+   "text": "api itu datang.",
+   "s": 2.873,
+   "e": 3.926
+  },
+  {
+   "text": "Wayan mencari bambu sejak pagi.",
+   "s": 4.508,
+   "e": 6.481
+  },
+  {
+   "text": "Menjelang senja,",
+   "s": 6.922,
+   "e": 7.85
+  },
+  {
+   "text": "ia beristirahat di pondok di antara rumpun bambu.",
+   "s": 7.85,
+   "e": 10.579
+  },
+  {
+   "text": "Duduk di lantai pondok,",
+   "s": 10.851,
+   "e": 11.992
+  },
+  {
+   "text": "tangannya di pangkuan,",
+   "s": 11.992,
+   "e": 13.085
+  },
+  {
+   "text": "ia memotong kukunya.",
+   "s": 13.423,
+   "e": 14.499
+  },
+  {
+   "text": "Potongan-potongan kecil itu berserakan di lantai.",
+   "s": 14.967,
+   "e": 17.411
+  },
+  {
+   "text": "Padahal orang tua berpesan,",
+   "s": 17.986,
+   "e": 19.548
+  },
+  {
+   "text": "jangan memotong kuku saat hari mulai gelap.",
+   "s": 19.548,
+   "e": 22.003
+  },
+  {
+   "text": "Potongan yang dibuang malam hari bisa mengundang makhluk halus.",
+   "s": 22.003,
+   "e": 25.573
+  },
+  {
+   "text": "Wayan tertawa kecil,",
+   "s": 26.26,
+   "e": 27.442
+  },
+  {
+   "text": "membiarkannya di lantai,",
+   "s": 27.442,
+   "e": 28.85
+  },
+  {
+   "text": "lalu berbaring menunggu malam.",
+   "s": 28.85,
+   "e": 30.596
+  },
+  {
+   "text": "Saat hutan gelap,",
+   "s": 30.898,
+   "e": 32.22
+  },
+  {
+   "text": "ia melihat api kecil di antara batang bambu.",
+   "s": 32.539,
+   "e": 34.897
+  },
+  {
+   "text": "Api itu melayang diam di kejauhan.",
+   "s": 35.327,
+   "e": 37.524
+  },
+  {
+   "text": "Wayan duduk dan menatapnya.",
+   "s": 37.89,
+   "e": 39.553
+  },
+  {
+   "text": "Ketika ia berkedip,",
+   "s": 39.938,
+   "e": 41.097
+  },
+  {
+   "text": "api itu sudah lebih dekat ke pondok.",
+   "s": 41.097,
+   "e": 43.241
+  },
+  {
+   "text": "Ia menahan napas.",
+   "s": 43.752,
+   "e": 44.822
+  },
+  {
+   "text": "Api itu berhenti di depan pondok,",
+   "s": 45.126,
+   "e": 47.132
+  },
+  {
+   "text": "lalu membesar perlahan.",
+   "s": 47.132,
+   "e": 48.548
+  },
+  {
+   "text": "Dari cahaya itu muncul perempuan tua berambut api.",
+   "s": 49.023,
+   "e": 51.89
+  },
+  {
+   "text": "Rambutnya menyala ke atas,",
+   "s": 52.386,
+   "e": 54.149
+  },
+  {
+   "text": "matanya besar,",
+   "s": 54.149,
+   "e": 55.129
+  },
+  {
+   "text": "dan ia berdiri menghadap Wayan.",
+   "s": 55.129,
+   "e": 57.22
+  },
+  {
+   "text": "Wayan mundur sampai punggungnya menempel ke dinding pondok.",
+   "s": 57.678,
+   "e": 60.713
+  },
+  {
+   "text": "Tapi perempuan itu tidak mendekat.",
+   "s": 61.157,
+   "e": 62.773
+  },
+  {
+   "text": "Matanya menatap potongan kuku di lantai.",
+   "s": 63.087,
+   "e": 65.392
+  },
+  {
+   "text": "Saat itu Wayan mengerti.",
+   "s": 66.02,
+   "e": 67.302
+  },
+  {
+   "text": "Perempuan itu bukan datang untuk memburunya.",
+   "s": 67.67,
+   "e": 70.086
+  },
+  {
+   "text": "Ia hanya ingin potongan kuku itu kembali ke tanah.",
+   "s": 70.555,
+   "e": 73.27
+  },
+  {
+   "text": "Dengan tangan gemetar,",
+   "s": 73.863,
+   "e": 75.158
+  },
+  {
+   "text": "Wayan berlutut dan mengembalikan potongan itu ke tanah di depan pondok.",
+   "s": 75.158,
+   "e": 79.209
+  },
+  {
+   "text": "Api di rambut perempuan itu mengecil.",
+   "s": 79.575,
+   "e": 81.617
+  },
+  {
+   "text": "Ia mundur selangkah,",
+   "s": 81.889,
+   "e": 83.238
+  },
+  {
+   "text": "lalu cahayanya padam di antara bambu.",
+   "s": 83.238,
+   "e": 85.68
+  },
+  {
+   "text": "Pagi harinya,",
+   "s": 86.144,
+   "e": 86.95
+  },
+  {
+   "text": "Wayan terbangun di pondok yang sunyi.",
+   "s": 86.95,
+   "e": 89.14
+  },
+  {
+   "text": "Di lantai,",
+   "s": 89.532,
+   "e": 90.116
+  },
+  {
+   "text": "di tempat potongan kukunya semalam,",
+   "s": 90.116,
+   "e": 92.027
+  },
+  {
+   "text": "ada sesajen kecil.",
+   "s": 92.373,
+   "e": 93.563
+  },
+  {
+   "text": "Sesajen itu masih hangat.",
+   "s": 94.042,
+   "e": 95.779
+  },
+  {
+   "text": "Padahal Wayan tidak pernah membuatnya.",
+   "s": 95.779,
+   "e": 98.386
+  }
+ ]
+}
