@@ -417,8 +417,16 @@ export class World {
       (p.material as THREE.MeshBasicMaterial).opacity = 0.3 * lampOn;
     for (const pl of this.lampLights) pl.intensity = 5 * lampOn;
     // mulut jauh: malam biru gelap, pagi cahaya hangat masuk
-    (this.mouthGlow.material as THREE.MeshBasicMaterial).color.set(
-      light === "night" ? new THREE.Color(0.01, 0.02, 0.05) : new THREE.Color(1.25, 0.92, 0.58));
+    if (light === "night") {
+      (this.mouthGlow.material as THREE.MeshBasicMaterial).color.setRGB(0.01, 0.02, 0.05);
+      this.mouthGlow.position.x = 0;
+    } else {
+      // pagi: cahaya mulut berdenyut halus (gerak ambient — shot jejak F12
+      // tanpa karakter tidak boleh beku; qc-final frozen 2658-2690)
+      const pulse = 1 + 0.09 * Math.sin(t * 2.3);
+      (this.mouthGlow.material as THREE.MeshBasicMaterial).color.setRGB(1.25 * pulse, 0.92 * pulse, 0.58 * pulse);
+      this.mouthGlow.position.x = 0.18 * Math.sin(t * 0.9);
+    }
     // ---- kendaraan lewat F3 (sekali, jauh di tengah jalan) ----
     if (id === 3) {
       const cu = clamp01((f - 380) / 110);
@@ -528,7 +536,7 @@ export class World {
     if (showAndi) {
       if (id === 2 || id === 11) {
         // duduk di bangku depan gardu, kaki terlihat menapak trotoar (C10)
-        place(this.andi, -1.85, SIT_Y, -2.97, ANDI, this.exprAndi(id, f), 53,
+        place(this.andi, -1.85, SIT_Y + 0.008 * Math.sin(t * 1.4), -2.97, ANDI, this.exprAndi(id, f), 53,
           { mode: "sit", tilt: 2, yawOff: 0.15 });
       } else if (id === 6) {
         // menunduk pura-pura memeriksa lampu (kepala turun)
