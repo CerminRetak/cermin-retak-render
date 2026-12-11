@@ -1,0 +1,377 @@
+{
+ "duration": 101.207292,
+ "frames30": 3036,
+ "source": "silence-align (cost 11.38)",
+ "segments": [
+  [
+   0.0,
+   2.328042
+  ],
+  [
+   2.598625,
+   3.329208
+  ],
+  [
+   3.581542,
+   10.620708
+  ],
+  [
+   11.05525,
+   13.490083
+  ],
+  [
+   13.843417,
+   17.229792
+  ],
+  [
+   17.571458,
+   25.643625
+  ],
+  [
+   26.284958,
+   28.18125
+  ],
+  [
+   28.580417,
+   34.079375
+  ],
+  [
+   34.381583,
+   40.196542
+  ],
+  [
+   40.684208,
+   44.9335
+  ],
+  [
+   45.294083,
+   47.46025
+  ],
+  [
+   47.846583,
+   51.121042
+  ],
+  [
+   51.479583,
+   55.535
+  ],
+  [
+   55.85775,
+   62.577417
+  ],
+  [
+   62.893542,
+   68.891625
+  ],
+  [
+   69.194,
+   75.906083
+  ],
+  [
+   76.337917,
+   79.021417
+  ],
+  [
+   79.284625,
+   87.816458
+  ],
+  [
+   88.150292,
+   89.400083
+  ],
+  [
+   89.692833,
+   93.009917
+  ],
+  [
+   93.517833,
+   93.857958
+  ],
+  [
+   94.160375,
+   101.207292
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Perempuan itu berjalan di tepi terowongan.",
+   "s": 0.0,
+   "e": 2.328
+  },
+  {
+   "text": "Tiap malam.",
+   "s": 2.599,
+   "e": 3.329
+  },
+  {
+   "text": "Andi penjaga terowongan itu.",
+   "s": 3.582,
+   "e": 5.404
+  },
+  {
+   "text": "Setiap malam,",
+   "s": 5.404,
+   "e": 6.284
+  },
+  {
+   "text": "ia duduk di gardu mulut terowongan,",
+   "s": 6.284,
+   "e": 8.547
+  },
+  {
+   "text": "menjaga lampu kuning di dinding.",
+   "s": 8.547,
+   "e": 10.621
+  },
+  {
+   "text": "Tengah malam,",
+   "s": 11.055,
+   "e": 11.83
+  },
+  {
+   "text": "lampu kuning berpendar redup.",
+   "s": 11.83,
+   "e": 13.49
+  },
+  {
+   "text": "Jalan di terowongan sepi,",
+   "s": 13.843,
+   "e": 15.361
+  },
+  {
+   "text": "hanya kendaraan lewat sesekali.",
+   "s": 15.361,
+   "e": 17.23
+  },
+  {
+   "text": "Lalu perempuan itu datang.",
+   "s": 17.571,
+   "e": 19.373
+  },
+  {
+   "text": "Gaun putih,",
+   "s": 19.373,
+   "e": 20.173
+  },
+  {
+   "text": "rambut panjang dan hitam,",
+   "s": 20.173,
+   "e": 21.908
+  },
+  {
+   "text": "ia berjalan pelan di tepi jalan,",
+   "s": 21.908,
+   "e": 24.109
+  },
+  {
+   "text": "di bawah lampu kuning.",
+   "s": 24.109,
+   "e": 25.644
+  },
+  {
+   "text": "Ia tak pernah masuk ke tengah jalan.",
+   "s": 26.285,
+   "e": 28.181
+  },
+  {
+   "text": "Ia berjalan di tepi,",
+   "s": 28.58,
+   "e": 29.893
+  },
+  {
+   "text": "menoleh ke dinding,",
+   "s": 29.893,
+   "e": 31.142
+  },
+  {
+   "text": "menoleh ke aspal,",
+   "s": 31.142,
+   "e": 32.267
+  },
+  {
+   "text": "seperti mencari yang hilang.",
+   "s": 32.267,
+   "e": 34.079
+  },
+  {
+   "text": "Tiap lewat di depan gardu,",
+   "s": 34.382,
+   "e": 36.186
+  },
+  {
+   "text": "perempuan itu menoleh ke Andi dan mengucapkan salam,",
+   "s": 36.186,
+   "e": 39.729
+  },
+  {
+   "text": "pelan.",
+   "s": 39.729,
+   "e": 40.197
+  },
+  {
+   "text": "Andi tak pernah menjawab.",
+   "s": 40.684,
+   "e": 42.219
+  },
+  {
+   "text": "Ia hanya menunduk,",
+   "s": 42.219,
+   "e": 43.34
+  },
+  {
+   "text": "pura-pura memeriksa lampu.",
+   "s": 43.34,
+   "e": 44.934
+  },
+  {
+   "text": "Suatu malam,",
+   "s": 45.294,
+   "e": 46.122
+  },
+  {
+   "text": "Andi tidak menunduk.",
+   "s": 46.122,
+   "e": 47.46
+  },
+  {
+   "text": "Ia berdiri di depan gardunya,",
+   "s": 47.847,
+   "e": 49.666
+  },
+  {
+   "text": "dan membalas salam itu.",
+   "s": 49.666,
+   "e": 51.121
+  },
+  {
+   "text": "Perempuan itu berhenti.",
+   "s": 51.48,
+   "e": 52.911
+  },
+  {
+   "text": "Untuk pertama kalinya,",
+   "s": 52.911,
+   "e": 54.283
+  },
+  {
+   "text": "langkahnya terhenti.",
+   "s": 54.283,
+   "e": 55.535
+  },
+  {
+   "text": "Ia menoleh,",
+   "s": 55.858,
+   "e": 56.754
+  },
+  {
+   "text": "dua matanya besar dan sedih,",
+   "s": 56.754,
+   "e": 58.919
+  },
+  {
+   "text": "menatap Andi.",
+   "s": 58.919,
+   "e": 59.964
+  },
+  {
+   "text": "Malam itu,",
+   "s": 59.964,
+   "e": 60.786
+  },
+  {
+   "text": "Andi akhirnya mengerti.",
+   "s": 60.786,
+   "e": 62.577
+  },
+  {
+   "text": "Perempuan itu mencari anaknya,",
+   "s": 62.894,
+   "e": 65.189
+  },
+  {
+   "text": "anak yang meninggal di kecelakaan terowongan ini,",
+   "s": 65.189,
+   "e": 68.892
+  },
+  {
+   "text": "bertahun-tahun lalu.",
+   "s": 69.194,
+   "e": 70.872
+  },
+  {
+   "text": "Ia berjalan tiap malam bukan untuk menakuti.",
+   "s": 70.872,
+   "e": 74.468
+  },
+  {
+   "text": "Ia hanya mencari,",
+   "s": 74.468,
+   "e": 75.906
+  },
+  {
+   "text": "dan menunggu seseorang menjawab salamnya.",
+   "s": 76.338,
+   "e": 79.021
+  },
+  {
+   "text": "Sejak malam itu,",
+   "s": 79.285,
+   "e": 80.418
+  },
+  {
+   "text": "perempuan itu tak berjalan lagi.",
+   "s": 80.418,
+   "e": 82.617
+  },
+  {
+   "text": "Terowongan itu tenang,",
+   "s": 82.617,
+   "e": 84.15
+  },
+  {
+   "text": "lampu kuning menyala,",
+   "s": 84.15,
+   "e": 85.617
+  },
+  {
+   "text": "Andi menjaga gardunya sendirian.",
+   "s": 85.617,
+   "e": 87.816
+  },
+  {
+   "text": "Pagi harinya,",
+   "s": 88.15,
+   "e": 89.4
+  },
+  {
+   "text": "cahaya pagi masuk ke mulut terowongan.",
+   "s": 89.693,
+   "e": 91.849
+  },
+  {
+   "text": "Terowongan itu sepi,",
+   "s": 91.849,
+   "e": 93.01
+  },
+  {
+   "text": "tapi di aspal ada jejak kaki kecil mengarah keluar.",
+   "s": 93.518,
+   "e": 93.858
+  },
+  {
+   "text": "Tapi tak ada anak kecil yang masuk ke terowongan itu semalam.",
+   "s": 94.16,
+   "e": 97.712
+  },
+  {
+   "text": "Dan jejak kaki kecil itu masih ada di sana,",
+   "s": 97.712,
+   "e": 100.233
+  },
+  {
+   "text": "mengarah keluar.",
+   "s": 100.233,
+   "e": 101.207
+  }
+ ]
+}

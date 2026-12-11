@@ -18,6 +18,8 @@ import { OrangBunianHutanLarangan, ORANG_BUNIAN_HUTAN_LARANGAN_FRAMES } from "./
 import { JanganMenyisirRambutMalamHari, JANGAN_MENYISIR_RAMBUT_MALAM_HARI_FRAMES } from "./videos/stok-ep25-jangan-menyisir-rambut-malam-hari/JanganMenyisirRambutMalamHari";
 import { JanganBukaPayungDiDalamRumah, JANGAN_BUKA_PAYUNG_DI_DALAM_RUMAH_FRAMES } from "./videos/stok-ep28-jangan-buka-payung-di-dalam-rumah/JanganBukaPayungDiDalamRumah";
 
+import { TerowonganCasablanca, TEROWONGAN_CASABLANCA_FRAMES } from "./videos/stok-ep32-terowongan-casablanca/TerowonganCasablanca";
+
 // Register each new short here, e.g.:
 // <Composition id="MyShort" component={MyShort} durationInFrames={MY_FRAMES} fps={30} width={1080} height={1920} />
 export const RemotionRoot: React.FC = () => (
@@ -39,5 +41,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="OrangBunianHutanLarangan" component={OrangBunianHutanLarangan} durationInFrames={ORANG_BUNIAN_HUTAN_LARANGAN_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="JanganMenyisirRambutMalamHari" component={JanganMenyisirRambutMalamHari} durationInFrames={JANGAN_MENYISIR_RAMBUT_MALAM_HARI_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="JanganBukaPayungDiDalamRumah" component={JanganBukaPayungDiDalamRumah} durationInFrames={JANGAN_BUKA_PAYUNG_DI_DALAM_RUMAH_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="TerowonganCasablanca" component={TerowonganCasablanca} durationInFrames={TEROWONGAN_CASABLANCA_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );
