@@ -1,0 +1,340 @@
+{
+ "duration": 98.6215,
+ "frames30": 2959,
+ "source": "silence-align (cost 5.31)",
+ "segments": [
+  [
+   0.0,
+   3.903125
+  ],
+  [
+   4.17275,
+   11.223
+  ],
+  [
+   11.696958,
+   23.033458
+  ],
+  [
+   23.396167,
+   30.489958
+  ],
+  [
+   30.990792,
+   32.303625
+  ],
+  [
+   32.753708,
+   44.865667
+  ],
+  [
+   45.451875,
+   46.764542
+  ],
+  [
+   47.102375,
+   50.594458
+  ],
+  [
+   50.920333,
+   57.805958
+  ],
+  [
+   58.157333,
+   60.589833
+  ],
+  [
+   61.171958,
+   62.663
+  ],
+  [
+   62.917292,
+   64.078458
+  ],
+  [
+   64.411833,
+   69.103667
+  ],
+  [
+   69.375167,
+   76.805
+  ],
+  [
+   77.218792,
+   78.851083
+  ],
+  [
+   79.103708,
+   84.333375
+  ],
+  [
+   84.835458,
+   88.312542
+  ],
+  [
+   88.626583,
+   96.691
+  ],
+  [
+   97.015083,
+   98.6215
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Desa itu tidak ada di peta.",
+   "s": 0.0,
+   "e": 1.852
+  },
+  {
+   "text": "Tapi lampunya menyala.",
+   "s": 1.852,
+   "e": 3.374
+  },
+  {
+   "text": "Slamet,",
+   "s": 3.374,
+   "e": 3.903
+  },
+  {
+   "text": "pencari bambu itu,",
+   "s": 4.173,
+   "e": 5.526
+  },
+  {
+   "text": "masuk hutan larangan saat senja.",
+   "s": 5.526,
+   "e": 7.876
+  },
+  {
+   "text": "Ia mencari bambu muda untuk dijual besok pagi.",
+   "s": 7.876,
+   "e": 11.223
+  },
+  {
+   "text": "Jalan pulang hilang.",
+   "s": 11.697,
+   "e": 12.984
+  },
+  {
+   "text": "Gelap menutup jalan setapak di belakangnya,",
+   "s": 12.984,
+   "e": 15.68
+  },
+  {
+   "text": "dan suara kampung di kejauhan terdengar semakin jauh.",
+   "s": 15.68,
+   "e": 18.989
+  },
+  {
+   "text": "Di antara rumpun bambu,",
+   "s": 18.989,
+   "e": 20.46
+  },
+  {
+   "text": "berdiri sosok kecil pucat.",
+   "s": 20.46,
+   "e": 22.114
+  },
+  {
+   "text": "Matanya besar,",
+   "s": 22.114,
+   "e": 23.033
+  },
+  {
+   "text": "menatap Slamet tanpa berkedip.",
+   "s": 23.396,
+   "e": 25.491
+  },
+  {
+   "text": "Dua lengannya yang kecil melambai pelan,",
+   "s": 25.491,
+   "e": 28.26
+  },
+  {
+   "text": "mengundangnya masuk lebih dalam.",
+   "s": 28.26,
+   "e": 30.49
+  },
+  {
+   "text": "Slamet mengikutinya.",
+   "s": 30.991,
+   "e": 32.304
+  },
+  {
+   "text": "Bambu-bambu itu terbuka,",
+   "s": 32.754,
+   "e": 34.408
+  },
+  {
+   "text": "dan di baliknya ada desa.",
+   "s": 34.408,
+   "e": 36.129
+  },
+  {
+   "text": "Bukan desa besar.",
+   "s": 36.129,
+   "e": 37.321
+  },
+  {
+   "text": "Deretan rumah kecil beratap ijuk,",
+   "s": 37.321,
+   "e": 39.571
+  },
+  {
+   "text": "jendelanya menyala hangat satu per satu.",
+   "s": 39.571,
+   "e": 42.284
+  },
+  {
+   "text": "Asap dapur naik pelan di antara bambu.",
+   "s": 42.284,
+   "e": 44.866
+  },
+  {
+   "text": "Sosok kecil itu mengangguk.",
+   "s": 45.452,
+   "e": 46.765
+  },
+  {
+   "text": "Semalam saja.",
+   "s": 47.102,
+   "e": 48.08
+  },
+  {
+   "text": "Besok pagi,",
+   "s": 48.08,
+   "e": 48.918
+  },
+  {
+   "text": "ia akan diantar pulang.",
+   "s": 48.918,
+   "e": 50.594
+  },
+  {
+   "text": "Slamet duduk di beranda rumah paling ujung.",
+   "s": 50.92,
+   "e": 53.675
+  },
+  {
+   "text": "Ia mengobrol sampai matanya berat,",
+   "s": 53.675,
+   "e": 55.865
+  },
+  {
+   "text": "lalu tertidur di tikar pandan.",
+   "s": 55.865,
+   "e": 57.806
+  },
+  {
+   "text": "Bambu mudanya tersandar di samping pintu.",
+   "s": 58.157,
+   "e": 60.59
+  },
+  {
+   "text": "Paginya,",
+   "s": 61.172,
+   "e": 61.669
+  },
+  {
+   "text": "Slamet terbangun.",
+   "s": 61.669,
+   "e": 62.663
+  },
+  {
+   "text": "Desa itu sepi.",
+   "s": 62.917,
+   "e": 64.078
+  },
+  {
+   "text": "Lampu-lampu sudah padam.",
+   "s": 64.412,
+   "e": 65.897
+  },
+  {
+   "text": "Rumah-rumah kecil itu kosong,",
+   "s": 65.897,
+   "e": 67.678
+  },
+  {
+   "text": "pintunya terbuka semua.",
+   "s": 67.678,
+   "e": 69.104
+  },
+  {
+   "text": "Bambu muda di samping pintu sudah berubah.",
+   "s": 69.375,
+   "e": 72.153
+  },
+  {
+   "text": "Kulitnya keriput,",
+   "s": 72.153,
+   "e": 73.316
+  },
+  {
+   "text": "ruasnya bengkok.",
+   "s": 73.316,
+   "e": 74.415
+  },
+  {
+   "text": "Bambu itu sudah menjadi tongkat tua.",
+   "s": 74.415,
+   "e": 76.805
+  },
+  {
+   "text": "Slamet memegang tongkat itu.",
+   "s": 77.219,
+   "e": 78.851
+  },
+  {
+   "text": "Tangannya sendiri berkerut.",
+   "s": 79.104,
+   "e": 80.787
+  },
+  {
+   "text": "Ia meraba kepalanya,",
+   "s": 80.787,
+   "e": 82.049
+  },
+  {
+   "text": "dan sebagian rambutnya sudah memutih.",
+   "s": 82.049,
+   "e": 84.333
+  },
+  {
+   "text": "Semalam di desa itu sama dengan setahun di rumah.",
+   "s": 84.835,
+   "e": 88.313
+  },
+  {
+   "text": "Dan dari balik bambu,",
+   "s": 88.627,
+   "e": 90.035
+  },
+  {
+   "text": "sosok kecil itu masih menatapnya.",
+   "s": 90.035,
+   "e": 92.211
+  },
+  {
+   "text": "Menunggu.",
+   "s": 92.211,
+   "e": 92.851
+  },
+  {
+   "text": "Karena tamu yang sudah sekali menginap,",
+   "s": 92.851,
+   "e": 95.411
+  },
+  {
+   "text": "kata orang tua-tua,",
+   "s": 95.411,
+   "e": 96.691
+  },
+  {
+   "text": "akan selalu kembali.",
+   "s": 97.015,
+   "e": 98.621
+  }
+ ]
+}

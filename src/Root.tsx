@@ -14,6 +14,7 @@ import { SilumanUlarWarungNasiGoreng, SILUMAN_ULAR_WARUNG_NASI_GORENG_FRAMES } f
 import { KuntilanakJembatanBambu, KUNTILANAK_JEMBATAN_BAMBU_FRAMES } from "./videos/stok-ep13-kuntilanak-jembatan-bambu/KuntilanakJembatanBambu";
 import { RatuLautDermaga, RATU_LAUT_DERMAGA_FRAMES } from "./videos/stok-ep16-ratu-laut-dermaga/RatuLautDermaga";
 import { ArwahGuruPerpustakaan, ARWAH_GURU_PERPUSTAKAAN_FRAMES } from "./videos/stok-ep19-arwah-guru-perpustakaan/ArwahGuruPerpustakaan";
+import { OrangBunianHutanLarangan, ORANG_BUNIAN_HUTAN_LARANGAN_FRAMES } from "./videos/stok-ep22-orang-bunian-hutan-larangan/OrangBunianHutanLarangan";
 
 // Register each new short here, e.g.:
 // <Composition id="MyShort" component={MyShort} durationInFrames={MY_FRAMES} fps={30} width={1080} height={1920} />
@@ -33,5 +34,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="KuntilanakJembatanBambu" component={KuntilanakJembatanBambu} durationInFrames={KUNTILANAK_JEMBATAN_BAMBU_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="RatuLautDermaga" component={RatuLautDermaga} durationInFrames={RATU_LAUT_DERMAGA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ArwahGuruPerpustakaan" component={ArwahGuruPerpustakaan} durationInFrames={ARWAH_GURU_PERPUSTAKAAN_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="OrangBunianHutanLarangan" component={OrangBunianHutanLarangan} durationInFrames={ORANG_BUNIAN_HUTAN_LARANGAN_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );
