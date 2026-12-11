@@ -1,0 +1,423 @@
+{
+ "duration": 93.193958,
+ "frames30": 2796,
+ "source": "silence-align (cost 9.44)",
+ "segments": [
+  [
+   0.0,
+   1.720875
+  ],
+  [
+   2.237,
+   4.275375
+  ],
+  [
+   4.75,
+   6.100792
+  ],
+  [
+   6.435833,
+   12.38825
+  ],
+  [
+   13.058958,
+   16.446333
+  ],
+  [
+   16.817625,
+   17.281417
+  ],
+  [
+   17.582958,
+   21.286958
+  ],
+  [
+   21.794792,
+   25.7285
+  ],
+  [
+   26.41625,
+   28.0195
+  ],
+  [
+   28.386667,
+   33.293875
+  ],
+  [
+   33.615042,
+   41.716958
+  ],
+  [
+   42.074375,
+   43.86475
+  ],
+  [
+   44.314167,
+   46.063708
+  ],
+  [
+   46.530792,
+   47.300375
+  ],
+  [
+   47.675083,
+   48.298875
+  ],
+  [
+   48.556083,
+   49.89325
+  ],
+  [
+   50.364875,
+   52.673458
+  ],
+  [
+   52.989625,
+   57.567
+  ],
+  [
+   57.925,
+   62.14575
+  ],
+  [
+   62.48875,
+   66.742792
+  ],
+  [
+   67.119958,
+   70.0665
+  ],
+  [
+   70.427708,
+   74.45125
+  ],
+  [
+   74.746667,
+   75.831292
+  ],
+  [
+   76.144542,
+   77.254833
+  ],
+  [
+   77.892375,
+   81.468125
+  ],
+  [
+   81.824333,
+   82.784292
+  ],
+  [
+   83.148792,
+   84.421458
+  ],
+  [
+   84.945583,
+   87.93525
+  ],
+  [
+   88.222875,
+   89.681167
+  ],
+  [
+   89.954167,
+   90.791667
+  ],
+  [
+   91.052958,
+   93.193958
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Ia menyisir rambut tengah malam.",
+   "s": 0.0,
+   "e": 1.721
+  },
+  {
+   "text": "Di cermin,",
+   "s": 2.237,
+   "e": 2.878
+  },
+  {
+   "text": "ada yang ikut menyisir.",
+   "s": 2.878,
+   "e": 4.275
+  },
+  {
+   "text": "Bu Rina ibu kos itu.",
+   "s": 4.75,
+   "e": 6.101
+  },
+  {
+   "text": "Tiap malam ia naik ke lantai atas,",
+   "s": 6.436,
+   "e": 8.42
+  },
+  {
+   "text": "memeriksa kamar kosong di ujung lorong,",
+   "s": 8.42,
+   "e": 10.688
+  },
+  {
+   "text": "memastikan pintunya terkunci.",
+   "s": 10.688,
+   "e": 12.388
+  },
+  {
+   "text": "Malam ketujuh,",
+   "s": 13.059,
+   "e": 13.92
+  },
+  {
+   "text": "dari balik pintu itu terdengar suara pelan.",
+   "s": 13.92,
+   "e": 16.446
+  },
+  {
+   "text": "Srek.",
+   "s": 16.818,
+   "e": 17.281
+  },
+  {
+   "text": "Srek.",
+   "s": 17.583,
+   "e": 17.995
+  },
+  {
+   "text": "Srek.",
+   "s": 17.995,
+   "e": 18.406
+  },
+  {
+   "text": "Seperti sisir bergerak di rambut panjang.",
+   "s": 18.406,
+   "e": 21.287
+  },
+  {
+   "text": "Bu Rina berhenti.",
+   "s": 21.795,
+   "e": 23.301
+  },
+  {
+   "text": "Tangannya menggenggam kunci.",
+   "s": 23.301,
+   "e": 25.729
+  },
+  {
+   "text": "Lorong di depannya sepi.",
+   "s": 26.416,
+   "e": 28.02
+  },
+  {
+   "text": "Ia membuka pintu perlahan.",
+   "s": 28.387,
+   "e": 30.107
+  },
+  {
+   "text": "Di dalam kamar,",
+   "s": 30.107,
+   "e": 31.127
+  },
+  {
+   "text": "di depan cermin besar di dinding,",
+   "s": 31.127,
+   "e": 33.294
+  },
+  {
+   "text": "duduk seorang perempuan bergaun putih.",
+   "s": 33.615,
+   "e": 36.046
+  },
+  {
+   "text": "Rambutnya panjang,",
+   "s": 36.046,
+   "e": 37.23
+  },
+  {
+   "text": "hitam,",
+   "s": 37.23,
+   "e": 37.666
+  },
+  {
+   "text": "sampai ke lantai.",
+   "s": 37.666,
+   "e": 38.788
+  },
+  {
+   "text": "Tangannya bergerak pelan,",
+   "s": 38.788,
+   "e": 40.408
+  },
+  {
+   "text": "menyisir rambut itu,",
+   "s": 40.408,
+   "e": 41.717
+  },
+  {
+   "text": "lagi dan lagi.",
+   "s": 42.074,
+   "e": 42.914
+  },
+  {
+   "text": "Bu Rina membeku.",
+   "s": 42.914,
+   "e": 43.865
+  },
+  {
+   "text": "Perempuan itu menatapnya lewat cermin.",
+   "s": 44.314,
+   "e": 46.064
+  },
+  {
+   "text": "Dua matanya besar dan tenang.",
+   "s": 46.531,
+   "e": 47.3
+  },
+  {
+   "text": "Dan di tangannya —",
+   "s": 47.675,
+   "e": 48.299
+  },
+  {
+   "text": "sisir itu sisir Bu Rina sendiri.",
+   "s": 48.556,
+   "e": 49.893
+  },
+  {
+   "text": "Sisir itu hilang seminggu lalu dari mejanya.",
+   "s": 50.365,
+   "e": 52.673
+  },
+  {
+   "text": "Tidak ada yang masuk kamarnya.",
+   "s": 52.99,
+   "e": 54.659
+  },
+  {
+   "text": "Tidak ada yang mengambilnya.",
+   "s": 54.659,
+   "e": 56.221
+  },
+  {
+   "text": "Perempuan itu tersenyum.",
+   "s": 56.221,
+   "e": 57.567
+  },
+  {
+   "text": "Lalu ia meletakkan sisir itu di meja rias,",
+   "s": 57.925,
+   "e": 60.345
+  },
+  {
+   "text": "dan menghilang ke dalam cermin.",
+   "s": 60.345,
+   "e": 62.146
+  },
+  {
+   "text": "Malam itu,",
+   "s": 62.489,
+   "e": 63.096
+  },
+  {
+   "text": "Bu Rina ingat.",
+   "s": 63.096,
+   "e": 63.925
+  },
+  {
+   "text": "Kos ini dulu rumah perempuan itu —",
+   "s": 63.925,
+   "e": 65.748
+  },
+  {
+   "text": "penghuni pertama,",
+   "s": 65.748,
+   "e": 66.743
+  },
+  {
+   "text": "yang meninggal sebelum sempat pindah.",
+   "s": 67.12,
+   "e": 70.067
+  },
+  {
+   "text": "Pagi harinya,",
+   "s": 70.428,
+   "e": 71.281
+  },
+  {
+   "text": "Bu Rina turun ke kamarnya sendiri.",
+   "s": 71.281,
+   "e": 73.415
+  },
+  {
+   "text": "Di atas mejanya,",
+   "s": 73.415,
+   "e": 74.451
+  },
+  {
+   "text": "sisir itu sudah ada —",
+   "s": 74.747,
+   "e": 75.831
+  },
+  {
+   "text": "bersih dan rapi.",
+   "s": 76.145,
+   "e": 77.255
+  },
+  {
+   "text": "Bu Rina naik lagi ke lantai atas.",
+   "s": 77.892,
+   "e": 79.734
+  },
+  {
+   "text": "Pintu kamar kosong itu terbuka.",
+   "s": 79.734,
+   "e": 81.468
+  },
+  {
+   "text": "Dan di dalam kamar —",
+   "s": 81.824,
+   "e": 82.784
+  },
+  {
+   "text": "ada yang sudah terisi.",
+   "s": 83.149,
+   "e": 84.421
+  },
+  {
+   "text": "Malam ini,",
+   "s": 84.946,
+   "e": 85.555
+  },
+  {
+   "text": "dari kamar itu terdengar lagi suara sisir.",
+   "s": 85.555,
+   "e": 87.935
+  },
+  {
+   "text": "Srek.",
+   "s": 88.223,
+   "e": 88.709
+  },
+  {
+   "text": "Srek.",
+   "s": 88.709,
+   "e": 89.195
+  },
+  {
+   "text": "Srek.",
+   "s": 89.195,
+   "e": 89.681
+  },
+  {
+   "text": "Dan kali ini,",
+   "s": 89.954,
+   "e": 90.792
+  },
+  {
+   "text": "suara itu memanggil nama Bu Rina.",
+   "s": 91.053,
+   "e": 93.194
+  }
+ ]
+}
