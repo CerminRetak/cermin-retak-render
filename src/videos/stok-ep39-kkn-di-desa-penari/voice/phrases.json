@@ -1,0 +1,312 @@
+{
+ "duration": 98.814458,
+ "frames30": 2964,
+ "source": "silence-align (cost 4.54)",
+ "segments": [
+  [
+   0.0,
+   3.839792
+  ],
+  [
+   4.122875,
+   14.977833
+  ],
+  [
+   15.295083,
+   21.362083
+  ],
+  [
+   21.721125,
+   30.547375
+  ],
+  [
+   30.885167,
+   32.689042
+  ],
+  [
+   33.167708,
+   40.063292
+  ],
+  [
+   40.385458,
+   44.121042
+  ],
+  [
+   44.416292,
+   48.177708
+  ],
+  [
+   48.431042,
+   56.303208
+  ],
+  [
+   56.672333,
+   63.287333
+  ],
+  [
+   63.919583,
+   65.359708
+  ],
+  [
+   65.614958,
+   72.33
+  ],
+  [
+   72.643708,
+   76.493792
+  ],
+  [
+   76.820875,
+   81.006917
+  ],
+  [
+   81.434042,
+   83.471042
+  ],
+  [
+   83.804292,
+   90.393875
+  ],
+  [
+   90.687958,
+   98.814458
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Mereka bernyanyi di mata air keramat.",
+   "s": 0.0,
+   "e": 2.432
+  },
+  {
+   "text": "Desa itu melarangnya.",
+   "s": 2.432,
+   "e": 3.84
+  },
+  {
+   "text": "Rani datang ke desa itu untuk KKN bersama lima teman kampusnya.",
+   "s": 4.123,
+   "e": 7.982
+  },
+  {
+   "text": "Kepala desa sudah memberi satu peringatan keras.",
+   "s": 7.982,
+   "e": 10.937
+  },
+  {
+   "text": "Setelah magrib,",
+   "s": 10.937,
+   "e": 11.902
+  },
+  {
+   "text": "tidak ada yang boleh bersuara di mata air keramat.",
+   "s": 11.902,
+   "e": 14.978
+  },
+  {
+   "text": "Apalagi bernyanyi dan tertawa keras-keras.",
+   "s": 15.295,
+   "e": 17.667
+  },
+  {
+   "text": "Bahkan suara langkah saja dianggap mengganggu penunggu tempat itu.",
+   "s": 17.667,
+   "e": 21.362
+  },
+  {
+   "text": "Malam ketiga,",
+   "s": 21.721,
+   "e": 22.643
+  },
+  {
+   "text": "mereka pulang larut dari balai desa.",
+   "s": 22.643,
+   "e": 25.08
+  },
+  {
+   "text": "Jalan setapak memaksa mereka melewati mata air yang gelap itu.",
+   "s": 25.08,
+   "e": 29.23
+  },
+  {
+   "text": "Entah karena iseng,",
+   "s": 29.23,
+   "e": 30.547
+  },
+  {
+   "text": "Rani bersenandung pelan di tepi air.",
+   "s": 30.885,
+   "e": 32.689
+  },
+  {
+   "text": "Teman-temannya ikut tertawa,",
+   "s": 33.168,
+   "e": 34.877
+  },
+  {
+   "text": "suara mereka makin keras.",
+   "s": 34.877,
+   "e": 36.409
+  },
+  {
+   "text": "Tiba-tiba,",
+   "s": 36.409,
+   "e": 37.058
+  },
+  {
+   "text": "semua suara serangga di sekitar mata air berhenti.",
+   "s": 37.058,
+   "e": 40.063
+  },
+  {
+   "text": "Airnya bergerak sendiri,",
+   "s": 40.385,
+   "e": 41.822
+  },
+  {
+   "text": "membentuk lingkaran kecil di tengahnya.",
+   "s": 41.822,
+   "e": 44.121
+  },
+  {
+   "text": "Dari balik pohon,",
+   "s": 44.416,
+   "e": 45.491
+  },
+  {
+   "text": "muncul perempuan berselendang bermata besar.",
+   "s": 45.491,
+   "e": 48.178
+  },
+  {
+   "text": "Ia menari mengelilingi mata air,",
+   "s": 48.431,
+   "e": 50.429
+  },
+  {
+   "text": "tanpa musik,",
+   "s": 50.429,
+   "e": 51.217
+  },
+  {
+   "text": "tanpa langkah.",
+   "s": 51.217,
+   "e": 52.125
+  },
+  {
+   "text": "Lalu gerakannya berhenti,",
+   "s": 52.125,
+   "e": 53.699
+  },
+  {
+   "text": "dan tangannya menunjuk tepat ke arah Rani.",
+   "s": 53.699,
+   "e": 56.303
+  },
+  {
+   "text": "Rani ingin berlari,",
+   "s": 56.672,
+   "e": 57.932
+  },
+  {
+   "text": "tetapi kakinya terasa tertanam di tanah.",
+   "s": 57.932,
+   "e": 60.515
+  },
+  {
+   "text": "Ia mendekat,",
+   "s": 60.515,
+   "e": 61.334
+  },
+  {
+   "text": "lalu berbisik di telinga Rani.",
+   "s": 61.334,
+   "e": 63.287
+  },
+  {
+   "text": "Tariannya belum selesai.",
+   "s": 63.92,
+   "e": 65.36
+  },
+  {
+   "text": "Yang memulai lagu,",
+   "s": 65.615,
+   "e": 66.775
+  },
+  {
+   "text": "harus menyelesaikannya.",
+   "s": 66.775,
+   "e": 68.24
+  },
+  {
+   "text": "Mau tidak mau,",
+   "s": 68.24,
+   "e": 69.156
+  },
+  {
+   "text": "Rani mengikuti setiap gerakannya sampai azan subuh.",
+   "s": 69.156,
+   "e": 72.33
+  },
+  {
+   "text": "Teman-temannya sudah kabur,",
+   "s": 72.644,
+   "e": 74.184
+  },
+  {
+   "text": "meninggalkannya menari sendirian di sana.",
+   "s": 74.184,
+   "e": 76.494
+  },
+  {
+   "text": "Saat azan subuh terdengar,",
+   "s": 76.821,
+   "e": 78.483
+  },
+  {
+   "text": "penari itu berhenti dan tersenyum lebar.",
+   "s": 78.483,
+   "e": 81.007
+  },
+  {
+   "text": "Lalu ia menghilang di balik pohon besar.",
+   "s": 81.434,
+   "e": 83.471
+  },
+  {
+   "text": "Pagi harinya,",
+   "s": 83.804,
+   "e": 84.666
+  },
+  {
+   "text": "Rani kembali ke posko dengan badan gemetar.",
+   "s": 84.666,
+   "e": 87.376
+  },
+  {
+   "text": "Ia membuka tasnya untuk mengambil pakaian ganti.",
+   "s": 87.376,
+   "e": 90.394
+  },
+  {
+   "text": "Di dalamnya,",
+   "s": 90.688,
+   "e": 91.547
+  },
+  {
+   "text": "terlipat rapi selendang penari perempuan itu.",
+   "s": 91.547,
+   "e": 94.586
+  },
+  {
+   "text": "Padahal semalam,",
+   "s": 94.586,
+   "e": 95.709
+  },
+  {
+   "text": "selendang itu tidak pernah lepas dari bahunya.",
+   "s": 95.709,
+   "e": 98.814
+  }
+ ]
+}
