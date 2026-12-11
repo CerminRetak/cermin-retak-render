@@ -1,0 +1,349 @@
+{
+ "duration": 93.514375,
+ "frames30": 2805,
+ "source": "silence-align (cost 6.49)",
+ "segments": [
+  [
+   0.0,
+   1.749792
+  ],
+  [
+   2.018667,
+   5.253833
+  ],
+  [
+   5.705833,
+   10.579708
+  ],
+  [
+   11.253792,
+   12.543458
+  ],
+  [
+   13.062625,
+   14.740875
+  ],
+  [
+   15.097542,
+   18.008667
+  ],
+  [
+   18.663667,
+   21.937458
+  ],
+  [
+   22.335167,
+   24.3805
+  ],
+  [
+   24.912875,
+   26.355417
+  ],
+  [
+   26.717792,
+   28.526875
+  ],
+  [
+   29.055583,
+   31.952458
+  ],
+  [
+   32.378042,
+   38.465542
+  ],
+  [
+   38.988167,
+   39.787708
+  ],
+  [
+   40.168792,
+   42.842125
+  ],
+  [
+   43.275333,
+   47.979208
+  ],
+  [
+   48.493125,
+   51.135542
+  ],
+  [
+   51.587292,
+   53.112292
+  ],
+  [
+   53.392667,
+   57.614417
+  ],
+  [
+   58.208208,
+   59.894167
+  ],
+  [
+   60.207208,
+   63.168
+  ],
+  [
+   63.75025,
+   66.425458
+  ],
+  [
+   66.882625,
+   69.555208
+  ],
+  [
+   70.080458,
+   71.21825
+  ],
+  [
+   71.643333,
+   73.730417
+  ],
+  [
+   74.235042,
+   75.980292
+  ],
+  [
+   76.3525,
+   78.593333
+  ],
+  [
+   79.0855,
+   81.137958
+  ],
+  [
+   81.520917,
+   85.020875
+  ],
+  [
+   85.529833,
+   91.05525
+  ],
+  [
+   91.397,
+   93.514375
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Ia makan di ambang jembatan.",
+   "s": 0.0,
+   "e": 1.75
+  },
+  {
+   "text": "Jam dua belas malam.",
+   "s": 2.019,
+   "e": 3.301
+  },
+  {
+   "text": "Udin penjual gorengan keliling.",
+   "s": 3.301,
+   "e": 5.254
+  },
+  {
+   "text": "Malam itu dagangannya masih tersisa,",
+   "s": 5.706,
+   "e": 7.604
+  },
+  {
+   "text": "dan jalan pulangnya melewati jembatan tua di atas sungai.",
+   "s": 7.604,
+   "e": 10.58
+  },
+  {
+   "text": "Perutnya kosong sejak sore.",
+   "s": 11.254,
+   "e": 12.543
+  },
+  {
+   "text": "Di tengah jembatan,",
+   "s": 13.063,
+   "e": 14.08
+  },
+  {
+   "text": "ia berhenti,",
+   "s": 14.08,
+   "e": 14.741
+  },
+  {
+   "text": "lalu duduk di ambang jembatan dan makan gorengan dingin.",
+   "s": 15.098,
+   "e": 18.009
+  },
+  {
+   "text": "Orang tua melarang makan di ambang pintu atau ambang jembatan,",
+   "s": 18.664,
+   "e": 21.937
+  },
+  {
+   "text": "tapi Udin terlalu lapar untuk peduli.",
+   "s": 22.335,
+   "e": 24.381
+  },
+  {
+   "text": "Baru gorengan pertama habis,",
+   "s": 24.913,
+   "e": 26.355
+  },
+  {
+   "text": "terdengar langkah dari ujung jembatan.",
+   "s": 26.718,
+   "e": 28.527
+  },
+  {
+   "text": "Seorang perempuan bergaun putih berhenti dekat gerobaknya.",
+   "s": 29.056,
+   "e": 31.952
+  },
+  {
+   "text": "Rambutnya panjang,",
+   "s": 32.378,
+   "e": 33.546
+  },
+  {
+   "text": "dua matanya besar tidak berkedip,",
+   "s": 33.546,
+   "e": 35.637
+  },
+  {
+   "text": "dan dua lengannya tergantung diam di sisinya.",
+   "s": 35.637,
+   "e": 38.466
+  },
+  {
+   "text": "Ia tidak bicara.",
+   "s": 38.988,
+   "e": 39.788
+  },
+  {
+   "text": "Ia hanya menatap piring gorengan di atas gerobak Udin.",
+   "s": 40.169,
+   "e": 42.842
+  },
+  {
+   "text": "Orang tua bilang,",
+   "s": 43.275,
+   "e": 44.308
+  },
+  {
+   "text": "makan di ambang berarti mengundang yang lewat untuk ikut makan.",
+   "s": 44.308,
+   "e": 47.979
+  },
+  {
+   "text": "Penunggu jembatan itu tidak datang untuk mengganggu.",
+   "s": 48.493,
+   "e": 51.136
+  },
+  {
+   "text": "Ia hanya ingin satu gorengan,",
+   "s": 51.587,
+   "e": 53.112
+  },
+  {
+   "text": "dimakan dengan duduk yang benar,",
+   "s": 53.393,
+   "e": 55.25
+  },
+  {
+   "text": "bukan di ambang tempat orang lalu-lalang.",
+   "s": 55.25,
+   "e": 57.614
+  },
+  {
+   "text": "Dengan gemetar,",
+   "s": 58.208,
+   "e": 59.107
+  },
+  {
+   "text": "Udin bangkit,",
+   "s": 59.107,
+   "e": 59.894
+  },
+  {
+   "text": "lalu duduk bersila yang benar di samping gerobaknya.",
+   "s": 60.207,
+   "e": 63.168
+  },
+  {
+   "text": "Perempuan itu mendekat dan berhenti di seberang gerobak.",
+   "s": 63.75,
+   "e": 66.425
+  },
+  {
+   "text": "Sesaat kemudian,",
+   "s": 66.883,
+   "e": 67.81
+  },
+  {
+   "text": "satu gorengan di piring hilang.",
+   "s": 67.81,
+   "e": 69.555
+  },
+  {
+   "text": "Saat ia berbalik pergi,",
+   "s": 70.08,
+   "e": 71.218
+  },
+  {
+   "text": "punggung gaun putihnya berlubang besar.",
+   "s": 71.643,
+   "e": 73.73
+  },
+  {
+   "text": "Di atas gerobak,",
+   "s": 74.235,
+   "e": 75.059
+  },
+  {
+   "text": "di samping piring,",
+   "s": 75.059,
+   "e": 75.98
+  },
+  {
+   "text": "tergeletak uang pas untuk satu gorengan.",
+   "s": 76.353,
+   "e": 78.593
+  },
+  {
+   "text": "Uang itu basah,",
+   "s": 79.085,
+   "e": 79.973
+  },
+  {
+   "text": "seperti dari sungai.",
+   "s": 79.973,
+   "e": 81.138
+  },
+  {
+   "text": "Sejak malam itu,",
+   "s": 81.521,
+   "e": 82.565
+  },
+  {
+   "text": "Udin tidak pernah makan di ambang lagi.",
+   "s": 82.565,
+   "e": 85.021
+  },
+  {
+   "text": "Tapi tiap jam dua belas,",
+   "s": 85.53,
+   "e": 86.984
+  },
+  {
+   "text": "kalau ia melewati jembatan itu,",
+   "s": 86.984,
+   "e": 88.845
+  },
+  {
+   "text": "selalu ada satu gorengan yang hilang.",
+   "s": 88.845,
+   "e": 91.055
+  },
+  {
+   "text": "Dan uang pasnya selalu basah.",
+   "s": 91.397,
+   "e": 93.514
+  }
+ ]
+}
