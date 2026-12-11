@@ -1,0 +1,423 @@
+{
+ "duration": 102.085792,
+ "frames30": 3063,
+ "source": "silence-align (cost 6.82)",
+ "segments": [
+  [
+   0.0,
+   1.967417
+  ],
+  [
+   2.403667,
+   3.679833
+  ],
+  [
+   4.194375,
+   6.175875
+  ],
+  [
+   6.471667,
+   13.500292
+  ],
+  [
+   14.062208,
+   15.808042
+  ],
+  [
+   16.097125,
+   17.954958
+  ],
+  [
+   18.433667,
+   21.140125
+  ],
+  [
+   21.527625,
+   26.019917
+  ],
+  [
+   26.304792,
+   27.616917
+  ],
+  [
+   27.930083,
+   30.355667
+  ],
+  [
+   31.20775,
+   33.8895
+  ],
+  [
+   34.195833,
+   38.30425
+  ],
+  [
+   38.684083,
+   41.665
+  ],
+  [
+   42.096792,
+   42.565833
+  ],
+  [
+   42.844875,
+   46.920958
+  ],
+  [
+   47.25425,
+   48.654333
+  ],
+  [
+   49.115417,
+   60.398875
+  ],
+  [
+   60.751958,
+   61.975583
+  ],
+  [
+   62.5365,
+   64.450208
+  ],
+  [
+   64.799083,
+   66.866917
+  ],
+  [
+   67.339542,
+   71.251542
+  ],
+  [
+   71.774583,
+   76.160667
+  ],
+  [
+   76.479875,
+   77.46125
+  ],
+  [
+   78.118583,
+   82.613875
+  ],
+  [
+   82.960042,
+   84.396958
+  ],
+  [
+   84.780625,
+   87.435958
+  ],
+  [
+   87.709042,
+   91.119917
+  ],
+  [
+   91.419125,
+   95.469125
+  ],
+  [
+   95.777458,
+   96.71475
+  ],
+  [
+   97.277125,
+   98.933458
+  ],
+  [
+   99.29775,
+   102.085792
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Payung itu terbuka di dalam lobi.",
+   "s": 0.0,
+   "e": 1.967
+  },
+  {
+   "text": "Tidak ada yang membukanya.",
+   "s": 2.404,
+   "e": 3.68
+  },
+  {
+   "text": "Yuni resepsionis losmen itu.",
+   "s": 4.194,
+   "e": 6.176
+  },
+  {
+   "text": "Tiap malam ia jaga sendiri,",
+   "s": 6.472,
+   "e": 8.198
+  },
+  {
+   "text": "dari jam sepuluh sampai subuh,",
+   "s": 8.198,
+   "e": 10.109
+  },
+  {
+   "text": "di balik meja resepsionis yang lampunya kuning hangat.",
+   "s": 10.109,
+   "e": 13.5
+  },
+  {
+   "text": "Tiap pagi,",
+   "s": 14.062,
+   "e": 14.702
+  },
+  {
+   "text": "sebelum ia pulang,",
+   "s": 14.702,
+   "e": 15.808
+  },
+  {
+   "text": "ada payung terbuka di tengah lobi.",
+   "s": 16.097,
+   "e": 17.955
+  },
+  {
+   "text": "Payung hitam —",
+   "s": 18.434,
+   "e": 19.271
+  },
+  {
+   "text": "padahal di luar tidak hujan.",
+   "s": 19.271,
+   "e": 21.14
+  },
+  {
+   "text": "Yuni selalu menutupnya.",
+   "s": 21.528,
+   "e": 23.068
+  },
+  {
+   "text": "Ia lipat rapi,",
+   "s": 23.068,
+   "e": 24.03
+  },
+  {
+   "text": "ia sandarkan di samping pintu.",
+   "s": 24.03,
+   "e": 26.02
+  },
+  {
+   "text": "Tapi besok paginya,",
+   "s": 26.305,
+   "e": 27.617
+  },
+  {
+   "text": "payung itu terbuka lagi.",
+   "s": 27.93,
+   "e": 29.248
+  },
+  {
+   "text": "Di tempat yang sama.",
+   "s": 29.248,
+   "e": 30.356
+  },
+  {
+   "text": "Malam ketujuh,",
+   "s": 31.208,
+   "e": 32.239
+  },
+  {
+   "text": "Yuni tidak pulang dulu.",
+   "s": 32.239,
+   "e": 33.889
+  },
+  {
+   "text": "Ia duduk di balik meja,",
+   "s": 34.196,
+   "e": 35.625
+  },
+  {
+   "text": "menunggu,",
+   "s": 35.625,
+   "e": 36.22
+  },
+  {
+   "text": "sampai tinggal satu lampu menyala.",
+   "s": 36.22,
+   "e": 38.304
+  },
+  {
+   "text": "Tepat jam dua belas,",
+   "s": 38.684,
+   "e": 39.962
+  },
+  {
+   "text": "payung itu terbuka sendiri.",
+   "s": 39.962,
+   "e": 41.665
+  },
+  {
+   "text": "Pelan.",
+   "s": 42.097,
+   "e": 42.566
+  },
+  {
+   "text": "Seperti ada yang membukanya dari dalam.",
+   "s": 42.845,
+   "e": 45.353
+  },
+  {
+   "text": "Dan di bawah payung itu,",
+   "s": 45.353,
+   "e": 46.921
+  },
+  {
+   "text": "berdiri seorang perempuan.",
+   "s": 47.254,
+   "e": 48.654
+  },
+  {
+   "text": "Pucat.",
+   "s": 49.115,
+   "e": 49.6
+  },
+  {
+   "text": "Rambutnya basah menempel di pipi.",
+   "s": 49.6,
+   "e": 51.954
+  },
+  {
+   "text": "Dua matanya besar dan tenang.",
+   "s": 51.954,
+   "e": 54.03
+  },
+  {
+   "text": "Perempuan itu tidak bergerak.",
+   "s": 54.03,
+   "e": 56.107
+  },
+  {
+   "text": "Ia hanya menatap Yuni,",
+   "s": 56.107,
+   "e": 57.699
+  },
+  {
+   "text": "lalu menatap payung di atas kepalanya.",
+   "s": 57.699,
+   "e": 60.399
+  },
+  {
+   "text": "Lalu menatap Yuni lagi.",
+   "s": 60.752,
+   "e": 61.976
+  },
+  {
+   "text": "Malam itu,",
+   "s": 62.536,
+   "e": 63.346
+  },
+  {
+   "text": "Yuni mengerti.",
+   "s": 63.346,
+   "e": 64.45
+  },
+  {
+   "text": "Payung itu milik tamu kamar tujuh —",
+   "s": 64.799,
+   "e": 66.867
+  },
+  {
+   "text": "perempuan yang meninggal kehujanan di depan pintu,",
+   "s": 67.34,
+   "e": 70.073
+  },
+  {
+   "text": "sebelum sempat masuk.",
+   "s": 70.073,
+   "e": 71.252
+  },
+  {
+   "text": "Ia tidak menakuti siapa-siapa.",
+   "s": 71.775,
+   "e": 73.587
+  },
+  {
+   "text": "Ia hanya ingin seseorang menutup payungnya.",
+   "s": 73.587,
+   "e": 76.161
+  },
+  {
+   "text": "Sekali saja.",
+   "s": 76.48,
+   "e": 77.461
+  },
+  {
+   "text": "Yuni bangkit.",
+   "s": 78.119,
+   "e": 78.993
+  },
+  {
+   "text": "Ia berjalan pelan ke tengah lobi,",
+   "s": 78.993,
+   "e": 81.115
+  },
+  {
+   "text": "dan menutup payung itu.",
+   "s": 81.115,
+   "e": 82.614
+  },
+  {
+   "text": "Perempuan itu tersenyum —",
+   "s": 82.96,
+   "e": 84.397
+  },
+  {
+   "text": "lalu hilang,",
+   "s": 84.781,
+   "e": 85.565
+  },
+  {
+   "text": "seperti lampu yang dipadamkan.",
+   "s": 85.565,
+   "e": 87.436
+  },
+  {
+   "text": "Pagi harinya,",
+   "s": 87.709,
+   "e": 88.547
+  },
+  {
+   "text": "payung itu tertutup rapi di samping pintu.",
+   "s": 88.547,
+   "e": 91.12
+  },
+  {
+   "text": "Dan di buku tamu,",
+   "s": 91.419,
+   "e": 92.655
+  },
+  {
+   "text": "di atas meja resepsionis,",
+   "s": 92.655,
+   "e": 94.439
+  },
+  {
+   "text": "ada nama baru.",
+   "s": 94.439,
+   "e": 95.469
+  },
+  {
+   "text": "Kamar tujuh.",
+   "s": 95.777,
+   "e": 96.715
+  },
+  {
+   "text": "Malam ini,",
+   "s": 97.277,
+   "e": 97.952
+  },
+  {
+   "text": "Yuni jaga lagi.",
+   "s": 97.952,
+   "e": 98.933
+  },
+  {
+   "text": "Dan kunci kamar tujuh sudah tidak ada.",
+   "s": 99.298,
+   "e": 102.086
+  }
+ ]
+}
