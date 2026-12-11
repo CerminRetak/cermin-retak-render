@@ -1,0 +1,327 @@
+{
+ "duration": 96.442958,
+ "frames30": 2893,
+ "source": "silence-align (cost 5.14)",
+ "segments": [
+  [
+   0.0,
+   1.608667
+  ],
+  [
+   1.932458,
+   4.448
+  ],
+  [
+   4.819542,
+   18.919875
+  ],
+  [
+   19.365792,
+   23.661875
+  ],
+  [
+   24.027917,
+   27.471167
+  ],
+  [
+   27.864542,
+   31.823167
+  ],
+  [
+   32.126625,
+   34.017792
+  ],
+  [
+   34.392458,
+   36.374667
+  ],
+  [
+   36.826833,
+   39.4935
+  ],
+  [
+   39.791875,
+   41.363333
+  ],
+  [
+   41.787167,
+   58.821292
+  ],
+  [
+   59.286583,
+   66.031167
+  ],
+  [
+   66.30625,
+   71.772458
+  ],
+  [
+   72.149583,
+   80.944625
+  ],
+  [
+   81.314083,
+   85.231125
+  ],
+  [
+   85.6405,
+   94.626667
+  ],
+  [
+   95.067125,
+   96.442958
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Nisan itu tidak bernama.",
+   "s": 0.0,
+   "e": 1.609
+  },
+  {
+   "text": "Tapi ada yang datang membacanya tiap malam.",
+   "s": 1.932,
+   "e": 4.448
+  },
+  {
+   "text": "Pak Darma,",
+   "s": 4.82,
+   "e": 5.482
+  },
+  {
+   "text": "porter stasiun kecil di pinggir Jeruk Purut,",
+   "s": 5.482,
+   "e": 8.194
+  },
+  {
+   "text": "selalu memeriksa jalan kuburan tua di belakang stasiun tiap malam.",
+   "s": 8.194,
+   "e": 12.231
+  },
+  {
+   "text": "Lampu stasiun menyala kuning,",
+   "s": 12.231,
+   "e": 14.039
+  },
+  {
+   "text": "membentuk lingkaran cahaya.",
+   "s": 14.039,
+   "e": 15.726
+  },
+  {
+   "text": "Di luar lingkaran itu,",
+   "s": 15.726,
+   "e": 17.112
+  },
+  {
+   "text": "nisan-nisan tua berdiri diam.",
+   "s": 17.112,
+   "e": 18.92
+  },
+  {
+   "text": "Suatu malam,",
+   "s": 19.366,
+   "e": 20.164
+  },
+  {
+   "text": "di nisan tanpa nama itu,",
+   "s": 20.164,
+   "e": 21.698
+  },
+  {
+   "text": "berdiri lelaki berpakaian lama.",
+   "s": 21.698,
+   "e": 23.662
+  },
+  {
+   "text": "Jubah hitamnya panjang,",
+   "s": 24.028,
+   "e": 25.405
+  },
+  {
+   "text": "dan kedua lengannya terlihat jelas.",
+   "s": 25.405,
+   "e": 27.471
+  },
+  {
+   "text": "Satu lengan menggantung,",
+   "s": 27.865,
+   "e": 29.167
+  },
+  {
+   "text": "satunya menggendong kepalanya sendiri di pangkuan.",
+   "s": 29.167,
+   "e": 31.823
+  },
+  {
+   "text": "Wajah kepala itu menghadap Pak Darma,",
+   "s": 32.127,
+   "e": 34.018
+  },
+  {
+   "text": "dua matanya besar,",
+   "s": 34.392,
+   "e": 35.469
+  },
+  {
+   "text": "tidak berkedip.",
+   "s": 35.469,
+   "e": 36.375
+  },
+  {
+   "text": "Pak Darma mundur sampai menyentuh pagar stasiun.",
+   "s": 36.827,
+   "e": 39.493
+  },
+  {
+   "text": "Lelaki itu tidak mengejar.",
+   "s": 39.792,
+   "e": 41.363
+  },
+  {
+   "text": "Ia hanya menundukkan tubuhnya ke nisan kosong,",
+   "s": 41.787,
+   "e": 44.752
+  },
+  {
+   "text": "seolah membaca tulisan yang tidak ada.",
+   "s": 44.752,
+   "e": 47.213
+  },
+  {
+   "text": "Penjaga kuburan tua bilang,",
+   "s": 47.213,
+   "e": 48.979
+  },
+  {
+   "text": "pastor itu meninggal jauh dari rumah dan dikubur tanpa namanya ditulis.",
+   "s": 48.979,
+   "e": 53.522
+  },
+  {
+   "text": "Sejak itu,",
+   "s": 53.522,
+   "e": 54.216
+  },
+  {
+   "text": "ia datang tiap malam,",
+   "s": 54.216,
+   "e": 55.604
+  },
+  {
+   "text": "menunggu seseorang membacakan namanya sekali saja.",
+   "s": 55.604,
+   "e": 58.821
+  },
+  {
+   "text": "Malam berikutnya,",
+   "s": 59.287,
+   "e": 60.342
+  },
+  {
+   "text": "Pak Darma kembali ke lingkaran lampu stasiun.",
+   "s": 60.342,
+   "e": 63.04
+  },
+  {
+   "text": "Dari kepala di lengannya,",
+   "s": 63.04,
+   "e": 64.565
+  },
+  {
+   "text": "terdengar bisikan pelan.",
+   "s": 64.565,
+   "e": 66.031
+  },
+  {
+   "text": "Pak Darma mendengar satu nama,",
+   "s": 66.306,
+   "e": 68.373
+  },
+  {
+   "text": "Pastor Antonius,",
+   "s": 68.373,
+   "e": 69.506
+  },
+  {
+   "text": "dan mengucapkannya sekali,",
+   "s": 69.506,
+   "e": 71.306
+  },
+  {
+   "text": "jelas.",
+   "s": 71.306,
+   "e": 71.772
+  },
+  {
+   "text": "Pastor itu diam lama.",
+   "s": 72.15,
+   "e": 73.627
+  },
+  {
+   "text": "Kemudian ia berbalik,",
+   "s": 73.627,
+   "e": 75.104
+  },
+  {
+   "text": "berjalan melewati nisan-nisan tua,",
+   "s": 75.104,
+   "e": 77.453
+  },
+  {
+   "text": "lalu hilang.",
+   "s": 77.453,
+   "e": 78.326
+  },
+  {
+   "text": "Pagi harinya,",
+   "s": 78.326,
+   "e": 79.266
+  },
+  {
+   "text": "nisan itu sudah bernama.",
+   "s": 79.266,
+   "e": 80.945
+  },
+  {
+   "text": "Tulisannya miring,",
+   "s": 81.314,
+   "e": 82.495
+  },
+  {
+   "text": "hurufnya besar,",
+   "s": 82.495,
+   "e": 83.49
+  },
+  {
+   "text": "dan Pak Darma mengenalinya.",
+   "s": 83.49,
+   "e": 85.231
+  },
+  {
+   "text": "Itu tulisan tangannya sendiri,",
+   "s": 85.641,
+   "e": 87.473
+  },
+  {
+   "text": "padahal ia tidak ingat pernah menulis apa pun.",
+   "s": 87.473,
+   "e": 90.252
+  },
+  {
+   "text": "Di bawah nama pastor itu,",
+   "s": 90.252,
+   "e": 91.789
+  },
+  {
+   "text": "ada satu nama lagi yang baru setengah tertulis.",
+   "s": 91.789,
+   "e": 94.627
+  },
+  {
+   "text": "Nama Pak Darma.",
+   "s": 95.067,
+   "e": 96.443
+  }
+ ]
+}

@@ -22,6 +22,7 @@ import { TerowonganCasablanca, TEROWONGAN_CASABLANCA_FRAMES } from "./videos/sto
 import { JanganPotongKukuMalamHari, JANGAN_POTONG_KUKU_MALAM_HARI_FRAMES } from "./videos/stok-ep37-jangan-potong-kuku-malam-hari/JanganPotongKukuMalamHari";
 
 import { KknDiDesaPenari, KKN_DI_DESA_PENARI_FRAMES } from "./videos/stok-ep39-kkn-di-desa-penari/KknDiDesaPenari";
+import { JerukPurut, JERUK_PURUT_FRAMES } from "./videos/stok-ep43-jeruk-purut/JerukPurut";
 
 // Register each new short here, e.g.:
 // <Composition id="MyShort" component={MyShort} durationInFrames={MY_FRAMES} fps={30} width={1080} height={1920} />
@@ -47,5 +48,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="TerowonganCasablanca" component={TerowonganCasablanca} durationInFrames={TEROWONGAN_CASABLANCA_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="JanganPotongKukuMalamHari" component={JanganPotongKukuMalamHari} durationInFrames={JANGAN_POTONG_KUKU_MALAM_HARI_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="KknDiDesaPenari" component={KknDiDesaPenari} durationInFrames={KKN_DI_DESA_PENARI_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="JerukPurut" component={JerukPurut} durationInFrames={JERUK_PURUT_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );
