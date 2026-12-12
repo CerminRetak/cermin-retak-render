@@ -7,7 +7,7 @@ import { WORDS, CHUNKS, CUES } from "./words";
 // Hormat: Formosus = sosok tua berjubah putih duduk diam, mata tertutup tenang.
 // Tanpa gore: vonis lewat gulungan berkas + palu sidang. Kamera DIAM per shot,
 // benda dunia (lilin/tiang/takhta) ter-anchor, kaki napak + bayangan kontak.
-export const FILM_FRAMES = 2619;
+export const FILM_FRAMES = 2776;
 const G = 1500;
 const hsh = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const mod = (a: number, n: number) => ((a % n) + n) % n;
@@ -353,6 +353,7 @@ const shots: ShotDef[] = [
   shot(0, (f) => (
     <g>
       <Hall f={f} id="h1" dark />
+      <Sign x={540} y={178} text="Roma, 897" s={0.82} />
       <Candle x={176} f={f} s={0.94} seed={1} /><Candle x={912} f={f} s={0.94} seed={4} />
       {seatedFormosus(452, 1.06)}
       <Cleric x={866} y={G + 66} s={0.98} {...STEPHEN} mood="determined" blink={blinkAt(f, 3)} look={[-10, 0]}
@@ -690,7 +691,55 @@ const shots: ShotDef[] = [
       </g>
     );
   }),
+  // 20 penutup debat komentar (amandemen formula)
+  shot(19, (f) => (
+    <g>
+      <Hall f={f} id="h20" />
+      <Candle x={140} f={f} s={0.88} seed={1} /><Candle x={948} f={f} s={0.88} seed={4} />
+      <Cleric x={300} y={G + 72} s={1.04} {...STEPHEN} mood="smug" blink={blinkAt(f, 51)} look={[10, 0]}
+        armR={92 + Math.sin(f / 10) * 8} elbowR={-24} armL={-26} />
+      {seatedFormosus(800, 0.92)}
+      <g transform={`translate(540 ${G - 980}) scale(${pop(f, 30)})`}>
+        <circle r={76} fill="#ffd94d" stroke="#fff" strokeWidth={15} />
+        <circle r={76} fill="#ffd94d" stroke={INK} strokeWidth={8} />
+        <text x={0} y={42} textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontWeight={900} fontSize={104} fill="#3a2a18">?</text>
+      </g>
+      <Dust f={f} /><Vig id="h20" />
+    </g>
+  )),
 ];
+
+// Amandemen formula: cut lebih sering (±2-3 dtk) — paruh kedua shot panjang
+// dipotong ke framing lebih dekat (kamera tetap DIAM per shot); shot 7 paruh
+// kedua = beat diremehkan: pendukung Formosus dibungkam faksi Stephen.
+const Diremehkan: React.FC<{ f: number }> = ({ f }) => (
+  <g>
+    <Hall f={f} id="h7b" dark />
+    <Candle x={150} f={f} s={0.9} seed={3} />
+    <Cleric x={330} y={G + 76} s={1.02} {...DEACON} mood="sad" blink={blinkAt(f, 53)} look={[10, 4]}
+      armR={118} elbowR={-30} armL={-30} sweat={0.85} bob={6} />
+    <g transform={`translate(330 ${G - 940}) scale(${pop(f, 8)})`}>
+      <ellipse rx={118} ry={76} fill="#ffffff" stroke="#fff" strokeWidth={12} />
+      <ellipse rx={118} ry={76} fill="#ffffff" stroke={INK} strokeWidth={7} />
+      <path d="M-30,64 L-52,118 L26,70 Z" fill="#ffffff" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      <g fill="#3a2a18"><circle cx={-44} cy={0} r={13} /><circle cx={0} cy={0} r={13} /><circle cx={44} cy={0} r={13} /></g>
+      <path d="M-96,-58 L96,58 M96,-58 L-96,58" stroke="#b03a3a" strokeWidth={20} strokeLinecap="round" />
+    </g>
+    <Cleric x={790} y={G + 72} s={1.06} robe="#7d1f2d" trim="#e8c33d" hair="#241a12" mood="determined" blink={blinkAt(f, 55)}
+      look={[-10, 0]} armL={-122 + Math.sin(f / 8) * 6} elbowL={-10} armR={30} elbowR={-26} />
+    <Dust f={f} /><Vig id="h7b" />
+  </g>
+);
+[1, 2, 4, 5, 10, 14, 16, 17].forEach((i) => {
+  const orig = shots[i].render, dur = shots[i].to - shots[i].from;
+  shots[i].render = (f, p) => f < dur / 2 ? orig(f, p) : (
+    <g transform="translate(-189 -315) scale(1.35)">{orig(f, p)}</g>
+  );
+});
+{
+  const orig = shots[6].render, dur = shots[6].to - shots[6].from;
+  shots[6].render = (f, p) => f < dur / 2 ? orig(f, p) : <Diremehkan f={f - Math.floor(dur / 2)} />;
+}
 
 export const Film: React.FC = () => {
   const f = useCurrentFrame();
