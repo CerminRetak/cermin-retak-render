@@ -7,7 +7,7 @@ import { WORDS, CHUNKS, CUES } from "./words";
 // Visual saja (audio premix voice/voice.mp3 di-mux farm). Kamera DIAM per shot,
 // benda dunia (rumah/pohon/tiang/papan/matahari) ter-anchor, kaki napak,
 // penari wajah lelah/cemas BUKAN senang, manusia tepat dua lengan.
-export const FILM_FRAMES = 2556;
+export const FILM_FRAMES = 2563;
 const G = 1470;
 const hsh = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const mod = (a: number, n: number) => ((a % n) + n) % n;
@@ -296,11 +296,13 @@ const crowd = (f: number, n: number, yBase: number, sBase: number, seed = 0) =>
   });
 
 const shots: ShotDef[] = [
-  // 1 hook: Frau menari lelah di tengah jalan, warga menonton cemas
+  // 1 hook: kartu Strasbourg 1518 + Frau menari lelah, warga menonton seperti
+  // tontonan aneh (beat diremehkan visual: menunjuk, belum ikut terseret)
   shot(0, (f) => (
     <g>
       <City f={f} id="s1" market />
-      <Dancer x={200} y={G + 30} s={0.72} dress={DRESSES[0]} mood="worried" blink={blinkAt(f, 3)} still look={[10, 2]} />
+      <Sign x={330} y={400} text="Strasbourg, 1518" s={0.92} />
+      <Human x={185} y={G + 34} s={0.74} shirt="#3a6ea8" pants="#5b4a3a" hat="straw" mood="surprised" blink={blinkAt(f, 3)} look={[10, 2]} armR={96} elbowR={-8} armL={-18} />
       <Dancer x={890} y={G + 26} s={0.7} facing={-1} dress={DRESSES[2]} mood="surprised" blink={blinkAt(f, 5)} still look={[-10, 2]} />
       <Dancer x={545} y={G + 96} s={1.06} {...FRAU} mood="worried" blink={blinkAt(f, 1)} dance={f / 4.4} sweat={0.9} look={[6, 6]} />
       <Dust f={f} /><Vig id="s1" />
