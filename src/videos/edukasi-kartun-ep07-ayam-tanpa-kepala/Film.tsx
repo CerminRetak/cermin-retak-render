@@ -73,9 +73,9 @@ const Mike: React.FC<{
         </g>
         <ellipse cx={-bodyRx * 0.3} cy={bodyY - bodyRy * 0.52} rx={bodyRx * 0.42} ry={bodyRy * 0.3} fill="#fff" opacity={0.55} />
         {/* leher PENDEK sehat: tunggul bulu membulat tegak, tanpa jambul/jari */}
-        <path d={`M ${bodyRx - 150},${bodyY - 40} q -6,-128 44,-172 q 52,-40 104,-6 q 46,32 40,104 q -4,64 -52,92 q -78,34 -136,-18 Z`}
+        <path d={`M ${bodyRx - 150},${bodyY - 40} q -10,-104 36,-146 q 56,-44 116,-8 q 50,30 44,92 q -4,64 -52,92 q -78,34 -136,-18 Z`}
           fill={tone} stroke="#fff" strokeWidth={24} strokeLinejoin="round" />
-        <path d={`M ${bodyRx - 150},${bodyY - 40} q -6,-128 44,-172 q 52,-40 104,-6 q 46,32 40,104 q -4,64 -52,92 q -78,34 -136,-18 Z`}
+        <path d={`M ${bodyRx - 150},${bodyY - 40} q -10,-104 36,-146 q 56,-44 116,-8 q 50,30 44,92 q -4,64 -52,92 q -78,34 -136,-18 Z`}
           fill={tone} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
         <g fill="none" stroke={dark} strokeWidth={6} opacity={0.55} strokeLinecap="round">
           <path d={`M ${bodyRx - 118},${bodyY - 150} q 42,30 88,10 q 30,-12 52,-40 M ${bodyRx - 124},${bodyY - 96} q 46,32 96,12`} />
@@ -432,10 +432,10 @@ const shots: ShotDef[] = [
   shot(7, (f) => (
     <g>
       <Farm f={f} id="s8" />
-      <Human x={982} y={G + 52} s={0.74} facing={-1} shirt="#7a5aa8" pants="#4a4a52" hat="none" mood="smug" blink={blinkAt(f, 31)} look={[-10, 4]} armL={-96} elbowL={-16} armR={36} elbowR={-96} skin="#c98d64" />
-      <g transform={`translate(902 ${G - 700 + Math.sin(f / 6) * 7}) scale(${pop(f, 36)})`}>
+      <Human x={126} y={G + 66} s={0.78} shirt="#7a5aa8" pants="#4a4a52" hat="none" mood="smug" blink={blinkAt(f, 31)} look={[10, 4]} armR={96} elbowR={-16} armL={-36} elbowL={-96} skin="#c98d64" />
+      <g transform={`translate(238 ${G - 720 + Math.sin(f / 6) * 7}) scale(${pop(f, 36)})`}>
         <ellipse rx={104} ry={66} fill="#fff" stroke={INK} strokeWidth={7} />
-        <polygon points="-30,52 -74,104 22,58" fill="#fff" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        <polygon points="-30,52 -64,104 22,58" fill="#fff" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
         <text x={0} y={24} textAnchor="middle" fontFamily="Arial, Helvetica, sans-serif" fontWeight={900} fontSize={62} fill="#7a5aa8">HA?!</text>
       </g>
       <Mike x={700} y={G + 90} s={1.08} facing={-1} f={f} wobble={3} fat={0.24} />
@@ -450,7 +450,7 @@ const shots: ShotDef[] = [
           return <circle key={i} cx={540 - dy * 0.13} cy={G - 660 + dy} r={10} fill="#5db8e8" opacity={0.9 - dy / 200} />;
         })}
         {/* mangkuk biji di tangan kiri / tanah */}
-        <g transform={`translate(190 ${G + 96})`}>
+        <g transform={`translate(472 ${G + 110})`}>
           <path d="M-110,-44 L110,-44 Q 92,34 0,40 Q -92,34 -110,-44 Z" fill="#4d7fa8" stroke="#fff" strokeWidth={14} strokeLinejoin="round" />
           <path d="M-110,-44 L110,-44 Q 92,34 0,40 Q -92,34 -110,-44 Z" fill="#4d7fa8" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
           <ellipse cx={0} cy={-48} rx={104} ry={22} fill="#e8bc4e" stroke={INK} strokeWidth={6} />
@@ -745,10 +745,10 @@ const splitShot = (i: number, at: number) => {
   shots.splice(i, 1,
     { from: s0.from, to: mid, render: orig },
     { from: mid, to: s0.to, render: (f: number, p: number) => (
-      <g transform="translate(540 1020) scale(1.34) translate(-540 -1020)">{orig(f + (mid - s0.from), p)}</g>
+      <g transform="translate(540 1020) scale(1.22) translate(-540 -1020)">{orig(f + (mid - s0.from), p)}</g>
     ) });
 };
-[13, 12, 7, 5, 2].forEach((i) => splitShot(i, 0.52));
+[7, 5, 2].forEach((i) => splitShot(i, 0.52));
 
 export const Film: React.FC = () => {
   const f = useCurrentFrame();
