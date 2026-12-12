@@ -33,7 +33,7 @@ import { Film as TikTokEdu10Film, FILM_FRAMES as TikTokEdu10Frames } from "./vid
 import { Film as EdukasiKartunEp05Film, FILM_FRAMES as EdukasiKartunEp05Frames } from "./videos/edukasi-kartun-ep05-paus-diadili/Film";
 import { Film as EduKartun01Film, FILM_FRAMES as EduKartun01Frames } from "./videos/edukasi-kartun-ep01-kota-menari/Film";
 import { Film as EduKartunEp06Film, FILM_FRAMES as EduKartunEp06Frames } from "./videos/edukasi-kartun-ep06-kucing-mata-mata/Film";
-import { Film as EduKartunEp07Film, FILM_FRAMES as EduKartunEp07Frames } from "./videos/tiktok-edukasi-ep07-ayam-tanpa-kepala/Film";
+import { Film as EduKartunEp07Film, FILM_FRAMES as EduKartunEp07Frames } from "./videos/edukasi-kartun-ep07-ayam-tanpa-kepala/Film";
 // Register each new short here, e.g.:
 // <Composition id="MyShort" component={MyShort} durationInFrames={MY_FRAMES} fps={30} width={1080} height={1920} />
 export const RemotionRoot: React.FC = () => (
