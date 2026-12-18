@@ -34,6 +34,7 @@ import { Film as EdukasiKartunEp05Film, FILM_FRAMES as EdukasiKartunEp05Frames }
 import { Film as EduKartun01Film, FILM_FRAMES as EduKartun01Frames } from "./videos/edukasi-kartun-ep01-kota-menari/Film";
 import { Film as EduKartunEp06Film, FILM_FRAMES as EduKartunEp06Frames } from "./videos/edukasi-kartun-ep06-kucing-mata-mata/Film";
 import { Film as EduKartunEp07Film, FILM_FRAMES as EduKartunEp07Frames } from "./videos/edukasi-kartun-ep07-ayam-tanpa-kepala/Film";
+import { PilotEdukasiCicak, PILOT_EDUKASI_CICAK_FRAMES } from "./videos/pilot-edukasi-cicak/PilotEdukasiCicak";
 // Register each new short here, e.g.:
 // <Composition id="MyShort" component={MyShort} durationInFrames={MY_FRAMES} fps={30} width={1080} height={1920} />
 export const RemotionRoot: React.FC = () => (
@@ -69,5 +70,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="EduKartun01" component={EduKartun01Film} durationInFrames={EduKartun01Frames} fps={30} width={1080} height={1920} />
     <Composition id="EduKartunEp06" component={EduKartunEp06Film} durationInFrames={EduKartunEp06Frames} fps={30} width={1080} height={1920} />
     <Composition id="EduKartunEp07" component={EduKartunEp07Film} durationInFrames={EduKartunEp07Frames} fps={30} width={1080} height={1920} />
+    <Composition id="PilotEdukasiCicak" component={PilotEdukasiCicak} durationInFrames={PILOT_EDUKASI_CICAK_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );
