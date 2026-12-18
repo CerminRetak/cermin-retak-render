@@ -1,436 +1,431 @@
 {
- "duration": 97.514375,
+ "duration": 97.502792,
  "frames30": 2925,
- "source": "silence-align (cost 6.80)",
+ "source": "silence-align (cost 6.51)",
  "segments": [
   [
    0.0,
-   1.332083
+   1.245667
   ],
   [
-   1.600625,
-   3.986833
+   1.577458,
+   4.157833
   ],
   [
-   4.602958,
-   6.879333
+   4.785792,
+   11.906708
   ],
   [
-   7.266833,
-   12.648958
+   12.489292,
+   13.416125
   ],
   [
-   13.400042,
-   15.07625
+   13.835542,
+   17.23
   ],
   [
-   15.34975,
-   18.592875
+   17.918917,
+   18.847292
   ],
   [
-   19.25575,
-   21.13075
+   19.101542,
+   19.69125
   ],
   [
-   21.617417,
-   23.450417
+   20.353125,
+   22.033792
   ],
   [
-   23.793667,
-   25.632417
+   22.526542,
+   24.165042
   ],
   [
-   25.95975,
-   29.036833
+   24.653875,
+   27.480583
   ],
   [
-   29.596667,
-   32.063375
+   27.953,
+   29.121542
   ],
   [
-   32.558417,
-   33.14025
+   29.381375,
+   30.365333
   ],
   [
-   33.469333,
-   34.679708
+   30.870375,
+   31.346667
   ],
   [
-   35.288167,
-   37.474292
+   31.631417,
+   32.597208
   ],
   [
-   38.10925,
-   38.869792
+   33.113,
+   35.466417
   ],
   [
-   39.344375,
-   40.722417
+   36.068375,
+   36.797958
   ],
   [
-   41.176583,
-   42.50275
+   37.248417,
+   38.62075
   ],
   [
-   42.988375,
-   45.506458
+   39.214667,
+   40.524833
   ],
   [
-   45.843708,
-   47.1035
+   41.021042,
+   45.158542
   ],
   [
-   47.691458,
-   48.903542
+   45.87475,
+   46.997375
   ],
   [
-   49.330708,
-   50.319542
+   47.562417,
+   48.565542
   ],
   [
-   50.862792,
-   52.338042
+   49.174833,
+   50.737375
   ],
   [
-   52.673,
-   54.578542
+   51.074083,
+   52.981708
   ],
   [
-   54.98125,
-   56.370958
+   53.316417,
+   53.903833
   ],
   [
-   56.702,
-   60.254708
+   54.170667,
+   54.830917
   ],
   [
-   60.619792,
-   62.349917
+   55.375917,
+   57.555542
   ],
   [
-   62.9235,
-   64.549583
+   57.816292,
+   58.58925
   ],
   [
-   65.005292,
-   65.762708
+   58.971917,
+   60.84475
   ],
   [
-   66.074917,
-   67.375875
+   61.474375,
+   63.275
   ],
   [
-   67.745583,
-   70.067542
+   63.754125,
+   66.003375
   ],
   [
-   70.585667,
-   71.796167
+   66.4105,
+   68.856583
   ],
   [
-   72.149708,
-   73.505708
+   69.433667,
+   70.784042
   ],
   [
-   73.990208,
-   76.594333
+   71.214375,
+   72.583917
   ],
   [
-   77.087958,
-   79.918833
+   73.083958,
+   75.798958
   ],
   [
-   80.473958,
-   81.701042
+   76.359333,
+   77.288
   ],
   [
-   82.020792,
-   83.383042
+   77.705375,
+   79.442958
   ],
   [
-   83.675625,
-   85.8675
+   80.055042,
+   83.027083
   ],
   [
-   86.461083,
-   87.169042
+   83.385167,
+   85.868
   ],
   [
-   87.45875,
-   89.654875
+   86.505042,
+   87.22775
   ],
   [
-   90.046667,
-   90.803667
+   87.536708,
+   89.749208
   ],
   [
-   91.075958,
-   92.743667
+   90.202625,
+   92.638167
   ],
   [
-   93.194708,
-   94.048625
+   93.110292,
+   94.118833
   ],
   [
-   94.404625,
-   97.514375
+   94.469833,
+   97.502792
   ]
  ],
  "phrases": [
   {
    "text": "Jembatan itu pendek.",
    "s": 0.0,
-   "e": 1.332
+   "e": 1.246
   },
   {
-   "text": "Tapi malam ini terasa panjang sekali.",
-   "s": 1.601,
-   "e": 3.987
+   "text": "Tapi dini hari ini terasa panjang sekali.",
+   "s": 1.577,
+   "e": 4.158
   },
   {
-   "text": "Sari petani itu pulang larut dari sawah,",
-   "s": 4.603,
-   "e": 6.879
+   "text": "Jaka petani itu pulang larut dari sawah,",
+   "s": 4.786,
+   "e": 7.179
   },
   {
-   "text": "memikul cangkul di bahunya,",
-   "s": 7.267,
-   "e": 8.82
+   "text": "menyusuri jalan tanah yang sepi menuju jembatan bambu di atas parit yang kering.",
+   "s": 7.179,
+   "e": 11.907
   },
   {
-   "text": "menyusuri jalan tanah yang sepi menuju jembatan bambu di atas parit.",
-   "s": 8.82,
-   "e": 12.649
+   "text": "Dini hari mendung,",
+   "s": 12.489,
+   "e": 13.416
   },
   {
-   "text": "Bulan purnama menggantung rendah,",
-   "s": 13.4,
-   "e": 15.076
-  },
-  {
-   "text": "cahayanya jatuh di atas papan-papan bambu yang sudah lapuk.",
-   "s": 15.35,
-   "e": 18.593
+   "text": "gerimis tipis turun di atas papan-papan bambu yang sudah lapuk.",
+   "s": 13.836,
+   "e": 17.23
   },
   {
    "text": "Di tengah jembatan,",
-   "s": 19.256,
-   "e": 20.297
+   "s": 17.919,
+   "e": 18.847
   },
   {
    "text": "ada yang duduk.",
-   "s": 20.297,
-   "e": 21.131
+   "s": 19.102,
+   "e": 19.691
   },
   {
    "text": "Seorang perempuan bergaun putih,",
-   "s": 21.617,
-   "e": 23.45
+   "s": 20.353,
+   "e": 22.034
   },
   {
    "text": "kakinya menggantung di atas parit,",
-   "s": 23.794,
-   "e": 25.632
+   "s": 22.527,
+   "e": 24.165
   },
   {
    "text": "rambutnya yang panjang terurai sampai menyentuh papan.",
-   "s": 25.96,
-   "e": 29.037
+   "s": 24.654,
+   "e": 27.481
   },
   {
    "text": "Ia menyisir rambutnya,",
-   "s": 29.597,
-   "e": 31.015
+   "s": 27.953,
+   "e": 29.122
   },
   {
    "text": "perlahan sekali.",
-   "s": 31.015,
-   "e": 32.063
+   "s": 29.381,
+   "e": 30.365
   },
   {
    "text": "Srek...",
-   "s": 32.558,
-   "e": 33.14
+   "s": 30.87,
+   "e": 31.347
   },
   {
    "text": "Srek...",
-   "s": 33.469,
-   "e": 34.075
+   "s": 31.631,
+   "e": 32.114
   },
   {
    "text": "Srek...",
-   "s": 34.075,
-   "e": 34.68
+   "s": 32.114,
+   "e": 32.597
   },
   {
    "text": "Lalu ia tertawa pelan,",
-   "s": 35.288,
-   "e": 36.611
+   "s": 33.113,
+   "e": 34.537
   },
   {
    "text": "tanpa menoleh.",
-   "s": 36.611,
-   "e": 37.474
+   "s": 34.537,
+   "e": 35.466
   },
   {
-   "text": "Sari berhenti.",
-   "s": 38.109,
-   "e": 38.87
+   "text": "Jaka berhenti.",
+   "s": 36.068,
+   "e": 36.798
   },
   {
    "text": "Jantungnya berdegup kencang.",
-   "s": 39.344,
-   "e": 40.722
+   "s": 37.248,
+   "e": 38.621
   },
   {
    "text": "Ia mengenali tawa itu.",
-   "s": 41.177,
-   "e": 42.503
+   "s": 39.215,
+   "e": 40.525
   },
   {
    "text": "Tawa yang dulu sering ia dengar dari rumah sebelah,",
-   "s": 42.988,
-   "e": 45.506
+   "s": 41.021,
+   "e": 43.779
   },
   {
    "text": "sebelum rumah itu kosong.",
-   "s": 45.844,
-   "e": 47.103
+   "s": 43.779,
+   "e": 45.159
   },
   {
-   "text": "Sari menahan napas.",
-   "s": 47.691,
-   "e": 48.904
+   "text": "Jaka menahan napas.",
+   "s": 45.875,
+   "e": 46.997
   },
   {
    "text": "Perempuan itu menoleh...",
-   "s": 49.331,
-   "e": 50.32
+   "s": 47.562,
+   "e": 48.566
   },
   {
    "text": "Di bawah rambutnya yang panjang,",
-   "s": 50.863,
-   "e": 52.338
+   "s": 49.175,
+   "e": 50.737
   },
   {
-   "text": "dua mata besar menatap Sari.",
-   "s": 52.673,
-   "e": 54.579
+   "text": "dua mata besar menatap Jaka.",
+   "s": 51.074,
+   "e": 52.982
   },
   {
    "text": "Diam...",
-   "s": 54.981,
-   "e": 55.537
+   "s": 53.316,
+   "e": 53.904
   },
   {
    "text": "Menunggu...",
-   "s": 55.537,
-   "e": 56.371
+   "s": 54.171,
+   "e": 54.831
   },
   {
    "text": "Lalu perempuan itu mengangkat satu lengannya,",
-   "s": 56.702,
-   "e": 59.426
+   "s": 55.376,
+   "e": 57.556
   },
   {
    "text": "pelan sekali,",
-   "s": 59.426,
-   "e": 60.255
+   "s": 57.816,
+   "e": 58.589
   },
   {
    "text": "menunjuk ke arah bawah jembatan.",
-   "s": 60.62,
-   "e": 62.35
+   "s": 58.972,
+   "e": 60.845
   },
   {
-   "text": "Sari memberanikan diri menunduk.",
-   "s": 62.923,
-   "e": 64.55
+   "text": "Jaka memberanikan diri menunduk.",
+   "s": 61.474,
+   "e": 63.275
   },
   {
    "text": "Di bawah sana,",
-   "s": 65.005,
-   "e": 65.763
+   "s": 63.754,
+   "e": 64.642
   },
   {
    "text": "mengapung di atas air,",
-   "s": 66.075,
-   "e": 67.376
+   "s": 64.642,
+   "e": 66.003
   },
   {
    "text": "ada sandal jepitnya yang hilang seminggu lalu.",
-   "s": 67.746,
-   "e": 70.068
+   "s": 66.41,
+   "e": 68.857
   },
   {
    "text": "Tapi parit itu kering.",
-   "s": 70.586,
-   "e": 71.796
+   "s": 69.434,
+   "e": 70.784
   },
   {
    "text": "Tidak ada air sama sekali.",
-   "s": 72.15,
-   "e": 73.506
+   "s": 71.214,
+   "e": 72.584
   },
   {
    "text": "Sandal itu mengapung di atas tanah yang retak.",
-   "s": 73.99,
-   "e": 76.594
+   "s": 73.084,
+   "e": 75.799
   },
   {
-   "text": "Sari ingin lari.",
-   "s": 77.088,
-   "e": 78.05
+   "text": "Jaka ingin lari.",
+   "s": 76.359,
+   "e": 77.288
   },
   {
    "text": "Tapi kakinya tidak mau bergerak.",
-   "s": 78.05,
-   "e": 79.919
+   "s": 77.705,
+   "e": 79.443
   },
   {
    "text": "Perempuan itu tersenyum,",
-   "s": 80.474,
-   "e": 81.701
+   "s": 80.055,
+   "e": 81.512
   },
   {
    "text": "lalu menghilang perlahan,",
-   "s": 82.021,
-   "e": 83.383
+   "s": 81.512,
+   "e": 83.027
   },
   {
-   "text": "seperti asap yang tertiup angin malam.",
-   "s": 83.676,
+   "text": "seperti asap yang tertiup angin dini hari.",
+   "s": 83.385,
    "e": 85.868
   },
   {
    "text": "Pagi harinya,",
-   "s": 86.461,
-   "e": 87.169
+   "s": 86.505,
+   "e": 87.228
   },
   {
-   "text": "sandal itu ada di depan pintu rumah Sari.",
-   "s": 87.459,
-   "e": 89.655
+   "text": "sandal itu ada di depan pintu rumah Jaka.",
+   "s": 87.537,
+   "e": 89.749
   },
   {
    "text": "Berpasangan...",
-   "s": 90.047,
-   "e": 90.804
+   "s": 90.203,
+   "e": 90.933
   },
   {
    "text": "Dengan sandal yang tidak ia kenal.",
-   "s": 91.076,
-   "e": 92.744
+   "s": 90.933,
+   "e": 92.638
   },
   {
    "text": "Dan di sampingnya,",
-   "s": 93.195,
-   "e": 94.049
+   "s": 93.11,
+   "e": 94.119
   },
   {
    "text": "ada jejak kaki basah yang mengarah ke jembatan.",
-   "s": 94.405,
-   "e": 97.514
+   "s": 94.47,
+   "e": 97.503
   }
  ]
 }

@@ -58,13 +58,15 @@ export const GHOST: Outfit = { jacket: "#5a6a7a", pants: "#3a4450", boots: "#2a3
 export const GHOST2: Outfit = { ...GHOST, jacket: "#6a5a6a", hair: "#cfd8e8" };
 /** Kuntilanak cast (ricksclips variant): white dress, long black hair, pale skin, big eyes. */
 export const KUNTILANAK: Outfit = { jacket: "#f5f2ea", pants: "#f5f2ea", boots: "#f5f2ea", hat: "hair", hair: "#0d0d12", belt: null, buttons: undefined, rifle: false, skin: "#f7ead9", dress: "#f5f2ea" };
-/** Sari — petani perempuan (Stok 50 Ep 13 "Kuntilanak Jembatan Bambu"): perempuan
- *  ~30 tahun, kebaya bata + celana gelap + rambut hitam diikat (hat "hair"),
- *  kulit sawo matang. TANPA dress (celana panjang — kakinya harus menganimasi
- *  saat berjalan pulang di F2; gaun panjang akan menyembunyikan langkah).
- *  Dibedakan dari Udin (oranye terang #c96a1e) lewat kebaya bata yang lebih gelap
- *  + rambut perempuan + tanpa topi. Wajah dari bodyFront bigEyes (C15). */
-export const SARI: Outfit = { jacket: "#a8442e", pants: "#3a2e28", boots: "#4a2a1e", hat: "hair", hair: "#241812", belt: null, buttons: "#e8c45a", rifle: false, skin: "#d9a06a" };
+/** TOKOH UTAMA manusia — KOREKSI BESAR Ajayy 2026-12-18 12:55-12:56 WIB:
+ *  karakter utama yang di-lock = MANUSIA berseragam merah + topi coklat/merah
+ *  (rig manusia yang selama ini muncul terus; nilai outfit sama persis rig
+ *  merah Ep9 RUDI), konsisten semua episode, TIDAK divariasikan anti-template.
+ *  Hantu = pemeran tambahan berganti tiap episode, tidak di-lock nama.
+ *  Nama tokoh utama BELUM diputuskan Ajayy — jangan kunci nama baru; nama JAKA dikunci Ajayy 2026-12-18 12:56 WIB
+ *  (character-sheet-JAKA-LOCKED.md); VO Ep13 direkam ulang menyebut Jaka.
+ *  Desain sanggul/kebaya ungu/bakul BATAL. Wajah bodyFront bigEyes (C15). */
+export const JAKA: Outfit = { jacket: "#a83a2e", pants: "#2e3242", boots: "#3a2a1e", hat: "cap", cap: "#7a241c", belt: "#e8c832", buttons: "#e8c45a", rifle: false, skin: "#e8c39a" };
 /** Pak Darman, the night-watch villager: blue shirt, dark trousers, cap, belt. */
 export const PAKDARMAN: Outfit = { jacket: "#3f6fb5", pants: "#3b3f52", boots: "#4a3426", hat: "cap", cap: "#2f5f6a", belt: "#d9c27a", buttons: "#e8c45a", rifle: false, skin: "#e8c39a" };
 /** Joko — hansip muda pos ronda: navy gelap + topi hansip, dibedakan dari Pak Darman (biru terang) */
