@@ -51,75 +51,79 @@ const camAt = (f: number) => {
   return { cx: lerp(x0, x1, t), cy: lerp(y0, y1, t), z: lerp(z0, z1, t) };
 };
 
-/* ---------- JAKA — PERSIS screenshot Ajayy 2026-12-18 21:06 WIB ----------
-   Kepala oval lebar, topi dome datar coklat-merah TANPA brim/knob, pita hitam
-   di dahi, dua mata bulat besar BERDEKATAN nempel di tengah, pupil hitam oval
-   tanpa catchlight, TANPA hidung/telinga/pipi/alis terpisah, mulut O merah gelap
-   kecil di tengah. Badan bean merah, tali silang kuning pucat tipis, kancing
-   emas kecil, lengan stik tipis marun, kaki stik navy tipis, outline sticker
-   putih tebal + garis tinta hitam di dalam. */
+/* ---------- JAKA — PERSIS close-up referensi Ajayy (jakafix2, 2026-12-18) ----------
+   Kepala BULAT BESAR hampir selebar badan (rx136 ry140, tinggi kepala ≈ torso),
+   topi dome merah-coklat mengikuti lengkung kepala, garis hitam dahi lurus tegas,
+   dua mata putih bulat BESAR nempel berdekatan di tengah (r47 di ±46), pupil
+   hitam bulat di tengah mata, TANPA hidung/telinga/pipi/alis, mulut O merah
+   gelap BESAR oval vertikal (rx29 ry39) rapat tepat di bawah mata.
+   Badan bean membulat sempit (lebih sempit dari kepala, dasar membulat),
+   tali silang kuning pucat, kancing emas kecil, lengan stik marun SANGAT tipis
+   (stroke 17) menempel sisi badan, kaki stik navy tipis (stroke 19),
+   outline sticker putih tebal + garis tinta hitam di dalam. */
 type JakaProps = { x: number; y: number; s?: number; f: number; armL?: number; armR?: number;
   sit?: boolean; hideArmR?: boolean; mouth?: "o" | "smile" | "think" | "wow"; lookX?: number; lookY?: number; tilt?: number };
 const Jaka: React.FC<JakaProps> = ({ x, y, s = 1, f, armL = 18, armR = -18, sit = false, hideArmR = false, mouth = "smile", lookX = 0, lookY = 0, tilt = 0 }) => {
   const bob = Math.sin(f / 9) * 4, bl = blink(f);
   const W = { stroke: "#ffffff", strokeWidth: 20, paintOrder: "stroke" as const, strokeLinejoin: "round" as const };
   const arm = (side: 1 | -1, ang: number) => (
-    <g transform={`translate(${side * 108} -372) rotate(${ang})`}>
-      <path d={`M0 0 Q${side * 26} 92 ${side * 12} 188`} fill="none" stroke="#ffffff" strokeWidth={52} strokeLinecap="round" />
-      <path d={`M0 0 Q${side * 26} 92 ${side * 12} 188`} fill="none" stroke="#5e1f1a" strokeWidth={30} strokeLinecap="round" />
-      <circle cx={side * 12} cy={196} r={17} fill="#f3d9b8" stroke="#1d1d22" strokeWidth={6} />
+    <g transform={`translate(${side * 94} -366) rotate(${ang})`}>
+      <path d={`M0 0 Q${side * 16} 92 ${side * 9} 186`} fill="none" stroke="#ffffff" strokeWidth={39} strokeLinecap="round" />
+      <path d={`M0 0 Q${side * 16} 92 ${side * 9} 186`} fill="none" stroke="#5e1f1a" strokeWidth={17} strokeLinecap="round" />
+      <circle cx={side * 9} cy={194} r={13} fill="#f3d9b8" stroke="#1d1d22" strokeWidth={5} />
     </g>
   );
   const leg = (side: 1 | -1) => sit ? (
     <g>
-      <path d={`M${side * 52} -188 L${side * 114} -104 L${side * 114} -20`} fill="none" stroke="#ffffff" strokeWidth={54} strokeLinecap="round" strokeLinejoin="round" />
-      <path d={`M${side * 52} -188 L${side * 114} -104 L${side * 114} -20`} fill="none" stroke="#23283d" strokeWidth={32} strokeLinecap="round" strokeLinejoin="round" />
-      <path d={`M${side * 114} -14 h${side * 44}`} stroke="#ffffff" strokeWidth={34} strokeLinecap="round" />
-      <path d={`M${side * 114} -14 h${side * 40}`} stroke="#23283d" strokeWidth={16} strokeLinecap="round" />
+      <path d={`M${side * 46} -176 L${side * 104} -100 L${side * 104} -20`} fill="none" stroke="#ffffff" strokeWidth={41} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={`M${side * 46} -176 L${side * 104} -100 L${side * 104} -20`} fill="none" stroke="#23283d" strokeWidth={19} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={`M${side * 104} -14 h${side * 42}`} stroke="#ffffff" strokeWidth={32} strokeLinecap="round" />
+      <path d={`M${side * 104} -14 h${side * 38}`} stroke="#23283d" strokeWidth={14} strokeLinecap="round" />
     </g>
   ) : (
     <g>
-      <path d={`M${side * 48} -190 L${side * 58} -22`} fill="none" stroke="#ffffff" strokeWidth={54} strokeLinecap="round" />
-      <path d={`M${side * 48} -190 L${side * 58} -22`} fill="none" stroke="#23283d" strokeWidth={32} strokeLinecap="round" />
-      <path d={`M${side * 58} -14 h${side * 42}`} stroke="#ffffff" strokeWidth={34} strokeLinecap="round" />
-      <path d={`M${side * 58} -14 h${side * 38}`} stroke="#23283d" strokeWidth={16} strokeLinecap="round" />
+      <path d={`M${side * 42} -178 L${side * 52} -22`} fill="none" stroke="#ffffff" strokeWidth={41} strokeLinecap="round" />
+      <path d={`M${side * 42} -178 L${side * 52} -22`} fill="none" stroke="#23283d" strokeWidth={19} strokeLinecap="round" />
+      <path d={`M${side * 52} -14 h${side * 40}`} stroke="#ffffff" strokeWidth={32} strokeLinecap="round" />
+      <path d={`M${side * 52} -14 h${side * 36}`} stroke="#23283d" strokeWidth={14} strokeLinecap="round" />
     </g>
   );
+  const bean = "M-86 -386 Q0 -410 86 -386 Q106 -282 82 -188 Q0 -140 -82 -188 Q-106 -282 -86 -386Z";
   return (
     <g transform={`translate(${x} ${y + bob}) scale(${s})`}>
-      <ellipse cx={-40} cy={18} rx={210} ry={32} fill={SHADOW} opacity={0.3} />
+      <ellipse cx={-36} cy={18} rx={190} ry={30} fill={SHADOW} opacity={0.3} />
       {leg(-1)}{leg(1)}
       {arm(-1, armL)}{!hideArmR && arm(1, armR)}
-      {/* badan bean merah */}
-      <path d="M-118 -392 Q0 -424 118 -392 Q136 -268 104 -196 Q0 -164 -104 -196 Q-136 -268 -118 -392Z" fill="#b33124" {...W} />
-      <path d="M-118 -392 Q0 -424 118 -392 Q136 -268 104 -196 Q0 -164 -104 -196 Q-136 -268 -118 -392Z" fill="none" stroke="#1d1d22" strokeWidth={7} />
-      {/* tali silang kuning pucat tipis + kancing emas kecil */}
-      <path d="M-92 -398 L92 -208" stroke="#e8d27a" strokeWidth={20} strokeLinecap="round" />
-      <path d="M92 -398 L-92 -208" stroke="#e8d27a" strokeWidth={20} strokeLinecap="round" />
-      <circle cx={0} cy={-368} r={8} fill="#e8c45a" />
-      <circle cx={0} cy={-238} r={8} fill="#e8c45a" />
-      <circle cx={0} cy={-303} r={13} fill="#ffffff" stroke="#1d1d22" strokeWidth={5} />
-      {/* kepala oval lebar + wajah persis screenshot */}
-      <g transform={`translate(0 -502) rotate(${tilt})`}>
-        <ellipse cx={0} cy={0} rx={146} ry={124} fill="#f3d9b8" {...W} />
-        <ellipse cx={0} cy={0} rx={146} ry={124} fill="none" stroke="#1d1d22" strokeWidth={7} />
-        {/* topi dome datar coklat-merah, tanpa brim, tanpa knob */}
-        <path d="M-144 -26 Q-132 -118 0 -124 Q132 -118 144 -26 Q72 -50 0 -48 Q-72 -50 -144 -26Z" fill="#8a2f1d" />
-        <path d="M-144 -26 Q-132 -118 0 -124 Q132 -118 144 -26" fill="none" stroke="#1d1d22" strokeWidth={7} />
-        {/* pita hitam dahi di bawah topi */}
-        <path d="M-142 -28 Q0 -54 142 -28 L138 -8 Q0 -32 -138 -8Z" fill="#1d1d22" />
-        {/* dua mata bulat besar berdekatan, nempel di tengah */}
-        {[-42, 42].map((ex) => (
-          <g key={ex} transform={`translate(${ex} 26) scale(1 ${bl})`}>
-            <circle cx={0} cy={0} r={43} fill="#ffffff" stroke="#1d1d22" strokeWidth={7} />
-            <ellipse cx={lookX * 0.7} cy={10 + lookY * 0.5} rx={17} ry={14} fill="#1d1d22" />
+      {/* badan bean membulat sempit, dasar membulat */}
+      <path d={bean} fill="#b33124" {...W} />
+      <path d={bean} fill="none" stroke="#1d1d22" strokeWidth={7} />
+      {/* tali silang kuning pucat + kancing emas kecil */}
+      <path d="M-72 -392 L72 -206" stroke="#e8d27a" strokeWidth={19} strokeLinecap="round" />
+      <path d="M72 -392 L-72 -206" stroke="#e8d27a" strokeWidth={19} strokeLinecap="round" />
+      <circle cx={0} cy={-352} r={8} fill="#e8c45a" />
+      <circle cx={0} cy={-228} r={8} fill="#e8c45a" />
+      <circle cx={0} cy={-290} r={13} fill="#ffffff" stroke="#1d1d22" strokeWidth={5} />
+      {/* kepala bulat besar + wajah persis close-up referensi */}
+      <g transform={`translate(0 -498) rotate(${tilt})`}>
+        <ellipse cx={0} cy={0} rx={136} ry={140} fill="#f3d9b8" {...W} />
+        <ellipse cx={0} cy={0} rx={136} ry={140} fill="none" stroke="#1d1d22" strokeWidth={7} />
+        {/* topi dome merah-coklat mengikuti lengkung kepala, tanpa brim/knob */}
+        <path d="M-133 -52 Q-128 -128 0 -139 Q128 -128 133 -52Z" fill="#8a2f1d" />
+        <path d="M-133 -52 Q-128 -128 0 -139 Q128 -128 133 -52" fill="none" stroke="#1d1d22" strokeWidth={7} />
+        {/* garis hitam dahi lurus tegas di bawah topi */}
+        <path d="M-133 -52 L133 -52 L131 -36 L-131 -36Z" fill="#1d1d22" />
+        {/* dua mata putih bulat besar nempel berdekatan di tengah */}
+        {[-46, 46].map((ex) => (
+          <g key={ex} transform={`translate(${ex} 20) scale(1 ${bl})`}>
+            <circle cx={0} cy={0} r={47} fill="#ffffff" stroke="#1d1d22" strokeWidth={7} />
+            <circle cx={lookX * 0.7} cy={lookY * 0.5} r={18} fill="#1d1d22" />
           </g>
         ))}
-        {/* mulut kecil di tengah, tanpa hidung */}
-        {mouth === "o" && <circle cx={0} cy={86} r={21} fill="#7a1f1f" stroke="#1d1d22" strokeWidth={6} />}
-        {mouth === "wow" && <ellipse cx={0} cy={84} rx={24} ry={20} fill="#7a1f1f" stroke="#1d1d22" strokeWidth={6} />}
-        {mouth === "smile" && <path d="M-30 78 Q0 102 30 78" fill="none" stroke="#1d1d22" strokeWidth={8} strokeLinecap="round" />}
-        {mouth === "think" && <path d="M-28 88 q9 -10 18 0 q9 10 18 0 q9 -10 18 0" fill="none" stroke="#1d1d22" strokeWidth={7} strokeLinecap="round" />}
+        {/* mulut O merah gelap besar oval vertikal rapat di bawah mata, tanpa hidung */}
+        {mouth === "o" && <ellipse cx={0} cy={90} rx={29} ry={39} fill="#7a1f1f" stroke="#1d1d22" strokeWidth={6} />}
+        {mouth === "wow" && <ellipse cx={0} cy={90} rx={33} ry={41} fill="#7a1f1f" stroke="#1d1d22" strokeWidth={6} />}
+        {mouth === "smile" && <path d="M-32 84 Q0 112 32 84" fill="none" stroke="#1d1d22" strokeWidth={8} strokeLinecap="round" />}
+        {mouth === "think" && <path d="M-30 94 q10 -11 20 0 q10 11 20 0 q10 -11 20 0" fill="none" stroke="#1d1d22" strokeWidth={7} strokeLinecap="round" />}
       </g>
     </g>
   );
