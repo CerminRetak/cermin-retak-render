@@ -51,62 +51,75 @@ const camAt = (f: number) => {
   return { cx: lerp(x0, x1, t), cy: lerp(y0, y1, t), z: lerp(z0, z1, t) };
 };
 
-/* ---------- JAKA (origin tengah telapak kaki, tinggi ~640) ---------- */
+/* ---------- JAKA — PERSIS screenshot Ajayy 2026-12-18 21:06 WIB ----------
+   Kepala oval lebar, topi dome datar coklat-merah TANPA brim/knob, pita hitam
+   di dahi, dua mata bulat besar BERDEKATAN nempel di tengah, pupil hitam oval
+   tanpa catchlight, TANPA hidung/telinga/pipi/alis terpisah, mulut O merah gelap
+   kecil di tengah. Badan bean merah, tali silang kuning pucat tipis, kancing
+   emas kecil, lengan stik tipis marun, kaki stik navy tipis, outline sticker
+   putih tebal + garis tinta hitam di dalam. */
 type JakaProps = { x: number; y: number; s?: number; f: number; armL?: number; armR?: number;
   sit?: boolean; hideArmR?: boolean; mouth?: "o" | "smile" | "think" | "wow"; lookX?: number; lookY?: number; tilt?: number };
 const Jaka: React.FC<JakaProps> = ({ x, y, s = 1, f, armL = 18, armR = -18, sit = false, hideArmR = false, mouth = "smile", lookX = 0, lookY = 0, tilt = 0 }) => {
   const bob = Math.sin(f / 9) * 4, bl = blink(f);
+  const W = { stroke: "#ffffff", strokeWidth: 20, paintOrder: "stroke" as const, strokeLinejoin: "round" as const };
   const arm = (side: 1 | -1, ang: number) => (
-    <g transform={`translate(${side * 92} -372) rotate(${ang})`}>
-      <rect x={-26} y={-10} width={52} height={150} rx={26} fill="#a83a2e" {...ol} />
-      <path d="M24 6 L24 128" stroke="#ffb37a" strokeWidth={9} strokeLinecap="round" opacity={0.85} />
-      <circle cx={0} cy={152} r={30} fill="#f2b183" {...ol} />
+    <g transform={`translate(${side * 108} -372) rotate(${ang})`}>
+      <path d={`M0 0 Q${side * 26} 92 ${side * 12} 188`} fill="none" stroke="#ffffff" strokeWidth={52} strokeLinecap="round" />
+      <path d={`M0 0 Q${side * 26} 92 ${side * 12} 188`} fill="none" stroke="#5e1f1a" strokeWidth={30} strokeLinecap="round" />
+      <circle cx={side * 12} cy={196} r={17} fill="#f3d9b8" stroke="#1d1d22" strokeWidth={6} />
+    </g>
+  );
+  const leg = (side: 1 | -1) => sit ? (
+    <g>
+      <path d={`M${side * 52} -188 L${side * 114} -104 L${side * 114} -20`} fill="none" stroke="#ffffff" strokeWidth={54} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={`M${side * 52} -188 L${side * 114} -104 L${side * 114} -20`} fill="none" stroke="#23283d" strokeWidth={32} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={`M${side * 114} -14 h${side * 44}`} stroke="#ffffff" strokeWidth={34} strokeLinecap="round" />
+      <path d={`M${side * 114} -14 h${side * 40}`} stroke="#23283d" strokeWidth={16} strokeLinecap="round" />
+    </g>
+  ) : (
+    <g>
+      <path d={`M${side * 48} -190 L${side * 58} -22`} fill="none" stroke="#ffffff" strokeWidth={54} strokeLinecap="round" />
+      <path d={`M${side * 48} -190 L${side * 58} -22`} fill="none" stroke="#23283d" strokeWidth={32} strokeLinecap="round" />
+      <path d={`M${side * 58} -14 h${side * 42}`} stroke="#ffffff" strokeWidth={34} strokeLinecap="round" />
+      <path d={`M${side * 58} -14 h${side * 38}`} stroke="#23283d" strokeWidth={16} strokeLinecap="round" />
     </g>
   );
   return (
     <g transform={`translate(${x} ${y + bob}) scale(${s})`}>
-      <ellipse cx={-70} cy={16} rx={215} ry={34} fill={SHADOW} opacity={0.3} />
-      {sit ? (<>
-        <path d="M-58 -190 L-118 -96 L-118 -18" fill="none" stroke="#2e4a7a" strokeWidth={56} strokeLinecap="round" />
-        <path d="M58 -190 L118 -96 L118 -18" fill="none" stroke="#2e4a7a" strokeWidth={56} strokeLinecap="round" />
-        <ellipse cx={-118} cy={-8} rx={46} ry={20} fill="#5b3a29" {...ol} />
-        <ellipse cx={118} cy={-8} rx={46} ry={20} fill="#5b3a29" {...ol} />
-      </>) : (<>
-        <rect x={-78} y={-205} width={58} height={185} rx={24} fill="#2e4a7a" {...ol} />
-        <rect x={20} y={-205} width={58} height={185} rx={24} fill="#2e4a7a" {...ol} />
-        <ellipse cx={-52} cy={-6} rx={48} ry={20} fill="#5b3a29" {...ol} />
-        <ellipse cx={54} cy={-6} rx={48} ry={20} fill="#5b3a29" {...ol} />
-      </>)}
+      <ellipse cx={-40} cy={18} rx={210} ry={32} fill={SHADOW} opacity={0.3} />
+      {leg(-1)}{leg(1)}
       {arm(-1, armL)}{!hideArmR && arm(1, armR)}
-      <path d="M-105 -400 Q0 -438 105 -400 L92 -185 Q0 -160 -92 -185 Z" fill="#a83a2e" {...ol} />
-      <path d="M92 -392 L82 -200" stroke="#ffb37a" strokeWidth={13} strokeLinecap="round" opacity={0.8} />
-      <path d="M-88 -398 L86 -205" stroke="#e8c832" strokeWidth={30} strokeLinecap="round" />
-      <path d="M88 -398 L-86 -205" stroke="#e8c832" strokeWidth={30} strokeLinecap="round" />
-      <circle cx={0} cy={-302} r={17} fill="#fff3d6" stroke={INK} strokeWidth={5} />
-      <g transform={`translate(0 -512) rotate(${tilt})`}>
-        <circle cx={-112} cy={8} r={26} fill="#f2b183" {...ol} />
-        <circle cx={112} cy={8} r={26} fill="#f2b183" {...ol} />
-        <circle cx={0} cy={0} r={118} fill="#f6c08d" {...ol} />
-        <path d="M84 -82 A118 118 0 0 1 104 52" fill="none" stroke="#ffc98f" strokeWidth={15} strokeLinecap="round" opacity={0.9} />
-        <ellipse cx={-72} cy={48} rx={24} ry={14} fill="#f49b7a" opacity={0.75} />
-        <ellipse cx={72} cy={48} rx={24} ry={14} fill="#f49b7a" opacity={0.75} />
-        {[-46, 46].map((ex) => (
-          <g key={ex} transform={`translate(${ex} -12) scale(1 ${bl})`}>
-            <ellipse cx={0} cy={0} rx={34} ry={42} fill="#ffffff" stroke={INK} strokeWidth={6} />
-            <circle cx={lookX} cy={lookY} r={17} fill={INK} />
-            <circle cx={lookX + 6} cy={lookY - 7} r={6} fill="#ffffff" />
+      {/* badan bean merah */}
+      <path d="M-118 -392 Q0 -424 118 -392 Q136 -268 104 -196 Q0 -164 -104 -196 Q-136 -268 -118 -392Z" fill="#b33124" {...W} />
+      <path d="M-118 -392 Q0 -424 118 -392 Q136 -268 104 -196 Q0 -164 -104 -196 Q-136 -268 -118 -392Z" fill="none" stroke="#1d1d22" strokeWidth={7} />
+      {/* tali silang kuning pucat tipis + kancing emas kecil */}
+      <path d="M-92 -398 L92 -208" stroke="#e8d27a" strokeWidth={20} strokeLinecap="round" />
+      <path d="M92 -398 L-92 -208" stroke="#e8d27a" strokeWidth={20} strokeLinecap="round" />
+      <circle cx={0} cy={-368} r={8} fill="#e8c45a" />
+      <circle cx={0} cy={-238} r={8} fill="#e8c45a" />
+      <circle cx={0} cy={-303} r={13} fill="#ffffff" stroke="#1d1d22" strokeWidth={5} />
+      {/* kepala oval lebar + wajah persis screenshot */}
+      <g transform={`translate(0 -502) rotate(${tilt})`}>
+        <ellipse cx={0} cy={0} rx={146} ry={124} fill="#f3d9b8" {...W} />
+        <ellipse cx={0} cy={0} rx={146} ry={124} fill="none" stroke="#1d1d22" strokeWidth={7} />
+        {/* topi dome datar coklat-merah, tanpa brim, tanpa knob */}
+        <path d="M-144 -26 Q-132 -118 0 -124 Q132 -118 144 -26 Q72 -50 0 -48 Q-72 -50 -144 -26Z" fill="#8a2f1d" />
+        <path d="M-144 -26 Q-132 -118 0 -124 Q132 -118 144 -26" fill="none" stroke="#1d1d22" strokeWidth={7} />
+        {/* pita hitam dahi di bawah topi */}
+        <path d="M-142 -28 Q0 -54 142 -28 L138 -8 Q0 -32 -138 -8Z" fill="#1d1d22" />
+        {/* dua mata bulat besar berdekatan, nempel di tengah */}
+        {[-42, 42].map((ex) => (
+          <g key={ex} transform={`translate(${ex} 26) scale(1 ${bl})`}>
+            <circle cx={0} cy={0} r={43} fill="#ffffff" stroke="#1d1d22" strokeWidth={7} />
+            <ellipse cx={lookX * 0.7} cy={10 + lookY * 0.5} rx={17} ry={14} fill="#1d1d22" />
           </g>
         ))}
-        <path d="M-78 -60 Q-46 -76 -16 -62" fill="none" stroke={INK} strokeWidth={9} strokeLinecap="round" />
-        <path d="M16 -62 Q46 -76 78 -60" fill="none" stroke={INK} strokeWidth={9} strokeLinecap="round" />
-        <path d="M0 18 Q10 34 0 44" fill="none" stroke="#c97b4a" strokeWidth={7} strokeLinecap="round" />
-        {mouth === "o" && <ellipse cx={0} cy={76} rx={20} ry={26} fill="#7a2e22" stroke={INK} strokeWidth={5} />}
-        {mouth === "wow" && <path d="M-34 62 Q0 108 34 62 Q0 78 -34 62Z" fill="#7a2e22" stroke={INK} strokeWidth={5} />}
-        {mouth === "smile" && <path d="M-38 60 Q0 96 38 60" fill="none" stroke={INK} strokeWidth={9} strokeLinecap="round" />}
-        {mouth === "think" && <path d="M-26 78 Q4 66 30 78" fill="none" stroke={INK} strokeWidth={9} strokeLinecap="round" />}
-        <path d="M-122 -78 Q-108 -162 0 -166 Q108 -162 122 -78 Q0 -112 -122 -78Z" fill="#7a241c" {...ol} />
-        <ellipse cx={0} cy={-76} rx={152} ry={24} fill="#93301f" {...ol} />
-        <circle cx={0} cy={-166} r={16} fill="#e8c832" {...ol} />
+        {/* mulut kecil di tengah, tanpa hidung */}
+        {mouth === "o" && <circle cx={0} cy={86} r={21} fill="#7a1f1f" stroke="#1d1d22" strokeWidth={6} />}
+        {mouth === "wow" && <ellipse cx={0} cy={84} rx={24} ry={20} fill="#7a1f1f" stroke="#1d1d22" strokeWidth={6} />}
+        {mouth === "smile" && <path d="M-30 78 Q0 102 30 78" fill="none" stroke="#1d1d22" strokeWidth={8} strokeLinecap="round" />}
+        {mouth === "think" && <path d="M-28 88 q9 -10 18 0 q9 10 18 0 q9 -10 18 0" fill="none" stroke="#1d1d22" strokeWidth={7} strokeLinecap="round" />}
       </g>
     </g>
   );
