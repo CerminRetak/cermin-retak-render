@@ -160,24 +160,24 @@ export const GRADE_DAY2: GradeParams = {
   tintS: [0.01, 0.002], tintM: [0, 0], tintH: [0.006, 0],
   vig: [0.12, 0.45],
 };
-export const GRADE_GOLDEN2: GradeParams = {
-  ky: [0, 0.09, 0.245, 0.54, 0.8, 0.93, 1],
-  sat: [1.0, 1.12, 1.15],
-  tintS: [0.02, 0.002], tintM: [0, 0], tintH: [-0.012, 0.006],
-  vig: [0.2, 0.4],
+export const GRADE_GOLDEN2: GradeParams = { // v3 MEWAH: amber kaya, kontras sinematik, vignette dalam
+  ky: [0, 0.075, 0.225, 0.535, 0.815, 0.945, 1],
+  sat: [1.04, 1.22, 1.24],
+  tintS: [0.014, 0.006], tintM: [0, 0.004], tintH: [-0.016, 0.01],
+  vig: [0.3, 0.36],
 };
 /** Night (Dutchman): gentle S-curve, shadows lifted a touch so the sea keeps detail, cool blue shadow tint.
  *  INTENSE NIGHT (Ajayy 2026-12-10 00:46): darks pressed harder, highlights lifted — higher
  *  contrast (bright moon vs deep shadow); colder shadow tint; stronger vignette so the
  *  frame edges close in. The golden morning grade is untouched (warm contrast to the night). */
-export const GRADE_NIGHT: GradeParams = {
-  ky: [0, 0.085, 0.26, 0.56, 0.82, 0.95, 1],
-  sat: [1.0, 1.1, 1.0],
+export const GRADE_NIGHT: GradeParams = { // v3 MEWAH: malam amber kontras, highlight hangat
+  ky: [0, 0.07, 0.235, 0.545, 0.83, 0.955, 1],
+  sat: [1.03, 1.2, 1.18],
   // SHADOW-TINT FIX (Ajayy 2026-12-10 02:02): the old shadow tint (Cb 0.045) added +0.084
   // blue (sRGB) to every shadow, on top of the too-blue shade lift — together they painted
   // the "blue ribbons". Now only +0.022: shadows stay dark and only mildly cool.
   tintS: [0.012, 0.002], tintM: [0.01, 0.002], tintH: [0, 0],
-  vig: [0.24, 0.38],
+  vig: [0.34, 0.34],
 };
 export const GRADES: Record<"day" | "golden" | "night", GradeParams> = { day: GRADE_DAY2, golden: GRADE_GOLDEN2, night: GRADE_NIGHT };
 /** One strength (0..1, the effect's `amount`) per preset, set against the NEW world (bridge_world, 2026-10-31): full-strength

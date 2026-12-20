@@ -20,10 +20,10 @@ import { bodyFront, JAKA, JAILANGKUNG, Expr } from "./toon";
 import { lam, V, boxGeo } from "./build";
 import { ctex, grassHD, cloudHD, rep, planksHD, roofHD } from "./paint";
 import { LIGHTS, LOOK } from "./lights";
-import { TONE, CHAR, untone } from "./shade";
+import { TONE, CHAR, untone, twoTone } from "./shade";
 import { NOINK } from "./ink";
 import { Pool, Actor, SU } from "./dcast";
-import { dust } from "./pbrkit";
+import { dust, lightCone } from "./pbrkit";
 import { FPS, lightForFlight, smooth, blinkForFlight, BlinkProfile } from "./story";
 
 type V3 = [number, number, number];
@@ -208,6 +208,215 @@ const plasterTex = () => ctex("plaster", 256, 256, (g, r) => {
   }
 });
 
+// ===== v3 MEWAH (Ajayy 2026-12-20: "bungkus pake 3d mewah" + "asset library nya") =====
+// Premium wrap from the EXISTING library only — NOT photoreal (Sepatu Koran v3 lesson):
+// rich procedural canvas materials (grain/knots/bevel highlight+shadow/AO per plank),
+// brass/steel phong for padlock+handles, amber glass with muntins, woven mat, stone,
+// shingles, cracked dry earth. All deterministic via ctex rng.
+const woodRichTex = (key: string, tones: string[], vertical = false, planks = 6) => ctex(key, 1024, 1024, (g, r) => {
+  const S = 1024, B = S / planks;
+  for (let i = 0; i < planks; i++) {
+    const o = i * B;
+    g.save();
+    if (vertical) { g.translate(o, 0); g.rotate(Math.PI / 2); g.translate(0, -S); }
+    else g.translate(0, o);
+    g.beginPath(); g.rect(0, 0, S, B); g.clip();
+    g.fillStyle = tones[i % tones.length]; g.fillRect(0, 0, S, B);
+    // long grain: many wavy lines, dark + light, varying alpha/width
+    for (let k = 0; k < 46; k++) {
+      const y = r() * B, light = r() < 0.3, w = 0.8 + r() * 2.6;
+      g.strokeStyle = light ? `rgba(255,226,180,${0.10 + r() * 0.16})` : `rgba(52,28,10,${0.12 + r() * 0.22})`;
+      g.lineWidth = w; g.beginPath();
+      for (let x = 0; x <= S; x += 64) { const yy = y + Math.sin(x * 0.008 + k * 2.1) * 3 + Math.sin(x * 0.03 + k) * 1.2; x === 0 ? g.moveTo(x, yy) : g.lineTo(x, yy); }
+      g.stroke();
+    }
+    // cathedral figure arcs
+    for (let k = 0; k < 3; k++) {
+      const cx = r() * S, cy = B * (0.3 + r() * 0.4);
+      for (let a = 1; a <= 4; a++) {
+        g.strokeStyle = `rgba(60,32,12,${0.16 - a * 0.03})`; g.lineWidth = 1.6;
+        g.beginPath(); g.ellipse(cx, cy, a * 26 + r() * 8, a * 7, 0, 0, 7); g.stroke();
+      }
+    }
+    // knot with rings + dark heart (most planks)
+    if (r() < 0.75) {
+      const kx = 90 + r() * (S - 180), ky = B * (0.28 + r() * 0.44);
+      for (let a = 4; a >= 1; a--) {
+        g.fillStyle = a % 2 ? "rgba(88,50,20,0.55)" : "rgba(140,92,46,0.55)";
+        g.beginPath(); g.ellipse(kx, ky, a * 7.5, a * 4.2, 0.2, 0, 7); g.fill();
+      }
+      g.fillStyle = "#2e1808"; g.beginPath(); g.ellipse(kx, ky, 5.5, 3.2, 0.2, 0, 7); g.fill();
+      g.fillStyle = "rgba(255,230,190,0.5)"; g.beginPath(); g.ellipse(kx - 3, ky - 3, 3, 1.6, 0.2, 0, 7); g.fill();
+    }
+    // wear blotches + fine speckle
+    for (let k = 0; k < 5; k++) {
+      const x = r() * S, y = r() * B, rad = 30 + r() * 90, dark = r() > 0.45;
+      const gr = g.createRadialGradient(x, y, 0, x, y, rad);
+      gr.addColorStop(0, dark ? "rgba(46,24,8,0.20)" : "rgba(255,232,195,0.16)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, rad, 0, 7); g.fill();
+    }
+    for (let k = 0; k < 260; k++) { g.fillStyle = r() > 0.5 ? "rgba(40,20,6,0.14)" : "rgba(255,238,205,0.12)"; g.fillRect(r() * S, r() * B, 1.6, 1.6); }
+    // BEVEL: bright lip top, AO shadow bottom — plank reads rounded/carved, not flat
+    g.fillStyle = "rgba(255,240,205,0.55)"; g.fillRect(0, 2, S, 3.5);
+    g.fillStyle = "rgba(255,240,205,0.20)"; g.fillRect(0, 6, S, 5);
+    const ao = g.createLinearGradient(0, B - 22, 0, B);
+    ao.addColorStop(0, "rgba(30,14,4,0)"); ao.addColorStop(1, "rgba(30,14,4,0.55)");
+    g.fillStyle = ao; g.fillRect(0, B - 22, S, 22);
+    // butt joint + nails
+    const jx = 120 + r() * (S - 240);
+    g.fillStyle = "rgba(26,12,4,0.85)"; g.fillRect(jx - 2.5, 0, 5, B);
+    g.fillStyle = "rgba(255,238,200,0.35)"; g.fillRect(jx + 3, 0, 2, B);
+    for (const nx of [jx - 20, jx + 20]) for (const fy of [0.3, 0.7]) {
+      g.fillStyle = "#1c1008"; g.beginPath(); g.arc(nx, B * fy, 4.2, 0, 7); g.fill();
+      g.fillStyle = "rgba(255,240,210,0.7)"; g.beginPath(); g.arc(nx - 1.4, B * fy - 1.4, 1.5, 0, 7); g.fill();
+    }
+    g.restore();
+  }
+  // seams between planks: dark core + soft rim
+  for (let i = 0; i <= planks; i++) {
+    const o = i * B;
+    g.fillStyle = "rgba(24,10,3,0.65)";
+    if (vertical) g.fillRect(o - 5, 0, 10, S); else g.fillRect(0, o - 5, S, 10);
+    g.fillStyle = "#140802";
+    if (vertical) g.fillRect(o - 2.5, 0, 5, S); else g.fillRect(0, o - 2.5, S, 5);
+  }
+});
+/** floor: rich planks + polished sheen streaks (fake reflection body) */
+const floorRichTex = () => ctex("floorRich", 1024, 1024, (g, r) => {
+  const tones = ["#9a6a3e", "#8f6136", "#a27144", "#96683c"];
+  const S = 1024, B = S / 5;
+  for (let i = 0; i < 5; i++) {
+    const y = i * B;
+    g.fillStyle = tones[i % 4]; g.fillRect(0, y, S, B);
+    for (let k = 0; k < 40; k++) {
+      const gy = y + r() * B, light = r() < 0.35;
+      g.strokeStyle = light ? `rgba(255,228,185,${0.10 + r() * 0.15})` : `rgba(48,26,10,${0.12 + r() * 0.2})`;
+      g.lineWidth = 0.8 + r() * 2.4; g.beginPath();
+      for (let x = 0; x <= S; x += 64) { const yy = gy + Math.sin(x * 0.009 + k * 1.7) * 3; x === 0 ? g.moveTo(x, yy) : g.lineTo(x, yy); }
+      g.stroke();
+    }
+    if (r() < 0.8) { const kx = 90 + r() * (S - 180), ky = y + B * (0.3 + r() * 0.4);
+      for (let a = 4; a >= 1; a--) { g.fillStyle = a % 2 ? "rgba(80,46,18,0.5)" : "rgba(132,86,42,0.5)"; g.beginPath(); g.ellipse(kx, ky, a * 7, a * 4, 0.15, 0, 7); g.fill(); }
+      g.fillStyle = "#2a1607"; g.beginPath(); g.ellipse(kx, ky, 5, 3, 0.15, 0, 7); g.fill(); }
+    // polished sheen: long soft light streaks along the board
+    for (let k = 0; k < 4; k++) {
+      const sy = y + B * (0.2 + r() * 0.6), sx = r() * S * 0.5, len = 260 + r() * 420;
+      const gr = g.createLinearGradient(sx, 0, sx + len, 0);
+      gr.addColorStop(0, "rgba(255,236,200,0)"); gr.addColorStop(0.5, `rgba(255,236,200,${0.10 + r() * 0.10})`); gr.addColorStop(1, "rgba(255,236,200,0)");
+      g.fillStyle = gr; g.fillRect(sx, sy - 5, len, 10);
+    }
+    g.fillStyle = "rgba(255,240,205,0.5)"; g.fillRect(0, y + 2, S, 3);
+    const ao = g.createLinearGradient(0, y + B - 20, 0, y + B);
+    ao.addColorStop(0, "rgba(28,13,4,0)"); ao.addColorStop(1, "rgba(28,13,4,0.5)");
+    g.fillStyle = ao; g.fillRect(0, y + B - 20, S, 20);
+  }
+  for (let i = 0; i <= 5; i++) { g.fillStyle = "#160a03"; g.fillRect(0, i * B - 3, S, 6); }
+});
+/** amber window glass: deep warm gradient, brighter heart, diagonal reflection, grime corners — NOT a cream slab */
+const glassTex = () => ctex("glassAmber", 512, 640, (g, r) => {
+  const gr = g.createRadialGradient(256, 300, 40, 256, 320, 460);
+  gr.addColorStop(0, "#ffd98f"); gr.addColorStop(0.45, "#e8a54e"); gr.addColorStop(0.8, "#9a5c22"); gr.addColorStop(1, "#5e3612");
+  g.fillStyle = gr; g.fillRect(0, 0, 512, 640);
+  // interior hint: dark shelf silhouettes behind glass
+  g.fillStyle = "rgba(58,30,10,0.35)"; g.fillRect(40, 400, 432, 14); g.fillRect(40, 200, 300, 12);
+  for (let i = 0; i < 6; i++) { const x = 70 + i * 68; g.fillStyle = "rgba(48,24,8,0.4)"; g.fillRect(x, 340 + (i % 3) * 8, 34, 62 - (i % 3) * 8); }
+  // diagonal reflection streaks
+  for (const [x, w, a] of [[60, 90, 0.20], [210, 34, 0.14]] as const) {
+    g.save(); g.translate(x, 0); g.rotate(0.5);
+    const lg = g.createLinearGradient(0, 0, w, 0);
+    lg.addColorStop(0, "rgba(255,248,230,0)"); lg.addColorStop(0.5, `rgba(255,248,230,${a})`); lg.addColorStop(1, "rgba(255,248,230,0)");
+    g.fillStyle = lg; g.fillRect(0, -200, w, 1100); g.restore();
+  }
+  for (let i = 0; i < 500; i++) { g.fillStyle = r() > 0.5 ? "rgba(70,38,12,0.16)" : "rgba(255,240,210,0.12)"; g.fillRect(r() * 512, r() * 640, 2, 2); }
+  const vg = g.createRadialGradient(256, 320, 200, 256, 320, 520);
+  vg.addColorStop(0, "rgba(40,18,4,0)"); vg.addColorStop(1, "rgba(40,18,4,0.55)");
+  g.fillStyle = vg; g.fillRect(0, 0, 512, 640);
+});
+/** stone blocks with bevel + dry moss for the well / terrace base */
+const stoneRichTex = () => ctex("stoneRich", 1024, 1024, (g, r) => {
+  g.fillStyle = "#4c3d2c"; g.fillRect(0, 0, 1024, 1024);
+  const RH = 146;
+  for (let row = 0; row < 7; row++) {
+    let x = row % 2 ? -110 : 0;
+    while (x < 1024) {
+      const w = 200 + r() * 130, y = row * RH;
+      const tone = ["#a08a6c", "#96805f", "#ab9574", "#8d7757"][Math.floor(r() * 4)];
+      g.fillStyle = tone; g.fillRect(x + 5, y + 5, w - 10, RH - 10);
+      g.fillStyle = "rgba(255,242,214,0.5)"; g.fillRect(x + 5, y + 5, w - 10, 4); g.fillRect(x + 5, y + 5, 4, RH - 10);
+      g.fillStyle = "rgba(30,18,8,0.45)"; g.fillRect(x + 5, y + RH - 11, w - 10, 6); g.fillRect(x + w - 11, y + 5, 6, RH - 10);
+      for (let k = 0; k < 90; k++) { g.fillStyle = r() > 0.5 ? "rgba(52,36,18,0.18)" : "rgba(255,244,218,0.14)"; g.fillRect(x + 8 + r() * (w - 16), y + 8 + r() * (RH - 16), 2.4, 2.4); }
+      for (let k = 0; k < 3; k++) { const mx = x + 20 + r() * (w - 40), my = y + RH - 26 - r() * 30;
+        g.fillStyle = "rgba(96,110,52,0.35)"; g.beginPath(); g.arc(mx, my, 7 + r() * 12, 0, 7); g.fill(); }
+      x += w;
+    }
+  }
+});
+/** roof shingles rows with lip highlight + shadow */
+const shingleTex = () => ctex("shingleRich", 1024, 1024, (g, r) => {
+  g.fillStyle = "#2c1c10"; g.fillRect(0, 0, 1024, 1024);
+  const RH = 128, W = 170;
+  for (let row = 6; row >= 0; row--) {
+    const y = row * RH;
+    for (let x = (row % 2) * -85; x < 1024; x += W) {
+      g.fillStyle = ["#5a3d26", "#4e3420", "#654628", "#573a22"][Math.floor(r() * 4)];
+      g.fillRect(x + 3, y, W - 6, RH + 26);
+      for (let k = 0; k < 14; k++) { const gx = x + 8 + r() * (W - 16);
+        g.strokeStyle = r() > 0.5 ? "rgba(30,16,6,0.35)" : "rgba(255,226,180,0.16)"; g.lineWidth = 1.6;
+        g.beginPath(); g.moveTo(gx, y + 6); g.lineTo(gx + (r() - 0.5) * 8, y + RH + 18); g.stroke(); }
+      g.fillStyle = "rgba(255,232,190,0.4)"; g.fillRect(x + 3, y + RH + 20, W - 6, 4);
+      g.fillStyle = "rgba(12,5,2,0.65)"; g.fillRect(x + 3, y + RH + 24, W - 6, 7);
+    }
+  }
+});
+/** woven tikar mat */
+const matTex = () => ctex("tikar", 512, 512, (g, r) => {
+  const cols = ["#c8a15c", "#a87f42", "#8a3b2a", "#c8a15c", "#6a5a34"];
+  const B = 32;
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+    g.fillStyle = cols[(x + y) % 2 === 0 ? (y % 5) : ((x + 2) % 5)];
+    g.fillRect(x * B, y * B, B, B);
+    g.fillStyle = "rgba(255,240,205,0.28)"; if ((x + y) % 2 === 0) g.fillRect(x * B, y * B, B, 3); else g.fillRect(x * B, y * B, 3, B);
+    g.fillStyle = "rgba(40,20,6,0.30)"; if ((x + y) % 2 === 0) g.fillRect(x * B, y * B + B - 3, B, 3); else g.fillRect(x * B + B - 3, y * B, 3, B);
+  }
+  for (let i = 0; i < 700; i++) { g.fillStyle = r() > 0.5 ? "rgba(60,34,10,0.14)" : "rgba(255,242,210,0.12)"; g.fillRect(r() * 512, r() * 512, 2, 2); }
+});
+/** cracked dry-season earth */
+const dryEarthTex = () => ctex("dryEarth", 1024, 1024, (g, r) => {
+  g.fillStyle = "#8a6a42"; g.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 40; i++) { const x = r() * 1024, y = r() * 1024, rad = 40 + r() * 130;
+    const gr = g.createRadialGradient(x, y, 0, x, y, rad);
+    gr.addColorStop(0, r() > 0.5 ? "rgba(66,44,20,0.30)" : "rgba(196,158,102,0.28)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, rad, 0, 7); g.fill(); }
+  for (let i = 0; i < 130; i++) { // cracks: branching dark polylines
+    let x = r() * 1024, y = r() * 1024, a = r() * 6.28;
+    g.strokeStyle = `rgba(44,26,10,${0.35 + r() * 0.3})`; g.lineWidth = 1 + r() * 1.8; g.beginPath(); g.moveTo(x, y);
+    const n = 4 + Math.floor(r() * 6);
+    for (let k = 0; k < n; k++) { a += (r() - 0.5) * 1.1; x += Math.cos(a) * (26 + r() * 40); y += Math.sin(a) * (26 + r() * 40); g.lineTo(x, y); }
+    g.stroke();
+  }
+  for (let i = 0; i < 900; i++) { g.fillStyle = r() > 0.5 ? "rgba(52,32,14,0.35)" : "rgba(220,190,140,0.4)"; g.beginPath(); g.arc(r() * 1024, r() * 1024, 1 + r() * 3, 0, 7); g.fill(); }
+  for (let i = 0; i < 160; i++) { const x = r() * 1024, y = r() * 1024; // dry straw flecks
+    g.strokeStyle = "rgba(216,184,110,0.5)"; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 22, y + (r() - 0.5) * 8); g.stroke(); }
+});
+/** sepia framed photo: old house silhouette */
+const photoTex = () => ctex("photoOld", 256, 320, (g) => {
+  const gr = g.createLinearGradient(0, 0, 0, 320);
+  gr.addColorStop(0, "#e6d3ac"); gr.addColorStop(1, "#b08d5a");
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 320);
+  g.fillStyle = "#5e4026"; g.fillRect(48, 150, 160, 110);
+  g.beginPath(); g.moveTo(34, 152); g.lineTo(128, 88); g.lineTo(222, 152); g.closePath(); g.fillStyle = "#3e2812"; g.fill();
+  g.fillStyle = "#e8c98a"; g.fillRect(74, 184, 30, 40); g.fillRect(152, 184, 30, 40);
+  g.fillStyle = "#4a3018"; g.fillRect(116, 196, 26, 64);
+  g.fillStyle = "rgba(70,44,18,0.5)"; g.fillRect(0, 258, 256, 62);
+  const vg = g.createRadialGradient(128, 160, 80, 128, 160, 240);
+  vg.addColorStop(0, "rgba(50,28,8,0)"); vg.addColorStop(1, "rgba(50,28,8,0.6)");
+  g.fillStyle = vg; g.fillRect(0, 0, 256, 320);
+});
+const brassMat = () => twoTone(new THREE.MeshPhongMaterial({ color: "#c89834", specular: "#cbb27a", shininess: 70, emissive: "#140c02" }));
+const steelMat = () => twoTone(new THREE.MeshPhongMaterial({ color: "#b9bec6", specular: "#ffffff", shininess: 110, emissive: "#101216" }));
+const ironMat = () => twoTone(new THREE.MeshPhongMaterial({ color: "#3c3a40", specular: "#9aa2b0", shininess: 55, emissive: "#0a0a0c" }));
+
+
 export class World {
   root = new THREE.Group();
   private pool = new Pool();
@@ -222,6 +431,9 @@ export class World {
   private paper2: THREE.Mesh; // paper, BOTH lines (F11 — after the flip)
   private lampGlow: THREE.Sprite; // warm terrace lamp glow (night only)
   private winLit!: THREE.Mesh; private lemariDoor!: THREE.Group; private gembok!: THREE.Group; private shafts: THREE.Mesh[] = [];
+  private lampLight!: THREE.PointLight; private oilFlame!: THREE.Sprite; private oilGlow!: THREE.Sprite;
+  private hangCone!: THREE.Mesh; private shaftDust!: ReturnType<typeof dust>; private jakaBlob!: THREE.Mesh;
+  private pools: THREE.Mesh[] = [];
   private clouds: THREE.Mesh[] = [];
   private fireflies: ReturnType<typeof dust>;
   private focus = new THREE.Vector3();
@@ -267,9 +479,9 @@ export class World {
     }
 
     // ---- ground: dark night grass + dirt path along the roadside ----
-    const gtex = rep(plasterTex(), 28, 28); // tanah kering kemarau retak pucat
+    const gtex = rep(dryEarthTex(), 30, 30); // v3: tanah kemarau retak bertekstur kaya
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(1600, 1600),
-      lam("ground", () => ({ map: gtex, color: "#9a7a52" })));
+      lam("ground", () => ({ map: gtex, color: "#c4a678" })));
     ground.rotation.x = -Math.PI / 2; ground.position.set(0, 0, -10); ground.receiveShadow = true;
     R.add(ground);
     const path = new THREE.Mesh(pathGeo(), lam("path", () => ({ map: dirtTex(), color: "#ffffff" })));
@@ -278,14 +490,26 @@ export class World {
 
     // ---- THE OLD HOUSE: plaster wall + tiled gable roof + warm windows ----
     // Wall: x -4..4, y 0..4.4, front face z -6.5. The terrace floor runs in front of it.
-    const wallM = lam("houseWall", () => ({ map: planksHD(), color: "#a8845c", emissive: "#241408" })); // dinding papan kayu lapuk kering
+    const wallM = lam("houseWall", () => ({ map: rep(woodRichTex("wallWood", ["#a87c50", "#9d7146", "#b3865a", "#a2764a"], false, 7), 2, 1.4), color: "#d9ba92", emissive: "#1c0f04" })); // v3: dinding papan serat+simpul+bevel
     const wall = new THREE.Mesh(boxGeo(V(-4, 0, -6.8), V(4, 4.4, -6.5)), wallM);
     wall.castShadow = true; wall.receiveShadow = true;
     R.add(wall);
+    // v3: gable segitiga + lisplang di atas dinding — nutup pita hitam langit F14, atap terbaca utuh
+    const gableShape = new THREE.Shape([new THREE.Vector2(-4.05, 0), new THREE.Vector2(4.05, 0), new THREE.Vector2(0, 1.35)]);
+    const gable = new THREE.Mesh(new THREE.ExtrudeGeometry(gableShape, { depth: 0.24, bevelEnabled: false }),
+      lam("gableWood", () => ({ map: rep(woodRichTex("gableWood", ["#8a6238", "#7d5830", "#936a3e"], true, 8), 3, 1), color: "#c8a878", emissive: "#160c04" })));
+    gable.position.set(0, 4.38, -6.78); gable.castShadow = false; gable.receiveShadow = true;
+    R.add(gable);
+    const fascia = new THREE.Mesh(new THREE.BoxGeometry(8.3, 0.22, 0.1),
+      lam("fasciaWood", () => ({ map: woodRichTex("fasciaWood", ["#7a5230", "#6e4828"], false, 2), color: "#d0aa7c" })));
+    fascia.position.set(0, 4.42, -6.44); R.add(fascia);
+    const fasciaLip = new THREE.Mesh(new THREE.BoxGeometry(8.3, 0.045, 0.13),
+      new THREE.MeshLambertMaterial({ color: "#c99a5e", emissive: "#201204" }));
+    fasciaLip.position.set(0, 4.55, -6.44); R.add(fasciaLip);
     // gable roof: two tilted slabs + ridge. The roof slab does NOT cast shadows
     // (castShadow=false — same rule as the pos ronda roof slabs: a low-moon shadow
     // of a long slab would land metres away as a floating band).
-    const roofM = lam("houseRoof", () => ({ map: roofHD("#2e2018"), color: "#ffffff" }));
+    const roofM = lam("houseRoof", () => ({ map: rep(shingleTex(), 3, 1.6), color: "#e8d2ae" })); // v3: sirap kayu berlapis
     for (const s of [-1, 1]) {
       const slabSide = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.1, 2.6), roofM);
       slabSide.position.set(0, 5.0, -6.65 + s * 1.05);
@@ -299,38 +523,87 @@ export class World {
     R.add(ridge);
     // terrace roof slab over the terrace (the "slab" the checklist checks: castShadow=false)
     const slab = new THREE.Mesh(new THREE.BoxGeometry(7.6, 0.1, 3.6),
-      new THREE.MeshLambertMaterial({ color: "#3a2a1c" }));
+      lam("slabWood", () => ({ map: rep(woodRichTex("slabWood", ["#8a6238", "#7d5830", "#936a3e"], false, 6), 3, 1.6), color: "#cfae80", emissive: "#1a0e04" })));
     slab.position.set(0, 3.15, -4.6);
     slab.castShadow = false; slab.receiveShadow = true;
     R.add(slab);
+    // v3: fascia depan + lis cahaya tepi + siku penyangga tiang (slab tidak lagi balok hitam polos)
+    const slabFascia = new THREE.Mesh(new THREE.BoxGeometry(7.6, 0.26, 0.08),
+      lam("slabFascia", () => ({ map: woodRichTex("slabFascia", ["#6e4828", "#7a5230"], false, 2), color: "#d8b586" })));
+    slabFascia.position.set(0, 3.06, -2.82); R.add(slabFascia);
+    const slabLip = new THREE.Mesh(new THREE.BoxGeometry(7.6, 0.04, 0.1),
+      new THREE.MeshLambertMaterial({ color: "#d9ab6a", emissive: "#241204" }));
+    slabLip.position.set(0, 3.21, -2.82); R.add(slabLip);
     // two wooden posts hold the terrace roof (thin posts throw long moon shadows
     // that read as blue tape, same defect class as C13 — castShadow=false)
-    const postM = new THREE.MeshLambertMaterial({ color: "#4a3826" });
+    const postM = lam("postWood", () => ({ map: rep(woodRichTex("postWood", ["#7a5230", "#6e4828", "#845a34"], true, 3), 1, 2), color: "#d8b586" }));
     for (const px of [-2.9, 2.9]) {
-      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 3.1, 8), postM);
-      post.position.set(px, 1.55, -3.0); post.castShadow = false;
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 3.1, 10), postM);
+      post.position.set(px, 1.55, -3.0); post.castShadow = false; post.receiveShadow = true;
       R.add(post);
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.09, 0.3), postM);
+      cap.position.set(px, 3.02, -3.0); R.add(cap);
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.2, 0.22, 10),
+        lam("postBase", () => ({ map: stoneRichTex(), color: "#cbb894" })));
+      base.position.set(px, 0.11, -3.0); R.add(base);
+      for (const sd of [-1, 1]) { // siku diagonal tiang->slab
+        const brace = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.62, 0.06), postM);
+        brace.position.set(px + sd * 0.2, 2.82, -3.0); brace.rotation.z = sd * 0.72; R.add(brace);
+      }
     }
     // warm windows in the house wall (one lit, one dark — the house is old, mostly dark)
-    this.winLit = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.1),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.3, 0.5) }));
-    this.winLit.position.set(-0.2, 2.15, -6.48);
-    R.add(this.winLit);
-    const winFrame = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.2, 0.04),
-      new THREE.MeshLambertMaterial({ color: "#3a2a1c" }));
-    winFrame.position.set(-0.2, 2.15, -6.5);
-    R.add(winFrame);
-    const winDark = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.1),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(0.16, 0.09, 0.05) }));
-    winDark.position.set(-2.9, 2.0, -6.48);
-    R.add(winDark);
+    const frameM = lam("winFrameWood", () => ({ map: woodRichTex("winFrameWood", ["#5e3c20", "#54361c"], false, 2), color: "#e0bc8c" }));
+    const makeWindow = (cx: number, cy: number, lit: boolean) => {
+      const glass = new THREE.Mesh(new THREE.PlaneGeometry(0.92, 1.14),
+        new THREE.MeshBasicMaterial({ map: glassTex(), color: lit ? new THREE.Color(1.55, 1.18, 0.82) : new THREE.Color(0.30, 0.24, 0.20) }));
+      glass.position.set(cx, cy, -6.47); R.add(glass);
+      const fr: [number, number, number, number][] = [ // [w,h,dx,dy] kusen keliling
+        [1.08, 0.1, 0, 0.62], [1.08, 0.1, 0, -0.62], [0.1, 1.34, -0.51, 0], [0.1, 1.34, 0.51, 0]];
+      for (const [w, h, dx, dy] of fr) {
+        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.09), frameM);
+        m.position.set(cx + dx, cy + dy, -6.45); m.castShadow = false; m.receiveShadow = true; R.add(m);
+      }
+      // muntin salib + palang tengah: kaca terbaca jendela beneran, bukan slab krem
+      const mv = new THREE.Mesh(new THREE.BoxGeometry(0.045, 1.14, 0.05), frameM);
+      mv.position.set(cx, cy, -6.44); R.add(mv);
+      for (const dy of [-0.19, 0.19]) {
+        const mh = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.045, 0.05), frameM);
+        mh.position.set(cx, cy + dy, -6.44); R.add(mh);
+      }
+      const sill = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.07, 0.2), frameM);
+      sill.position.set(cx, cy - 0.7, -6.4); R.add(sill);
+      const sillLip = new THREE.Mesh(new THREE.BoxGeometry(1.22, 0.025, 0.22),
+        new THREE.MeshLambertMaterial({ color: "#d9ab6a", emissive: "#201204" }));
+      sillLip.position.set(cx, cy - 0.66, -6.4); R.add(sillLip);
+      return glass;
+    };
+    this.winLit = makeWindow(-0.2, 2.15, true);
+    makeWindow(-2.9, 2.0, false);
     // main front door (closed, wooden, left side) + the ATTIC DOOR high in the wall
-    const doorM = new THREE.MeshLambertMaterial({ color: "#4a3020" });
+    const doorM = lam("doorWood", () => ({ map: rep(woodRichTex("doorWood", ["#7a4e2a", "#6e4524", "#845632"], true, 5), 1, 1.6), color: "#dcb98a", emissive: "#140a03" }));
     const frontDoor = new THREE.Mesh(new THREE.BoxGeometry(1.0, 2.2, 0.08), doorM);
     frontDoor.position.set(-2.4, 1.1, -6.46); frontDoor.castShadow = false; frontDoor.receiveShadow = true;
     R.add(frontDoor);
-    const frontHandle = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.2, 0.06),
-      new THREE.MeshLambertMaterial({ color: "#8a7a3a" }));
+    // v3: panel timbul + bingkai pintu + ambang batu
+    for (const py of [0.55, 1.55]) {
+      const panel = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.82, 0.035),
+        lam("doorPanel", () => ({ map: woodRichTex("doorPanel", ["#8a5a30", "#7d5028"], true, 3), color: "#e6c491" })));
+      panel.position.set(-2.4, py, -6.41); R.add(panel);
+      const trim = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.9, 0.02),
+        new THREE.MeshLambertMaterial({ color: "#4a2c14" }));
+      trim.position.set(-2.4, py, -6.425); R.add(trim);
+    }
+    for (const dx of [-0.56, 0.56]) {
+      const jamb = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.34, 0.1), frameM);
+      jamb.position.set(-2.4 + dx, 1.17, -6.44); R.add(jamb);
+    }
+    const lintel = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.14, 0.1), frameM);
+    lintel.position.set(-2.4, 2.36, -6.44); R.add(lintel);
+    const threshold = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.09, 0.34),
+      lam("thresholdStone", () => ({ map: stoneRichTex(), color: "#d8c8a8" })));
+    threshold.position.set(-2.4, 0.045, -6.3); R.add(threshold);
+    const frontHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.22, 10), brassMat());
+    frontHandle.rotation.x = 0;
     frontHandle.position.set(-2.05, 1.1, -6.4);
     R.add(frontHandle);
     // attic door: small wooden door high in the wall (locked FROM THE INSIDE in F13 —
@@ -339,8 +612,18 @@ export class World {
     atticDoor.position.set(ATTIC_DOOR.x, ATTIC_DOOR.y, ATTIC_DOOR.z);
     atticDoor.castShadow = false; atticDoor.receiveShadow = true;
     R.add(atticDoor);
-    const atticHandle = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.18, 0.06),
-      new THREE.MeshLambertMaterial({ color: "#8a7a3a" }));
+    for (const py of [-0.42, 0.42]) {
+      const panel = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.68, 0.03),
+        lam("doorPanel", () => ({ map: woodRichTex("doorPanel", ["#8a5a30", "#7d5028"], true, 3), color: "#e6c491" })));
+      panel.position.set(ATTIC_DOOR.x, ATTIC_DOOR.y + py, -6.385); R.add(panel);
+    }
+    for (const dx of [-0.54, 0.54]) {
+      const jamb = new THREE.Mesh(new THREE.BoxGeometry(0.11, 1.86, 0.09), frameM);
+      jamb.position.set(ATTIC_DOOR.x + dx, ATTIC_DOOR.y, -6.42); R.add(jamb);
+    }
+    const atticLintel = new THREE.Mesh(new THREE.BoxGeometry(1.19, 0.13, 0.09), frameM);
+    atticLintel.position.set(ATTIC_DOOR.x, ATTIC_DOOR.y + 0.92, -6.42); R.add(atticLintel);
+    const atticHandle = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.2, 10), brassMat());
     atticHandle.position.set(ATTIC_DOOR.x + 0.36, ATTIC_DOOR.y, -6.38);
     R.add(atticHandle);
     const keyhole = new THREE.Mesh(new THREE.CircleGeometry(0.03, 8),
@@ -348,21 +631,50 @@ export class World {
     keyhole.position.set(ATTIC_DOOR.x + 0.36, ATTIC_DOOR.y - 0.25, -6.39);
     R.add(keyhole);
     // wooden stairs up to the attic door: 5 steps rising from the terrace
-    const stepM = new THREE.MeshLambertMaterial({ color: "#5a4028" });
+    const stepM = lam("stepWood", () => ({ map: woodRichTex("stepWood", ["#8a5f36", "#7d5530", "#93683c"], false, 2), color: "#e2c08e" }));
+    const stairPts: [number, number, number][] = [];
     for (let i = 0; i < 5; i++) {
-      const step = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.16, 0.4), stepM);
-      step.position.set(2.75 - i * 0.09, 0.18 + i * 0.36, -5.05 - i * 0.24); // FIX F3 black band 2026-12-10: stairs were at x 1.9..1.54, step 2 front face (z -5.33) sat IN FRONT of the doll plane (z -5.4) at torso height y 0.82-0.98, occluding the doll's mid-torso as a full-width black band; moved +0.85 in x so the stairs clear the doll (x 1.45-1.95) and the chest
+      const sx = 2.75 - i * 0.09, sy = 0.18 + i * 0.36, sz = -5.05 - i * 0.24;
+      stairPts.push([sx, sy, sz]);
+      const step = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.09, 0.42), stepM);
+      step.position.set(sx, sy, sz);
       step.castShadow = false; step.receiveShadow = true;
       R.add(step);
+      const nosing = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.035, 0.05),
+        new THREE.MeshLambertMaterial({ color: "#d9ab6a", emissive: "#201204" }));
+      nosing.position.set(sx, sy + 0.03, sz + 0.2); R.add(nosing);
+      const riser = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.34, 0.05), stepM);
+      riser.position.set(sx, sy - 0.2, sz + 0.14); riser.receiveShadow = true; R.add(riser);
+    }
+    // v3: stringer miring dua sisi + tiang penyangga + pegangan — tangga tidak lagi balok melayang
+    const s0 = stairPts[0], s4 = stairPts[4];
+    const sLen = Math.hypot(s4[0] - s0[0], s4[1] - s0[1], s4[2] - s0[2]) + 0.5;
+    for (const dx of [-0.42, 0.42]) {
+      const stringer = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.3, sLen), stepM);
+      stringer.position.set((s0[0] + s4[0]) / 2 + dx, (s0[1] + s4[1]) / 2 - 0.22, (s0[2] + s4[2]) / 2);
+      stringer.lookAt(stringer.position.x + (s4[0] - s0[0]), stringer.position.y + (s4[1] - s0[1]), stringer.position.z + (s4[2] - s0[2]));
+      stringer.rotateX(Math.PI / 2); stringer.receiveShadow = true; R.add(stringer);
+    }
+    for (const [px, py, pz] of [[3.12, 0.55, -5.15], [2.95, 1.05, -5.85]] as const) {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.09, py * 2, 0.09), stepM);
+      post.position.set(px, py, pz); post.receiveShadow = true; R.add(post);
+    }
+    const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, sLen, 8), stepM);
+    rail.position.set((s0[0] + s4[0]) / 2 + 0.44, (s0[1] + s4[1]) / 2 + 0.78, (s0[2] + s4[2]) / 2);
+    rail.lookAt(rail.position.x + (s4[0] - s0[0]), rail.position.y + (s4[1] - s0[1]), rail.position.z + (s4[2] - s0[2]));
+    rail.rotateX(Math.PI / 2); R.add(rail);
+    for (let i = 0; i < 5; i += 2) {
+      const bal = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.72, 6), stepM);
+      bal.position.set(stairPts[i][0] + 0.44, stairPts[i][1] + 0.4, stairPts[i][2]); R.add(bal);
     }
 
     // ---- TERRACE FLOOR: worn wooden planks (planksHD), with a low stone base ----
     const terrace = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.12, 3.6),
-      lam("terrace", () => ({ map: planksHD(), color: "#9a7a52" })));
+      lam("terrace", () => ({ map: rep(floorRichTex(), 2.6, 1.5), color: "#e8c898" }))); // v3: lantai poles ber-sheen
     terrace.position.set(0, 0.06, -4.6); terrace.receiveShadow = true;
     R.add(terrace);
     const terraceBase = new THREE.Mesh(new THREE.BoxGeometry(6.6, 0.18, 3.8),
-      new THREE.MeshLambertMaterial({ color: "#5a5a52" }));
+      lam("terraceBaseStone", () => ({ map: rep(stoneRichTex(), 3, 0.5), color: "#d8c8a8" })));
     terraceBase.position.set(0, -0.03, -4.6); terraceBase.receiveShadow = true;
     R.add(terraceBase);
 
@@ -371,13 +683,23 @@ export class World {
     // each, approximating the curve). The whole group rocks as ONE rigid body
     // around its floor contact in F7 (moves by itself) and F14 (creaks softly);
     // everywhere else it is perfectly still. Wood #6a4a30, darker slats.
-    const chairM = new THREE.MeshLambertMaterial({ color: "#8a6242", emissive: "#17100a" });
-    const chairDark = new THREE.MeshLambertMaterial({ color: "#5f452e", emissive: "#120c06" });
+    const chairM = lam("chairWood", () => ({ map: woodRichTex("chairWood", ["#96683c", "#8a5f36", "#a27144"], true, 3), color: "#eecfa0", emissive: "#140a03" }));
+    const chairDark = lam("chairDarkWood", () => ({ map: woodRichTex("chairDarkWood", ["#6e4828", "#644022"], true, 3), color: "#dcb98a", emissive: "#0e0702" }));
     const addToChair = (m: THREE.Mesh) => { m.castShadow = false; m.receiveShadow = true; this.chairGroup.add(m); return m; };
     const seat = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.06, 0.55), chairM);
     seat.position.set(0, 0.45, 0); addToChair(seat);
     const back = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.8, 0.05), chairM);
     back.position.set(0, 0.88, -0.27); back.rotation.x = -0.12; addToChair(back);
+    // v3: rel atas melengkung + jeruji vertikal + bantal anyaman di dudukan
+    const topRail = new THREE.Mesh(new THREE.TorusGeometry(0.31, 0.035, 8, 20, Math.PI), chairDark);
+    topRail.position.set(0, 1.28, -0.32); topRail.rotation.x = -0.12; addToChair(topRail);
+    for (let i = -2; i <= 2; i++) {
+      const spindle = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.72, 6), chairDark);
+      spindle.position.set(i * 0.11, 0.88, -0.235 - Math.abs(i) * 0.004); spindle.rotation.x = -0.12; addToChair(spindle);
+    }
+    const cushion = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.035, 0.5),
+      lam("chairCushion", () => ({ map: matTex(), color: "#e8d8b8" })));
+    cushion.position.set(0, 0.495, 0); addToChair(cushion);
     for (const by of [0.62, 0.8, 0.98]) { // backrest slats
       const slat = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.05, 0.03), chairDark);
       slat.position.set(0, by, -0.245 - (by - 0.62) * 0.12); slat.rotation.x = -0.12; addToChair(slat);
@@ -405,7 +727,7 @@ export class World {
     R.add(this.chairGroup);
 
     // ---- BENCH (F6: Jaka sits here) + OPEN BOOK (sits ON the bench, never in a hand) ----
-    const benchM = new THREE.MeshLambertMaterial({ color: "#5a4028" });
+    const benchM = lam("benchWood", () => ({ map: woodRichTex("benchWood", ["#7d5530", "#714a2a", "#8a5f36"], false, 2), color: "#e2c08e" }));
     const benchSeat = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.06, 0.45), benchM);
     benchSeat.position.set(BENCH.x, 0.34, BENCH.z); benchSeat.castShadow = false; benchSeat.receiveShadow = true;
     R.add(benchSeat);
@@ -414,8 +736,10 @@ export class World {
       leg.position.set(bx, 0.17, bz); leg.castShadow = false;
       R.add(leg);
     }
+    for (const bz of [-4.5, -4.1]) { const stretcher = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.05, 0.05), benchM);
+      stretcher.position.set(BENCH.x, 0.14, bz); R.add(stretcher); }
     // the book: open, two white page-slabs tilted apart on the bench beside Jaka
-    const pageM = new THREE.MeshLambertMaterial({ color: "#f2ead8" });
+    const pageM = new THREE.MeshLambertMaterial({ color: "#cdb894" });
     const coverM = new THREE.MeshLambertMaterial({ color: "#5a1e1e" });
     const cover = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.02, 0.3), coverM);
     cover.position.set(-1.25, 0.375, BENCH.z); cover.rotation.y = 0.2;
@@ -428,7 +752,7 @@ export class World {
     }
 
     // ---- THE CHEST (F2: Jaka finds the doll here — lid open, leaning back) ----
-    const chestM = new THREE.MeshLambertMaterial({ color: "#5a3c26", emissive: "#1a120a" });
+    const chestM = lam("chestWood", () => ({ map: rep(woodRichTex("chestWood", ["#7a4e2a", "#6e4524", "#845632"], false, 4), 1.4, 1), color: "#e2c08e", emissive: "#120a03" }));
     const chestBox = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.55, 0.55), chestM);
     chestBox.position.set(CHEST.x, 0.275, CHEST.z); chestBox.castShadow = false; chestBox.receiveShadow = true;
     R.add(chestBox);
@@ -436,10 +760,18 @@ export class World {
     chestLid.position.set(CHEST.x, 0.72, CHEST.z - 0.32);
     chestLid.rotation.x = -0.9; // open, leaning back against the wall side
     R.add(chestLid);
-    const chestBand = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.08, 0.57),
-      new THREE.MeshLambertMaterial({ color: "#2a2018" }));
-    chestBand.position.set(CHEST.x, 0.3, CHEST.z);
-    R.add(chestBand);
+    for (const by of [0.12, 0.3, 0.48]) {
+      const band = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.055, 0.57), ironMat());
+      band.position.set(CHEST.x, by, CHEST.z); R.add(band);
+    }
+    for (const dx of [-0.3, 0.3]) {
+      const strap = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.56, 0.575), ironMat());
+      strap.position.set(CHEST.x + dx, 0.275, CHEST.z); R.add(strap);
+    }
+    const latch = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.12, 0.035), brassMat());
+    latch.position.set(CHEST.x, 0.47, CHEST.z + 0.29); R.add(latch);
+    const latchRing = new THREE.Mesh(new THREE.TorusGeometry(0.034, 0.01, 8, 18), brassMat());
+    latchRing.position.set(CHEST.x, 0.38, CHEST.z + 0.3); R.add(latchRing);
 
     // ---- THE PAPER (F10 line 1 only, F11 both lines) — two meshes, one visible at a time ----
     const paperGeo = new THREE.PlaneGeometry(0.55, 0.68);
@@ -464,8 +796,8 @@ export class World {
       new THREE.MeshLambertMaterial({ color: "#1a1210" }));
     cord.position.set(-0.8, 2.9, -5.2);
     R.add(cord);
-    const shadeCone = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.18, 12, 1, true),
-      new THREE.MeshLambertMaterial({ color: "#2a2018", side: THREE.DoubleSide }));
+    const shadeCone = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.18, 16, 1, true),
+      twoTone(new THREE.MeshPhongMaterial({ color: "#7a5a24", specular: "#ffe9a8", shininess: 70, emissive: "#1c1002", side: THREE.DoubleSide })));
     shadeCone.position.set(-0.8, 2.68, -5.2);
     R.add(shadeCone);
     const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8),
@@ -477,6 +809,26 @@ export class World {
     this.lampGlow.scale.setScalar(1.4);
     this.lampGlow.layers.set(NOINK);
     R.add(this.lampGlow);
+    this.hangCone = lightCone(1.15, 2.5, "#ffb066", 0.34);
+    this.hangCone.position.set(-0.8, 2.62, -5.2); this.hangCone.layers.set(NOINK);
+    R.add(this.hangCone);
+    // v3 LAMPU MINYAK di bangku (narasi F7): alas kuningan, tabung kaca, api + glow + point light
+    const oilBase = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.11, 0.07, 14), brassMat());
+    oilBase.position.set(-2.58, 0.405, BENCH.z); R.add(oilBase);
+    const oilTank = new THREE.Mesh(new THREE.SphereGeometry(0.075, 14, 10), brassMat());
+    oilTank.scale.y = 0.72; oilTank.position.set(-2.58, 0.47, BENCH.z); R.add(oilTank);
+    const oilGlass = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.052, 0.2, 12, 1, true),
+      new THREE.MeshBasicMaterial({ color: new THREE.Color(1.4, 0.85, 0.35), transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+    oilGlass.position.set(-2.58, 0.62, BENCH.z); oilGlass.layers.set(NOINK); oilGlass.renderOrder = 4; R.add(oilGlass);
+    this.oilFlame = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex(), color: new THREE.Color(3.2, 1.7, 0.55), transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false }));
+    this.oilFlame.position.set(-2.58, 0.60, BENCH.z); this.oilFlame.scale.set(0.13, 0.24, 1);
+    this.oilFlame.layers.set(NOINK); this.oilFlame.renderOrder = 5; R.add(this.oilFlame);
+    this.oilGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex(), color: new THREE.Color(1.9, 1.05, 0.38), transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false }));
+    this.oilGlow.position.set(-2.58, 0.62, BENCH.z); this.oilGlow.scale.setScalar(1.15);
+    this.oilGlow.layers.set(NOINK); this.oilGlow.renderOrder = 5; R.add(this.oilGlow);
+    this.lampLight = new THREE.PointLight("#ff9a44", 0, 7, 2);
+    this.lampLight.position.set(-2.25, 0.95, -3.85);
+    R.add(this.lampLight);
 
     // ---- houses at the road's edge: dark, far, one warm window for depth ----
     const makeHouse = (x: number, z: number, ry: number, w: number, h: number, d: number, wall: string, lit: boolean) => {
@@ -490,7 +842,7 @@ export class World {
       if (lit) {
         for (const wx of [-w / 4, w / 4]) {
           const win = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.1),
-            new THREE.MeshBasicMaterial({ color: new THREE.Color(2.2, 1.3, 0.5) }));
+            new THREE.MeshBasicMaterial({ map: glassTex(), color: new THREE.Color(0.95, 0.78, 0.58) }));
           win.position.set(wx, h * 0.5, d / 2 + 0.02);
           g.add(win);
         }
@@ -504,35 +856,77 @@ export class World {
 
 
     // ---- LEMARI KAYU TERKUNCI (Ep15 v2 — hook: jailangkung mengetuk dari dalam) ----
-    const lemariM = new THREE.MeshLambertMaterial({ color: "#6a4a2c", emissive: "#1a1006" });
-    const lemariDark = new THREE.MeshLambertMaterial({ color: "#4a3018", emissive: "#120a04" });
+    const lemariM = lam("lemariWood", () => ({ map: rep(woodRichTex("lemariWood", ["#7d5028", "#714622", "#8a5a30"], true, 5), 1.2, 1.8), color: "#eecfa0", emissive: "#140a03" }));
+    const lemariDark = lam("lemariDarkWood", () => ({ map: rep(woodRichTex("lemariDarkWood", ["#7a4e28", "#6e4524", "#845632"], true, 4), 1, 1.8), color: "#f0d4a8", emissive: "#1c1006" }));
     const lemariBody = new THREE.Mesh(new THREE.BoxGeometry(1.15, 2.35, 0.55), lemariM);
     lemariBody.position.set(-1.9, 1.18, -6.05); lemariBody.castShadow = false; lemariBody.receiveShadow = true;
     R.add(lemariBody);
     const lemariTop = new THREE.Mesh(new THREE.BoxGeometry(1.28, 0.09, 0.64), lemariDark);
     lemariTop.position.set(-1.9, 2.4, -6.05); R.add(lemariTop);
+    // v3: mahkota bertingkat + lis cahaya + plinth + kaki bun
+    const crown2 = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.08, 0.6), lemariM);
+    crown2.position.set(-1.9, 2.49, -6.05); R.add(crown2);
+    const crownLip = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.035, 0.66),
+      new THREE.MeshLambertMaterial({ color: "#d9ab6a", emissive: "#241204" }));
+    crownLip.position.set(-1.9, 2.45, -6.05); R.add(crownLip);
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(1.24, 0.14, 0.62), lemariDark);
+    plinth.position.set(-1.9, 0.07, -6.05); R.add(plinth);
+    for (const dx of [-0.5, 0.5]) for (const dz of [-0.22, 0.22]) {
+      const foot = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 8), lemariDark);
+      foot.scale.y = 0.75; foot.position.set(-1.9 + dx, 0.035, -6.05 + dz); R.add(foot);
+    }
     const lemariHole = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 2.15), new THREE.MeshBasicMaterial({ color: "#140a04" }));
     lemariHole.position.set(-1.9, 1.18, -5.76); R.add(lemariHole);
     // pintu kanan tetap; pintu kiri di pivot engsel (bisa terbuka F6 / bergetar F1+F8)
     const doorR = new THREE.Mesh(new THREE.BoxGeometry(0.55, 2.2, 0.05), lemariDark);
     doorR.position.set(-1.62, 1.18, -5.64); doorR.castShadow = false; R.add(doorR);
+    for (const py of [0.48, 1.18, 1.88]) {
+      const trim = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.62, 0.018), new THREE.MeshLambertMaterial({ color: "#54341a" }));
+      trim.position.set(-1.62, py, -5.605); R.add(trim);
+      const panel = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.56, 0.028), lemariM);
+      panel.position.set(-1.62, py, -5.6); R.add(panel);
+    }
+    for (const hy of [0.45, 1.9]) {
+      const hinge = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.16, 0.03), brassMat());
+      hinge.position.set(-1.36, hy, -5.6); R.add(hinge);
+    }
     this.lemariDoor = new THREE.Group(); this.lemariDoor.position.set(-2.45, 1.18, -5.64);
     const doorL = new THREE.Mesh(new THREE.BoxGeometry(0.55, 2.2, 0.05), lemariDark);
     doorL.position.set(0.275, 0, 0); doorL.castShadow = false; this.lemariDoor.add(doorL);
-    for (const py of [-0.7, 0, 0.7]) { const panel = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.55, 0.02), lemariM); panel.position.set(0.275, py, 0.04); this.lemariDoor.add(panel); }
+    for (const py of [-0.7, 0, 0.7]) {
+      const trim = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.62, 0.018), new THREE.MeshLambertMaterial({ color: "#54341a" }));
+      trim.position.set(0.275, py, 0.035); this.lemariDoor.add(trim);
+      const panel = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.56, 0.028), lemariM);
+      panel.position.set(0.275, py, 0.04); this.lemariDoor.add(panel);
+    }
+    for (const hy of [-0.73, 0.72]) {
+      const hinge = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.16, 0.03), brassMat());
+      hinge.position.set(0.02, hy, 0.04); this.lemariDoor.add(hinge);
+    }
     R.add(this.lemariDoor);
     // gembok besar di tengah pintu (terbaca terkunci)
     this.gembok = new THREE.Group();
-    const gBody = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.2, 0.07), new THREE.MeshLambertMaterial({ color: "#c8a83a", emissive: "#2a1e04" }));
-    const gShackle = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.022, 8, 16, Math.PI), new THREE.MeshLambertMaterial({ color: "#8a8a8a" }));
-    gShackle.position.y = 0.1; this.gembok.add(gBody, gShackle);
+    const gBody = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.21, 0.075), brassMat());
+    const gFace = new THREE.Mesh(new THREE.BoxGeometry(0.145, 0.17, 0.02), brassMat());
+    gFace.position.z = 0.04;
+    const gKey = new THREE.Mesh(new THREE.CircleGeometry(0.026, 12), new THREE.MeshBasicMaterial({ color: "#1c1004" }));
+    gKey.position.set(0, 0.015, 0.052);
+    const gKeySlot = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.055, 0.005), new THREE.MeshBasicMaterial({ color: "#1c1004" }));
+    gKeySlot.position.set(0, -0.035, 0.052);
+    const gGlint = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex(), color: new THREE.Color(2.4, 1.9, 1.0), transparent: true, opacity: 0.38, blending: THREE.AdditiveBlending, depthWrite: false }));
+    gGlint.position.set(-0.055, 0.07, 0.06); gGlint.scale.setScalar(0.085); gGlint.layers.set(NOINK);
+    const gShackle = new THREE.Mesh(new THREE.TorusGeometry(0.072, 0.024, 10, 20, Math.PI), steelMat());
+    gShackle.position.y = 0.105; this.gembok.add(gBody, gFace, gKey, gKeySlot, gGlint, gShackle);
+    // plat hasp besi di pintu
+    const hasp = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.07, 0.025), ironMat());
+    hasp.position.set(-1.9, 1.38, -5.585); R.add(hasp);
     this.gembok.position.set(-1.9, 1.22, -5.56); R.add(this.gembok);
     // rak di dalam lemari (boneka duduk di sini F6)
     const shelf = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.05, 0.4), lemariM);
     shelf.position.set(-1.9, 0.78, -5.72); R.add(shelf);
 
     // ---- SUMUR BELAKANG KERING (Ep15 v2 anti-template: kemarau) ----
-    const sumurM = lam("sumur", () => ({ map: plasterTex(), color: "#9a8a72", emissive: "#1c140a" }));
+    const sumurM = lam("sumur", () => ({ map: rep(stoneRichTex(), 3, 1), color: "#e2d2b2", emissive: "#140d06" }));
     const sumurRing = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.85, 0.85, 14, 1, true), sumurM);
     sumurRing.position.set(-3.6, 0.42, -4.2); sumurRing.castShadow = false; sumurRing.receiveShadow = true; R.add(sumurRing);
     const sumurRim = new THREE.Mesh(new THREE.TorusGeometry(0.78, 0.09, 8, 20), sumurM);
@@ -544,8 +938,17 @@ export class World {
     crossbar.rotation.z = Math.PI / 2; crossbar.position.set(-3.6, 1.85, -4.2); R.add(crossbar);
     const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.7, 6), new THREE.MeshLambertMaterial({ color: "#c9b088" }));
     rope.position.set(-3.6, 1.5, -4.2); R.add(rope);
-    const bucket = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.13, 0.26, 10, 1, true), lemariDark);
+    const bucket = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.13, 0.26, 12, 1, true),
+      lam("bucketWood", () => ({ map: rep(woodRichTex("bucketWood", ["#8a5f36", "#7d5530"], true, 8), 2, 1), color: "#e2c08e", emissive: "#120a03" })));
     bucket.position.set(-3.6, 1.05, -4.2); R.add(bucket);
+    for (const by of [0.96, 1.14]) {
+      const band = new THREE.Mesh(new THREE.TorusGeometry(by < 1 ? 0.14 : 0.155, 0.012, 6, 20), ironMat());
+      band.rotation.x = Math.PI / 2; band.position.set(-3.6, by, -4.2); R.add(band);
+    }
+    const crank = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.34, 8), ironMat());
+    crank.rotation.x = Math.PI / 2; crank.position.set(-2.82, 1.85, -4.02); R.add(crank);
+    const crankGrip = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.16, 8), lemariM);
+    crankGrip.rotation.z = Math.PI / 2; crankGrip.position.set(-2.82, 1.72, -3.86); R.add(crankGrip);
 
     // ---- CAHAYA JENDELA MIRING sore kemarau (bidang NOINK tembus cahaya, bukan kabut) ----
     this.shafts = [];
@@ -561,6 +964,139 @@ export class World {
     this.fireflies = dust(90, [16, 5, 12], "#ffcf8a", 4); // debu kemarau beterbangan di cahaya miring
     this.fireflies.pts.position.set(0, 2.2, -4.5);
     R.add(this.fireflies.pts);
+    // v3: debu pekat khusus di berkas cahaya jendela (bukan kabut)
+    this.shaftDust = dust(150, [2.4, 2.6, 2.6], "#ffd9a0", 6);
+    this.shaftDust.pts.position.set(-0.2, 1.5, -5.2);
+    R.add(this.shaftDust.pts);
+
+    // ===== v3 SET DRESSING dari asset library existing (lapisan FG/MG/BG) =====
+    const propWood = lam("propWood", () => ({ map: woodRichTex("propWood", ["#8a5f36", "#7d5530", "#93683c"], false, 3), color: "#e2c08e" }));
+    const clayM = twoTone(new THREE.MeshPhongMaterial({ color: "#9a5638", specular: "#d8a878", shininess: 28, emissive: "#160a04" }));
+    // tikar anyaman di bawah kursi goyang
+    const tikar = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.025, 1.5),
+      lam("tikarMat", () => ({ map: rep(matTex(), 2, 2), color: "#e8d8b8" })));
+    tikar.position.set(0.3, 0.135, -4.75); tikar.rotation.y = 0.06; tikar.receiveShadow = true; R.add(tikar);
+    // rak dinding + guci/botol kaca (MG, kanan jendela)
+    const shelfBoard = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.05, 0.26), propWood);
+    shelfBoard.position.set(0.85, 1.52, -6.34); R.add(shelfBoard);
+    for (const dx of [-0.42, 0.42]) {
+      const bracket = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.22, 0.2), ironMat());
+      bracket.position.set(0.85 + dx, 1.38, -6.36); R.add(bracket);
+    }
+    const jarCols = ["#7a8a4a", "#a85a34", "#5a7a8a", "#c8a15c", "#8a4a3a"];
+    for (let i = 0; i < 5; i++) {
+      const jx = 0.48 + i * 0.19, jh = 0.2 + (i % 3) * 0.055;
+      const jar = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.072, jh, 12),
+        twoTone(new THREE.MeshPhongMaterial({ color: jarCols[i], specular: "#8a7a5e", shininess: 32, emissive: "#060402" })));
+      jar.position.set(jx, 1.545 + jh / 2, -6.34); R.add(jar);
+      const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.055, 0.03, 12), brassMat());
+      lid.position.set(jx, 1.56 + jh, -6.34); R.add(lid);
+    }
+    // foto berbingkai kayu + kalender dinding
+    const photoFrame = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.66, 0.04),
+      lam("photoFrameWood", () => ({ map: woodRichTex("photoFrameWood", ["#5e3c20", "#54361c"], false, 2), color: "#e8c491" })));
+    photoFrame.position.set(0.85, 2.42, -6.45); photoFrame.rotation.z = 0.03; R.add(photoFrame);
+    const photo = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.56),
+      new THREE.MeshBasicMaterial({ map: photoTex(), color: "#cbb894" }));
+    photo.position.set(0.85, 2.42, -6.425); photo.rotation.z = 0.03; R.add(photo);
+    // ikatan cabai/herbal kering gantung dekat pintu (FG atas kiri)
+    const herbString = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.5, 5),
+      new THREE.MeshLambertMaterial({ color: "#c9b088" }));
+    herbString.position.set(-3.18, 2.75, -6.3); R.add(herbString);
+    for (let i = 0; i < 9; i++) {
+      const chili = new THREE.Mesh(new THREE.ConeGeometry(0.028, 0.13, 7),
+        twoTone(new THREE.MeshPhongMaterial({ color: i % 3 ? "#b03424" : "#c8542a", specular: "#ffb090", shininess: 60 })));
+      chili.position.set(-3.18 + Math.sin(i * 2.4) * 0.055, 2.62 - i * 0.055, -6.3 + Math.cos(i * 2.4) * 0.04);
+      chili.rotation.z = Math.sin(i * 2.4) * 0.5; chili.rotation.x = Math.PI; R.add(chili);
+    }
+    // gentong/barrel kayu + peti tumpuk (kanan, BG-MG)
+    const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.3, 0.85, 16),
+      lam("barrelWood", () => ({ map: rep(woodRichTex("barrelWood", ["#7d5530", "#714a2a", "#8a5f36"], true, 9), 2, 1), color: "#e2c08e", emissive: "#120a03" })));
+    barrel.position.set(3.15, 0.425, -5.75); barrel.receiveShadow = true; R.add(barrel);
+    for (const by of [0.18, 0.45, 0.72]) {
+      const band = new THREE.Mesh(new THREE.TorusGeometry(0.345 - Math.abs(by - 0.45) * 0.05, 0.016, 6, 24), ironMat());
+      band.rotation.x = Math.PI / 2; band.position.set(3.15, by, -5.75); R.add(band);
+    }
+    for (const [cx, cy, cz, ry] of [[3.25, 0.26, -4.55, 0.18], [3.18, 0.76, -4.6, -0.1]] as const) {
+      const crate = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.5, 0.55), propWood);
+      crate.position.set(cx, cy, cz); crate.rotation.y = ry; crate.receiveShadow = true; R.add(crate);
+      const crateTrim = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.06, 0.59), lemariDark);
+      crateTrim.position.set(cx, cy + 0.22, cz); crateTrim.rotation.y = ry; R.add(crateTrim);
+    }
+    // kendi tanah liat + pot tanaman kering (kiri FG) + sapu lidi bersandar
+    const kendi = new THREE.Mesh(new THREE.SphereGeometry(0.21, 16, 12), clayM);
+    kendi.scale.y = 1.12; kendi.position.set(-3.15, 0.24, -3.55); kendi.receiveShadow = true; R.add(kendi);
+    const kendiNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.1, 0.18, 12), clayM);
+    kendiNeck.position.set(-3.15, 0.52, -3.55); R.add(kendiNeck);
+    const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.17, 0.34, 14), clayM);
+    pot.position.set(-2.62, 0.17, -3.25); pot.receiveShadow = true; R.add(pot);
+    for (let i = 0; i < 7; i++) {
+      const twig = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.014, 0.55 + (i % 3) * 0.14, 5),
+        new THREE.MeshLambertMaterial({ color: "#8a6f42" }));
+      twig.position.set(-2.62 + Math.sin(i * 1.9) * 0.07, 0.58, -3.25 + Math.cos(i * 1.9) * 0.07);
+      twig.rotation.z = Math.sin(i * 1.9) * 0.42; twig.rotation.x = Math.cos(i * 1.9) * 0.42; R.add(twig);
+    }
+    const broomStick = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.35, 8), propWood);
+    broomStick.position.set(2.98, 0.72, -6.18); broomStick.rotation.z = 0.24; R.add(broomStick);
+    const broomHead = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.42, 10),
+      new THREE.MeshLambertMaterial({ color: "#c8a15c" }));
+    broomHead.position.set(3.15, 0.2, -6.18); broomHead.rotation.z = 0.24; broomHead.rotation.x = Math.PI; R.add(broomHead);
+    // tumpukan kayu bakar bawah jendela gelap
+    for (let i = 0; i < 7; i++) {
+      const log = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.06, 0.62, 9),
+        lam("logWood", () => ({ map: rep(woodRichTex("logWood", ["#8a6238", "#7d5830"], true, 3), 1, 1), color: "#dcb98a" })));
+      log.rotation.z = Math.PI / 2; log.rotation.y = (i % 3 - 1) * 0.09;
+      log.position.set(-3.35 + (i % 2) * 0.1, 0.07 + Math.floor(i / 3) * 0.115, -5.95 + (i % 3) * 0.13);
+      log.receiveShadow = true; R.add(log);
+    }
+    // batu pijakan + rumput kering di halaman (F2 wide)
+    for (let i = 0; i < 6; i++) {
+      const stone = new THREE.Mesh(new THREE.CylinderGeometry(0.2 + (i % 3) * 0.05, 0.25 + (i % 3) * 0.05, 0.07, 9),
+        lam("stepStone", () => ({ map: stoneRichTex(), color: "#a8946e" })));
+      stone.position.set(0.55 + Math.sin(i * 1.7) * 0.4, 0.045, -2.3 + i * 0.85);
+      stone.receiveShadow = true; R.add(stone);
+    }
+    for (let i = 0; i < 26; i++) {
+      const gx = -5.5 + ((i * 137) % 110) / 10, gz = -2.6 + ((i * 89) % 70) / 10;
+      if (Math.abs(gx) < 3.4 && gz < -2.7) continue;
+      const tuft = new THREE.Mesh(new THREE.SphereGeometry(0.16 + (i % 3) * 0.04, 8, 6),
+        new THREE.MeshLambertMaterial({ color: i % 2 ? "#7d6434" : "#6b552c" }));
+      tuft.scale.y = 0.55; tuft.position.set(gx, 0.07, gz); R.add(tuft);
+      for (let b = 0; b < 4; b++) {
+        const blade = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.009, 0.3, 4),
+          new THREE.MeshLambertMaterial({ color: "#a8894a" }));
+        blade.position.set(gx + Math.sin(i * 3 + b * 1.7) * 0.07, 0.2, gz + Math.cos(i * 3 + b * 1.7) * 0.07);
+        blade.rotation.z = Math.sin(b * 1.7 + i) * 0.45; blade.rotation.x = Math.cos(b * 1.7 + i) * 0.45;
+        R.add(blade);
+      }
+    }
+
+    // ===== v3 KOLAM CAHAYA + REFLEKSI LANTAI + CONTACT SHADOW =====
+    const poolTex = haloTex();
+    const mkPool = (x: number, z: number, w: number, d: number, col: [number, number, number], op: number, rotY = 0) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d),
+        new THREE.MeshBasicMaterial({ map: poolTex, color: new THREE.Color(...col), transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false }));
+      m.rotation.x = -Math.PI / 2; m.rotation.z = rotY;
+      m.position.set(x, 0.128, z); m.renderOrder = 3; m.layers.set(NOINK);
+      this.pools.push(m); R.add(m); return m;
+    };
+    mkPool(-0.1, -4.9, 2.6, 3.4, [0.85, 0.5, 0.2], 0.34, 0.35);   // kolam cahaya jendela miring
+    mkPool(-2.45, -4.25, 1.7, 1.7, [0.9, 0.48, 0.16], 0.30);      // kolam lampu minyak
+    mkPool(-0.8, -5.0, 2.2, 2.2, [0.8, 0.45, 0.16], 0.24);        // kolam lampu gantung
+    mkPool(-0.15, -4.15, 0.85, 2.3, [1.0, 0.62, 0.26], 0.26, 0.12); // streak refleksi jendela di lantai poles
+    const mkBlob = (x: number, z: number, w: number, d: number, op: number, y = 0.126) => {
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d),
+        new THREE.MeshBasicMaterial({ map: poolTex, color: new THREE.Color(0, 0, 0), transparent: true, opacity: op, depthWrite: false }));
+      m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.renderOrder = 2; m.layers.set(NOINK);
+      R.add(m); return m;
+    };
+    mkBlob(-1.9, -5.95, 1.7, 1.1, 0.5);   // lemari
+    mkBlob(0.3, -4.8, 1.15, 1.15, 0.42);  // kursi goyang
+    mkBlob(1.7, -5.35, 1.3, 0.95, 0.45);  // peti
+    mkBlob(-1.9, -4.3, 2.2, 0.95, 0.4);   // bangku
+    mkBlob(-3.6, -4.2, 2.1, 2.1, 0.42, 0.02); // sumur (di tanah)
+    mkBlob(3.15, -5.7, 1.0, 1.0, 0.4);
+    this.jakaBlob = mkBlob(0, -4.3, 0.85, 0.55, 0.46);
   }
 
   /** Jaka expressions per flight + frame (reactions land on the word) */
@@ -647,7 +1183,18 @@ export class World {
       this.gembok.visible = true;
       this.gembok.rotation.z = 0.18 * knock * Math.sin(t * 22);
     }
-    if (night) (this.winLit.material as THREE.MeshBasicMaterial).color.setRGB(0.55, 0.32, 0.14); else (this.winLit.material as THREE.MeshBasicMaterial).color.setRGB(2.2, 1.3, 0.5);
+    // v3: kaca amber bertekstur — malam redup dalam (bukan krem terang), sore menyala hangat
+    if (night) (this.winLit.material as THREE.MeshBasicMaterial).color.setRGB(0.62, 0.44, 0.28);
+    else (this.winLit.material as THREE.MeshBasicMaterial).color.setRGB(1.55, 1.18, 0.82);
+    const flick = 0.88 + 0.12 * Math.sin(t * 11.3) * Math.sin(t * 5.7 + 1.3);
+    this.lampLight.intensity = night ? 4.6 * flick : 0.9;
+    this.oilFlame.material.opacity = night ? 0.95 * flick : 0.35;
+    this.oilFlame.scale.set(0.13 * (0.92 + 0.1 * flick), 0.24 * (0.9 + 0.14 * flick), 1);
+    (this.oilGlow.material as THREE.SpriteMaterial).opacity = night ? 0.55 * flick : 0.12;
+    this.hangCone.visible = night;
+    const poolK = night ? 1.15 : 0.8;
+    this.pools.forEach((pm, i) => { (pm.material as THREE.MeshBasicMaterial).opacity = [0.34, 0.30, 0.24, 0.26][i] * poolK * (i === 1 ? flick : 1); });
+    this.shaftDust.update(t, 1920);
     for (const sh of this.shafts) (sh.material as THREE.MeshBasicMaterial).opacity = (night ? 0.035 : 0.14) + 0.02 * Math.sin(t * 0.9 + sh.position.x * 4);
     // ---- cast ----
     const place = (a: Actor, x: number, y: number, z: number, outfit: typeof JAKA, expr: Expr, seed: number,
@@ -674,7 +1221,11 @@ export class World {
           const LAP_Y = 778;
           // Wooden head: a round carved head, slightly wider than the body.
           // First point (280, 310) is the top of the head — the head-cover poly.
-          p.poly([[280, 310], [310, 322], [340, 315], [368, 340], [388, 380], [392, 430], [385, 480], [360, 515], [300, 528], [240, 515], [215, 480], [208, 430], [212, 380], [232, 340], [262, 322]], "#8a5a3c", 4);
+          p.poly([[280, 310], [310, 322], [340, 315], [368, 340], [388, 380], [392, 430], [385, 480], [360, 515], [300, 528], [240, 515], [215, 480], [208, 430], [212, 380], [232, 340], [262, 322]], "#96683e", 4);
+          { const g2 = p.g; const gr = g2.createLinearGradient(208, 310, 392, 528);
+            gr.addColorStop(0, "rgba(255,226,180,0.34)"); gr.addColorStop(0.45, "rgba(255,226,180,0)"); gr.addColorStop(1, "rgba(40,18,4,0.38)");
+            g2.save(); g2.beginPath(); g2.ellipse(300, 420, 94, 112, 0, 0, 7); g2.clip(); g2.fillStyle = gr; g2.fillRect(200, 300, 200, 240); g2.restore(); }
+          p.stroke([[232, 356], [222, 430], [238, 498]], 5, "rgba(255,214,160,0.55)"); // rim light kiri kepala
           // hair: dark carved tufts on top of the head (jailangkung straw/wood hair)
           p.poly([[250, 330], [275, 300], [300, 318], [325, 298], [350, 330], [335, 348], [300, 340], [265, 348]], "#2a1a10", 3);
           // wood grain on the head + carved brow lines above the eyes
@@ -698,7 +1249,13 @@ export class World {
           // a small carved mouth: a short straight line under the eyes
           p.stroke([[288, 518], [300, 522], [312, 518]], 3, "#3a2418");
           // Wooden body: a short torso below the head, wood-grain lines, joint dots.
-          p.poly([[245, 530], [355, 530], [375, 600], [385, 700], [370, 780], [300, 800], [230, 780], [215, 700], [225, 600]], "#8a5a3c", 4);
+          p.poly([[245, 530], [355, 530], [375, 600], [385, 700], [370, 780], [300, 800], [230, 780], [215, 700], [225, 600]], "#96683e", 4);
+          { const g2 = p.g; const gr = g2.createLinearGradient(215, 530, 385, 800);
+            gr.addColorStop(0, "rgba(255,226,180,0.30)"); gr.addColorStop(0.5, "rgba(255,226,180,0)"); gr.addColorStop(1, "rgba(40,18,4,0.42)");
+            g2.save(); g2.beginPath(); g2.rect(210, 525, 180, 285); g2.clip(); g2.fillStyle = gr; g2.fillRect(210, 525, 180, 285); g2.restore(); }
+          p.stroke([[238, 560], [228, 660], [242, 762]], 5, "rgba(255,214,160,0.5)"); // rim light badan
+          p.stroke([[262, 600], [300, 616], [338, 600]], 2.5, "#5a3a22"); // ukiran dada
+          p.stroke([[270, 640], [300, 652], [330, 640]], 2.5, "#5a3a22");
           p.stroke([[270, 580], [270, 740]], 2, "#5a3a22");
           p.stroke([[330, 580], [330, 740]], 2, "#5a3a22");
           p.dot(245, 560, 6, "#5a3a22"); // shoulder joints (wooden peg joints)
@@ -785,6 +1342,8 @@ export class World {
         place(this.jaka, -0.6, 0, -4.2, JAKA, this.exprJaka(id, f), 51, { mode: "stand", tilt: 2, yawOff: -0.15 });
       }
     }
+    this.jakaBlob.visible = showJaka;
+    if (showJaka) this.jakaBlob.position.set(this.jaka.mesh.position.x, 0.127, this.jaka.mesh.position.z + 0.05);
     this.pool.flush();
     if (showJailangkung) this.jailangkung.bind();
     if (showJaka) this.jaka.bind();

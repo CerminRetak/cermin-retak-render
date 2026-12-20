@@ -21,7 +21,7 @@ const makeWorld = () => new World();
 const makePost = (scene: THREE.Scene, cam: THREE.PerspectiveCamera): PostChain => {
   const ink = new InkPass(scene, cam);
   const lens = new LensBlur();
-  const bloom = new BloomEffect({ mipmapBlur: true, luminanceThreshold: 0.55, intensity: 0.5 });
+  const bloom = new BloomEffect({ mipmapBlur: true, luminanceThreshold: 0.48, intensity: 0.72 }) // v3: glow lampu/kaca/gembok lebih mewah;
   const tone = new ToneMappingEffect({ mode: ToneMappingMode.NEUTRAL });
   const grade = new GradeEffect(GRADES.night, GRADE_STRENGTH.night);
   return {
