@@ -188,6 +188,7 @@ export class World {
   private clouds: THREE.Mesh[] = [];
   private fireflies: ReturnType<typeof dust>;
   private rain!: THREE.LineSegments; private rainBase!: Float32Array; // v2 hujan deras
+  private drip!: THREE.Mesh; // sisa hujan menetes di pintu pagi (F13-F14, anti-frozen)
   private focus = new THREE.Vector3();
   private frustum = new THREE.Frustum();
   private m4 = new THREE.Matrix4(); private v = new THREE.Vector3(); private sph = new THREE.Sphere();
@@ -532,6 +533,11 @@ export class World {
       this.rain.frustumCulled = false; this.rain.layers.set(NOINK); R.add(this.rain);
     }
 
+    // tetes sisa hujan meluncur di pintu besi pagi hari (gerak dalam-shot F13-F14)
+    this.drip = new THREE.Mesh(new THREE.CircleGeometry(0.022, 12),
+      new THREE.MeshBasicMaterial({ color: "#bcd6f2", transparent: true, opacity: 0.65 }));
+    this.drip.scale.set(1, 2.6, 1); this.drip.position.set(0.32, 1.9, -5.33);
+    this.drip.layers.set(NOINK); this.drip.visible = false; R.add(this.drip);
     // ---- fireflies ----
     this.fireflies = dust(70, [34, 7, 24], "#a8e06a", 4);
     this.fireflies.pts.position.set(0, 3, -6);
@@ -645,6 +651,8 @@ export class World {
       night ? 0.02 : 0.4, night ? 0.02 : 2.2, night ? 0.02 : 0.6);
     // the burnt handprint exists ONLY in F14 (the cliffhanger close-up)
     this.handprint.visible = id === 14;
+    this.drip.visible = id === 13 || id === 14;
+    if (this.drip.visible) this.drip.position.y = 2.0 - ((t % 2.2) / 2.2) * 1.5;
     // ---- cast ----
     const place = (a: Actor, x: number, y: number, z: number, outfit: typeof JAKA, expr: Expr, seed: number,
       opts: { mode?: "march" | "stroll" | "stand" | "sit"; phase?: number; scale?: number; shroudVeil?: boolean; hideLegs?: boolean; hideArms?: boolean; tilt?: number; yawOff?: number; point?: boolean; fade?: number } = {}) => {
