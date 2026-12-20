@@ -37,6 +37,7 @@ import { Film as EduKartunEp07Film, FILM_FRAMES as EduKartunEp07Frames } from ".
 import { PilotEdukasiCicak, PILOT_EDUKASI_CICAK_FRAMES } from "./videos/pilot-edukasi-cicak/PilotEdukasiCicak";
 import { PilotEdukasiCicakV2, PILOT_EDUKASI_CICAK_V2_FRAMES } from "./videos/pilot-edukasi-cicak-v2/PilotEdukasiCicakV2";
 import { BanaspatiGarduListrik, BANASPATI_GARDU_LISTRIK_FRAMES } from "./videos/stok-ep14-banaspati-gardu-listrik/BanaspatiGarduListrik";
+import { JailangkungRumahTua, JAILANGKUNG_RUMAH_TUA_FRAMES } from "./videos/stok-ep15-jailangkung-rumah-tua/JailangkungRumahTua";
 // Register each new short here, e.g.:
 // <Composition id="MyShort" component={MyShort} durationInFrames={MY_FRAMES} fps={30} width={1080} height={1920} />
 export const RemotionRoot: React.FC = () => (
@@ -75,5 +76,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="PilotEdukasiCicak" component={PilotEdukasiCicak} durationInFrames={PILOT_EDUKASI_CICAK_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="PilotEdukasiCicakV2" component={PilotEdukasiCicakV2} durationInFrames={PILOT_EDUKASI_CICAK_V2_FRAMES} fps={30} width={1080} height={1920} />
       <Composition id="BanaspatiGarduListrik" component={BanaspatiGarduListrik} durationInFrames={BANASPATI_GARDU_LISTRIK_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="JailangkungRumahTua" component={JailangkungRumahTua} durationInFrames={JAILANGKUNG_RUMAH_TUA_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );

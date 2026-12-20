@@ -1,0 +1,491 @@
+{
+ "duration": 105.493042,
+ "frames30": 3165,
+ "source": "silence-align (cost 8.83)",
+ "segments": [
+  [
+   0.0,
+   3.0245
+  ],
+  [
+   3.361333,
+   5.199583
+  ],
+  [
+   5.6485,
+   9.630583
+  ],
+  [
+   10.11025,
+   15.633833
+  ],
+  [
+   16.205417,
+   19.442667
+  ],
+  [
+   19.791625,
+   24.9605
+  ],
+  [
+   25.46025,
+   27.050667
+  ],
+  [
+   27.451375,
+   28.569458
+  ],
+  [
+   28.830292,
+   33.696167
+  ],
+  [
+   34.254583,
+   35.399417
+  ],
+  [
+   35.709583,
+   38.08125
+  ],
+  [
+   38.414583,
+   39.107125
+  ],
+  [
+   39.4065,
+   40.818333
+  ],
+  [
+   41.360708,
+   44.848958
+  ],
+  [
+   45.245917,
+   48.095708
+  ],
+  [
+   48.579708,
+   50.685083
+  ],
+  [
+   51.101542,
+   55.25675
+  ],
+  [
+   55.733208,
+   56.195292
+  ],
+  [
+   56.595833,
+   56.852708
+  ],
+  [
+   57.389792,
+   57.63975
+  ],
+  [
+   58.127417,
+   58.386125
+  ],
+  [
+   58.69075,
+   60.430417
+  ],
+  [
+   60.735958,
+   64.097375
+  ],
+  [
+   64.400083,
+   65.253208
+  ],
+  [
+   65.724333,
+   67.816125
+  ],
+  [
+   68.163625,
+   70.515792
+  ],
+  [
+   70.83875,
+   72.372458
+  ],
+  [
+   72.794125,
+   75.616333
+  ],
+  [
+   76.062167,
+   78.541833
+  ],
+  [
+   78.895,
+   80.24325
+  ],
+  [
+   80.714833,
+   81.565208
+  ],
+  [
+   81.999333,
+   84.4465
+  ],
+  [
+   84.764292,
+   86.36725
+  ],
+  [
+   86.948542,
+   90.060667
+  ],
+  [
+   90.565292,
+   92.195875
+  ],
+  [
+   92.634833,
+   94.036333
+  ],
+  [
+   94.306833,
+   95.578
+  ],
+  [
+   96.034083,
+   96.978708
+  ],
+  [
+   97.250708,
+   101.339458
+  ],
+  [
+   101.633625,
+   103.735167
+  ],
+  [
+   104.133542,
+   104.308125
+  ],
+  [
+   104.659542,
+   104.85575
+  ],
+  [
+   105.170583,
+   105.493042
+  ]
+ ],
+ "phrases": [
+  {
+   "text": "Jailangkung itu mengetuk dari dalam lemari terkunci.",
+   "s": 0.0,
+   "e": 3.025
+  },
+  {
+   "text": "Padahal kuncinya masih di saku Jaka.",
+   "s": 3.361,
+   "e": 5.2
+  },
+  {
+   "text": "Sore kemarau itu,",
+   "s": 5.649,
+   "e": 6.735
+  },
+  {
+   "text": "Jaka datang ke rumah tua kayu di ujung kampung.",
+   "s": 6.735,
+   "e": 9.631
+  },
+  {
+   "text": "Debu beterbangan,",
+   "s": 10.11,
+   "e": 11.191
+  },
+  {
+   "text": "sumur belakangnya kering,",
+   "s": 11.191,
+   "e": 12.752
+  },
+  {
+   "text": "dan cahaya matahari miring masuk lewat jendela.",
+   "s": 12.752,
+   "e": 15.634
+  },
+  {
+   "text": "Di loteng yang pengap,",
+   "s": 16.205,
+   "e": 17.61
+  },
+  {
+   "text": "Jaka membuka peti kayu lapuk.",
+   "s": 17.61,
+   "e": 19.443
+  },
+  {
+   "text": "Di dalamnya terbaring boneka kayu kecil,",
+   "s": 19.792,
+   "e": 22.173
+  },
+  {
+   "text": "berdebu,",
+   "s": 22.173,
+   "e": 22.695
+  },
+  {
+   "text": "seperti sudah menunggu bertahun-tahun.",
+   "s": 22.695,
+   "e": 24.96
+  },
+  {
+   "text": "Boneka itu jailangkung.",
+   "s": 25.46,
+   "e": 27.051
+  },
+  {
+   "text": "Badannya kayu,",
+   "s": 27.451,
+   "e": 28.569
+  },
+  {
+   "text": "dua lengannya kaku seperti ranting kering,",
+   "s": 28.83,
+   "e": 31.208
+  },
+  {
+   "text": "dan dua mata besarnya digambar dengan arang.",
+   "s": 31.208,
+   "e": 33.696
+  },
+  {
+   "text": "Jaka tertawa kecil.",
+   "s": 34.255,
+   "e": 35.399
+  },
+  {
+   "text": "Iseng,",
+   "s": 35.71,
+   "e": 36.135
+  },
+  {
+   "text": "ia memanggil namanya tiga kali,",
+   "s": 36.135,
+   "e": 38.081
+  },
+  {
+   "text": "pelan sekali,",
+   "s": 38.415,
+   "e": 39.107
+  },
+  {
+   "text": "seperti di cerita-cerita lama.",
+   "s": 39.407,
+   "e": 40.818
+  },
+  {
+   "text": "Menjelang magrib,",
+   "s": 41.361,
+   "e": 42.327
+  },
+  {
+   "text": "Jaka mengunci boneka itu di dalam lemari kayu.",
+   "s": 42.327,
+   "e": 44.849
+  },
+  {
+   "text": "Pintunya digembok rapat,",
+   "s": 45.246,
+   "e": 46.59
+  },
+  {
+   "text": "kuncinya ia simpan sendiri.",
+   "s": 46.59,
+   "e": 48.096
+  },
+  {
+   "text": "Malamnya rumah itu sunyi sekali.",
+   "s": 48.58,
+   "e": 50.685
+  },
+  {
+   "text": "Jaka duduk di bangku,",
+   "s": 51.102,
+   "e": 52.289
+  },
+  {
+   "text": "matanya mulai berat,",
+   "s": 52.289,
+   "e": 53.422
+  },
+  {
+   "text": "hanya lampu minyak yang menemani.",
+   "s": 53.422,
+   "e": 55.257
+  },
+  {
+   "text": "Tiba-tiba...",
+   "s": 55.733,
+   "e": 56.195
+  },
+  {
+   "text": "tok.",
+   "s": 56.596,
+   "e": 56.853
+  },
+  {
+   "text": "Tok.",
+   "s": 57.39,
+   "e": 57.64
+  },
+  {
+   "text": "Tok.",
+   "s": 58.127,
+   "e": 58.386
+  },
+  {
+   "text": "Lemari terkunci itu bergetar.",
+   "s": 58.691,
+   "e": 60.43
+  },
+  {
+   "text": "Sesuatu mengetuk dari dalam,",
+   "s": 60.736,
+   "e": 62.767
+  },
+  {
+   "text": "pelan,",
+   "s": 62.767,
+   "e": 63.257
+  },
+  {
+   "text": "tapi jelas.",
+   "s": 63.257,
+   "e": 64.097
+  },
+  {
+   "text": "Jaka menoleh.",
+   "s": 64.4,
+   "e": 65.253
+  },
+  {
+   "text": "Kursi goyang di sampingnya bergerak sendiri.",
+   "s": 65.724,
+   "e": 67.816
+  },
+  {
+   "text": "Dan di atasnya duduk boneka kayu itu,",
+   "s": 68.164,
+   "e": 70.516
+  },
+  {
+   "text": "padahal lemari masih terkunci.",
+   "s": 70.839,
+   "e": 72.372
+  },
+  {
+   "text": "Dua mata arangnya menatap Jaka.",
+   "s": 72.794,
+   "e": 74.847
+  },
+  {
+   "text": "Diam.",
+   "s": 74.847,
+   "e": 75.231
+  },
+  {
+   "text": "Lalu,",
+   "s": 75.231,
+   "e": 75.616
+  },
+  {
+   "text": "sangat pelan,",
+   "s": 76.062,
+   "e": 77.147
+  },
+  {
+   "text": "matanya berkedip.",
+   "s": 77.147,
+   "e": 78.542
+  },
+  {
+   "text": "Jaka mundur selangkah.",
+   "s": 78.895,
+   "e": 80.243
+  },
+  {
+   "text": "Kursi itu berhenti.",
+   "s": 80.715,
+   "e": 81.565
+  },
+  {
+   "text": "Di lantai ada selembar kertas bertuliskan:",
+   "s": 81.999,
+   "e": 84.447
+  },
+  {
+   "text": "jangan panggil aku lagi.",
+   "s": 84.764,
+   "e": 86.367
+  },
+  {
+   "text": "Di bawahnya ada baris kedua,",
+   "s": 86.949,
+   "e": 88.337
+  },
+  {
+   "text": "dengan tulisan tangan Jaka sendiri:",
+   "s": 88.337,
+   "e": 90.061
+  },
+  {
+   "text": "tapi aku sudah memanggilmu.",
+   "s": 90.565,
+   "e": 92.196
+  },
+  {
+   "text": "Pagi kemarau berikutnya,",
+   "s": 92.635,
+   "e": 94.036
+  },
+  {
+   "text": "kursi goyang itu kosong.",
+   "s": 94.307,
+   "e": 95.578
+  },
+  {
+   "text": "Bonekanya hilang,",
+   "s": 96.034,
+   "e": 96.979
+  },
+  {
+   "text": "dan lemari tetap terkunci rapat.",
+   "s": 97.251,
+   "e": 99.392
+  },
+  {
+   "text": "Tapi dari balik pintu loteng,",
+   "s": 99.392,
+   "e": 101.339
+  },
+  {
+   "text": "terdengar kursi goyang berderit pelan.",
+   "s": 101.634,
+   "e": 103.735
+  },
+  {
+   "text": "Krek...",
+   "s": 104.134,
+   "e": 104.308
+  },
+  {
+   "text": "krek...",
+   "s": 104.66,
+   "e": 104.856
+  },
+  {
+   "text": "krek...",
+   "s": 105.171,
+   "e": 105.493
+  }
+ ]
+}
